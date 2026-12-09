@@ -586,3 +586,26 @@ footer { background: var(--bg-2); margin-top: 0; padding: 48px 0 28px; font-size
 .tl-arrow.on::before { background: linear-gradient(var(--bronze), var(--bronze-2)); }
 @media (max-width: 1000px) { .tl-trees { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .talents { --tl: 40px; } .tl-grid { gap: 12px 14px; } }
+
+/* ---------- PvP mode ---------- */
+.section-head { position: relative; }
+.mode-switch { display: inline-flex; margin-top: 18px; border: 1px solid #2a2a2a; background: #0c0c0c; }
+.mode-switch button { font: 700 14px/1 var(--f-head); letter-spacing: .14em; padding: 11px 22px; color: #888; background: none; border: 0; cursor: pointer; }
+.mode-switch button.on { color: #000; background: var(--ac); }
+.mode-switch button:not(.on):hover { color: #fff; }
+.pvp-note { margin: 0 0 18px; padding: 14px 18px; border: 1px solid rgba(201,150,90,.35); background: rgba(201,150,90,.06); color: #b9b9b9; font-size: 14px; line-height: 1.6; }
+.pvp-note b { color: var(--bronze-2); }
+.pvp-note a { margin: 0 2px; }
+.split-badge { display: inline-flex; align-items: center; gap: 3px; font: 700 9.5px/1 var(--f-head); letter-spacing: .1em; color: #e8a05a; border: 1px solid rgba(232,160,90,.5);
+  background: rgba(232,160,90,.1); padding: 2px 5px; margin-left: 6px; vertical-align: 2px; font-style: normal; text-transform: uppercase; }
+.pvp { padding-top: 64px; }
+.pvp-big { display: flex; align-items: baseline; gap: 14px; }
+.pvp-big em { font-size: .3em !important; }
+.pvp-src { list-style: none; margin: 0; padding: 0; height: 100%; display: flex; flex-direction: column; background: var(--bg-1); }
+.pvp-src li { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 14px 22px; border-bottom: 1px solid var(--line); align-items: center; }
+.pvp-src li:last-child { border-bottom: 0; }
+.pvp-src a { font: 700 15px/1.2 var(--f-head); text-transform: uppercase; letter-spacing: .04em; }
+.pvp-src a .ico { width: 12px; height: 12px; }
+.pvp-src a:hover { color: var(--ac); }
+.pvp-src .m { grid-column: 1; font-size: 12.5px; color: #7d7d7d; }
+.pvp-src .pl { grid-column: 2; grid-row: 1 / 3; font: 800 30px/1 var(--f-rune, serif); color: var(--tc); min-width: 28px; text-align: center; }

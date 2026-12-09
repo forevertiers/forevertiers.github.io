@@ -67,6 +67,14 @@ cenário de raide (buffs de raide completos, os mesmos para todas as specs; 1 al
 - Tanques: dano recebido por segundo (menos é melhor), mais ameaça, autocura e chance de morrer.
 - Builds experimentais (`exp`) aparecem na linha EXP da tier list.
 
+### PvP (consenso)
+
+Ninguém mede PvP com números no Forever: o simulador e o Warcraft Logs só cobrem PvE, e não há arena. O modo **PvP**
+da tier list junta as tier lists de PvP de sites de fãs em `data/pvp.json` (a letra de cada site, a data e a fonte) e
+mostra a média (S = 4, A = 3, B = 2, C = 1, D/F = 0). Cortes: S ≥ 3,3, A ≥ 2,75, B ≥ 2, C ≥ 1,4. "Divergente" marca as
+specs em que um site está 3 letras ou mais longe de outro. Specs com menos de 3 fontes ficam sem média.
+A atualização é manual: quando um site mudar a lista, troque a letra e a data em `data/pvp.json`.
+
 ### Talentos
 
 [tools/sims/talents.py](tools/sims/talents.py) monta `data/talents.json` com as árvores do Forever (posição, pontos

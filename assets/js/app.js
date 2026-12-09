@@ -14,7 +14,7 @@
   const META = window.FT_META;
   const I18N = window.FT_I18N;
 
-  const state = { lang: pickLang(), role: 'all', cls: null, q: '', bis: null, items: null };
+  const state = { lang: pickLang(), role: 'all', cls: null, q: '', bis: null, items: null, mode: localStorage.getItem('ft-mode') === 'pvp' ? 'pvp' : 'pve' };
 
   function pickLang() {
     const saved = localStorage.getItem('ft-lang');
@@ -38,12 +38,12 @@
   async function loadData() {
     if (state.bis) return;
     const opt = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const [bis, items, sims, spells, talents] = await Promise.all([
+    const [bis, items, sims, spells, talents, pvp] = await Promise.all([
       fetch('data/bis.json').then(r => r.json()),
       fetch('data/items.json').then(r => r.json()),
-      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json')
+      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json')
     ]);
-    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents;
+    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp;
   }
 
   /* ---------------- sim numbers ----------------
@@ -86,6 +86,33 @@
   }
 
   /* ---------------- home ---------------- */
+  /* ---------------- PvP consensus ----------------
+     data/pvp.json holds each fan site's PvP letters. No sim, log or official source ranks PvP in Forever,
+     so the site averages them (S=4 ... D/F=0) and flags specs the sites disagree on. */
+  function pvpOf(specId) {
+    if (!state.pvp) return null;
+    const sc = state.pvp.scale;
+    const votes = state.pvp.sources.filter(x => x.ranks[specId]).map(x => ({ src: x, l: x.ranks[specId], v: sc[x.ranks[specId]] }));
+    if (votes.length < 3) return votes.length ? { votes, avg: null } : null;
+    const avg = votes.reduce((a, b) => a + b.v, 0) / votes.length;
+    const vs = votes.map(x => x.v), spread = Math.max(...vs) - Math.min(...vs);
+    // cuts: S needs nearly every site at S or A; 'split' means some site is 3+ letters away from another (S vs C)
+    const tier = avg >= 3.3 ? 'S' : avg >= 2.75 ? 'A' : avg >= 2 ? 'B' : avg >= 1.4 ? 'C' : 'D';
+    return { votes, avg, spread, tier, split: spread >= 3 };
+  }
+  const fmt1 = (n) => n.toLocaleString(state.lang === 'pt' ? 'pt-BR' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  function pvpCard(s, i, p) {
+    const c = CLASSES[s.cls];
+    return `<a class="spec-card reveal" style="--c:${c.color};--d:${(i * 0.02).toFixed(2)}s" href="#/spec/${s.id}">
+      <span class="ic"><img class="sp" src="${ICON(s.icon)}" alt="" loading="lazy" width="46" height="46"><img class="cl" src="${ICON(c.icon, 'small')}" alt="" loading="lazy"></span>
+      <span class="t"><b>${esc(L(s.name))}${p.split ? ` <i class="split-badge" title="${esc(t('pvp_split_hint'))}">≠ <span>${t('pvp_split')}</span></i>` : ''}</b><span>${esc(L(c.name))}</span></span>
+      <span class="num" title="${esc(t('pvp_avg'))}"><b>${fmt1(p.avg)}</b><small>${t('pvp_of4')}</small></span>
+      <span class="role" title="${esc(t('role_' + s.role))}">${roleImg(s.role, 26)}</span>
+      <span class="bar"><i style="width:${Math.max(4, p.avg / 4 * 100).toFixed(1)}%"></i></span>
+    </a>`;
+  }
+
   function specCard(s, i = 0, build = null) {
     const c = CLASSES[s.cls];
     const b = build || simBest(s.id, !!s.exp);
@@ -168,8 +195,12 @@
         <div class="section-head">
           <span class="over">${t('tl_kicker')}</span>
           <h2 class="h-lg" style="margin-top:12px">${t('tl_title')}</h2>
-          <p class="sub">${t('tl_sub')}</p>
+          <p class="sub" id="tl-sub">${t(state.mode === 'pvp' ? 'tl_sub_pvp' : 'tl_sub')}</p>
+          <div class="mode-switch" id="mode-switch" role="tablist">
+            <button data-mode="pve" class="${state.mode === 'pve' ? 'on' : ''}">PvE</button><button data-mode="pvp" class="${state.mode === 'pvp' ? 'on' : ''}">PvP</button>
+          </div>
         </div>
+        <div class="pvp-note" id="pvp-note"${state.mode === 'pvp' ? '' : ' hidden'}></div>
         <div class="filters">
           <div class="tabs" id="role-tabs">
             ${['all', ...ROLES].map(r => `<button data-role="${r}" class="${state.role === r ? 'on' : ''}">${t(r)} <span class="n">${r === 'all' ? SPECS.length : count(r)}</span></button>`).join('')}
@@ -235,6 +266,7 @@
       return true;
     };
     let i = 0;
+    if (state.mode === 'pvp') return renderPvp(match);
     const score = (s) => { const b = simBest(s.id); if (!b) return -Infinity; const v = b[METRIC[s.role]]; return lowerBetter(s.role) ? -v : v; };
     // Experimental builds sit in the tiers with the regular specs, flagged with a flask badge.
     // A simmed one takes the tier of the best regular spec of its role it matches or beats on the numbers.
@@ -264,6 +296,36 @@
     }).join('');
   }
 
+  function renderPvp(match) {
+    let i = 0;
+    const P = state.pvp;
+    const note = document.getElementById('pvp-note');
+    if (note && P) {
+      note.innerHTML = `<b>${t('pvp_note_t')}</b> ${t('pvp_note_p')} ${P.sources.map(x => `<a class="link-ac" href="${x.url}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(' · ')}`;
+    }
+    const rows = SPECS.filter(s => !s.exp && match(s)).map(s => ({ s, p: pvpOf(s.id) }));
+    const ranked = rows.filter(r => r.p && r.p.avg != null);
+    const none = rows.filter(r => !r.p || r.p.avg == null);
+    document.getElementById('tiers').innerHTML = TIERS.map(tier => {
+      const list = ranked.filter(r => r.p.tier === tier).sort((a, b) => b.p.avg - a.p.avg);
+      const nSplit = list.filter(r => r.p.split).length;
+      return `<div class="tier-row" style="--tc:var(--t-${tier})">
+        <div class="tier-label"><b>${tier}</b><small>${list.length} ${t('specs_word')}</small>${nSplit ? `<small class="exp-n">≠ ${nSplit}</small>` : ''}</div>
+        <div class="tier-items">${list.length ? list.map(r => pvpCard(r.s, i++, r.p)).join('') : `<span class="tier-empty">${t('empty')}</span>`}</div>
+      </div>`;
+    }).join('') + (none.length ? `<div class="tier-row" style="--tc:#555">
+        <div class="tier-label"><b>?</b><small>${t('pvp_few')}</small></div>
+        <div class="tier-items">${none.map(r => specCard(r.s, i++)).join('')}</div></div>` : '');
+  }
+
+  function setMode(m) {
+    state.mode = m; localStorage.setItem('ft-mode', m);
+    document.querySelectorAll('#mode-switch button').forEach(x => x.classList.toggle('on', x.dataset.mode === m));
+    document.getElementById('tl-sub').textContent = t(m === 'pvp' ? 'tl_sub_pvp' : 'tl_sub');
+    document.getElementById('pvp-note').hidden = m !== 'pvp';
+    renderTiers();
+  }
+
   function setRole(r) {
     state.role = r;
     document.querySelectorAll('#role-tabs button').forEach(x => x.classList.toggle('on', x.dataset.role === r));
@@ -290,6 +352,9 @@
       const b = e.target.closest('button'); if (b) setClass(state.cls === b.dataset.cls ? null : b.dataset.cls);
     });
     document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; renderTiers(); });
+    document.getElementById('mode-switch').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (b) setMode(b.dataset.mode);
+    });
     document.querySelectorAll('.orb a').forEach(a => a.addEventListener('click', () => setClass(a.dataset.cls)));
   }
 
@@ -519,6 +584,33 @@
     </div>`;
   }
 
+  function pvpSection(s) {
+    const P = state.pvp;
+    if (!P || s.exp) return '';
+    const p = pvpOf(s.id);
+    const head = `<div class="gear-head"><div><span class="over">${t('pvp_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('pvp_title')}</h2></div></div>`;
+    const date = (d) => new Date(d + 'T12:00:00').toLocaleDateString(state.lang === 'pt' ? 'pt-BR' : 'en-US', { day: '2-digit', month: 'short' });
+    const rows = P.sources.map(x => {
+      const l = x.ranks[s.id];
+      return `<li><a href="${x.url}" target="_blank" rel="noopener">${esc(x.name)} ${svg('ext')}</a><span class="m">${esc(L(x.mode))} · ${esc(L(x.basis))} · ${date(x.date)}</span>
+        <b class="pl" style="--tc:var(--t-${l === 'F' ? 'D' : l || 'D'})">${l || '—'}</b></li>`;
+    }).join('');
+    const w = P.world && P.world.classes[s.cls];
+    return `<section class="wrap pvp">${head}
+      <div class="num-grid">
+        <div class="num-main reveal">
+          <small>${t('pvp_cons')}</small>
+          ${p && p.avg != null ? `<div class="big pvp-big"><span style="color:var(--t-${p.tier})">${p.tier}</span><em>${fmt1(p.avg)} ${t('pvp_of4')}</em></div>
+          <div class="bigbar"><i style="width:${(p.avg / 4 * 100).toFixed(1)}%"></i></div>
+          <p class="hint${p.split ? ' warn' : ''}">${t(p.split ? 'pvp_split_long' : 'pvp_agree')}</p>` : `<p class="hint">${t('pvp_few_long')}</p>`}
+          ${w ? `<p class="hint">${t('pvp_world')}: <b style="color:var(--t-${w})">${w}</b> · <a class="link-ac" href="${P.world.url}" target="_blank" rel="noopener">${esc(P.world.name)} ${svg('ext')}</a></p>` : ''}
+        </div>
+        <div class="reveal" style="--d:.05s"><ul class="pvp-src">${rows}</ul></div>
+      </div>
+      <p class="sim-note">${t('pvp_disclaimer')}</p>
+    </section>`;
+  }
+
   function talentsSection(s, focusId) {
     const head = `<div class="gear-head"><div><span class="over">${t('tal_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('tal_title')}</h2></div></div>`;
     const trees = state.talents && state.talents.classes[s.cls];
@@ -581,6 +673,8 @@
     </section>
 
     ${numbersSection(s, focus)}
+
+    ${pvpSection(s)}
 
     ${talentsSection(s, focus)}
 
