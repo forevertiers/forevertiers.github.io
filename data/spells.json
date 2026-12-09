@@ -1,0 +1,557 @@
+{
+"item:10646": {
+"en": "Goblin Sapper Charge",
+"ic": "spell_fire_selfdestruct",
+"pt": "Carga Sapadora Goblínica"
+},
+"item:12662": {
+"en": "Demonic Rune",
+"ic": "inv_misc_rune_04",
+"pt": "Runa Demoníaca"
+},
+"item:18588": {
+"en": "Ez-Thro Dynamite II",
+"ic": "inv_misc_bomb_03",
+"pt": "Dinamite Taca-fácil II"
+},
+"item:260814": {
+"en": "SAF-T Clever Dynamite",
+"ic": "inv_misc_bomb_06",
+"pt": "Dinamite Esperto SGR-O"
+},
+"spell:10151": {
+"en": "Fireball",
+"ic": "spell_fire_flamebolt",
+"pt": "Bola de Fogo"
+},
+"spell:10161": {
+"en": "Cone of Cold",
+"ic": "spell_frost_glacier",
+"pt": "Cone de Frio"
+},
+"spell:10181": {
+"en": "Frostbolt",
+"ic": "spell_frost_frostbolt02",
+"pt": "Seta de Gelo"
+},
+"spell:10199": {
+"en": "Fire Blast",
+"ic": "spell_fire_fireball",
+"pt": "Impacto de Fogo"
+},
+"spell:10207": {
+"en": "Scorch",
+"ic": "spell_fire_soulburn",
+"pt": "Calcinar"
+},
+"spell:10274": {
+"en": "Arcane Missiles",
+"ic": "spell_nature_starfall",
+"pt": "Mísseis Arcanos"
+},
+"spell:10333": {
+"en": "Holy Strike",
+"ic": "classicon_paladin",
+"pt": "Golpe Sagrado"
+},
+"spell:10414": {
+"en": "Earth Shock",
+"ic": "spell_nature_earthshock",
+"pt": "Choque Terreno"
+},
+"spell:10438": {
+"en": "Searing Totem",
+"ic": "spell_fire_searingtotem",
+"pt": "Totem Calcinante"
+},
+"spell:10448": {
+"en": "Flame Shock",
+"ic": "spell_fire_flameshock",
+"pt": "Choque Flamejante"
+},
+"spell:10587": {
+"en": "Magma Totem",
+"ic": "spell_fire_selfdestruct",
+"pt": "Totem de Magma"
+},
+"spell:10605": {
+"en": "Chain Lightning",
+"ic": "spell_nature_chainlightning",
+"pt": "Cadeia de Raios"
+},
+"spell:10610": {
+"en": "Windfury Totem",
+"ic": "spell_nature_windfury",
+"pt": "Totem de Fúria dos Ventos"
+},
+"spell:10894": {
+"en": "Shadow Word: Pain",
+"ic": "spell_shadow_shadowwordpain",
+"pt": "Palavra Sombria: Dor"
+},
+"spell:10899": {
+"en": "Power Word: Shield",
+"ic": "spell_holy_powerwordshield",
+"pt": "Palavra de Poder: Escudo"
+},
+"spell:10915": {
+"en": "Flash Heal",
+"ic": "spell_holy_flashheal",
+"pt": "Cura Célere"
+},
+"spell:10928": {
+"en": "Renew",
+"ic": "spell_holy_renew",
+"pt": "Renovar"
+},
+"spell:10947": {
+"en": "Mind Blast",
+"ic": "spell_shadow_unholyfrenzy",
+"pt": "Impacto Mental"
+},
+"spell:11275": {
+"en": "Rupture",
+"ic": "ability_rogue_rupture",
+"pt": "Ruptura"
+},
+"spell:11281": {
+"en": "Backstab",
+"ic": "ability_backstab",
+"pt": "Punhalada pelas Costas"
+},
+"spell:11290": {
+"en": "Garrote",
+"ic": "ability_rogue_garrote",
+"pt": "Garrote"
+},
+"spell:11294": {
+"en": "Sinister Strike",
+"ic": "spell_shadow_ritualofsacrifice",
+"pt": "Golpe Sinistro"
+},
+"spell:11300": {
+"en": "Eviscerate",
+"ic": "ability_rogue_eviscerate",
+"pt": "Eviscerar"
+},
+"spell:11337": {
+"en": "Instant Poison VI",
+"ic": "ability_poisons",
+"pt": "Veneno Instantâneo VI"
+},
+"spell:11354": {
+"en": "Deadly Poison IV",
+"ic": "ability_rogue_dualweild",
+"pt": "Veneno Mortal IV"
+},
+"spell:11567": {
+"en": "Heroic Strike",
+"ic": "ability_rogue_ambush",
+"pt": "Golpe Heroico"
+},
+"spell:11574": {
+"en": "Rend",
+"ic": "ability_gouge",
+"pt": "Dilacerar"
+},
+"spell:11581": {
+"en": "Thunder Clap",
+"ic": "spell_nature_thunderclap",
+"pt": "Trovoada"
+},
+"spell:11585": {
+"en": "Overpower",
+"ic": "ability_meleedamage",
+"pt": "Subjugar"
+},
+"spell:11601": {
+"en": "Revenge",
+"ic": "ability_warrior_revenge",
+"pt": "Revanche"
+},
+"spell:11605": {
+"en": "Slam",
+"ic": "ability_warrior_decisivestrike",
+"pt": "Batida"
+},
+"spell:11661": {
+"en": "Shadow Bolt",
+"ic": "spell_shadow_shadowbolt",
+"pt": "Seta Sombria"
+},
+"spell:11668": {
+"en": "Immolate",
+"ic": "spell_fire_immolation",
+"pt": "Imolação"
+},
+"spell:11672": {
+"en": "Corruption",
+"ic": "spell_shadow_abominationexplosion",
+"pt": "Corrupção"
+},
+"spell:11713": {
+"en": "Bane of Agony",
+"ic": "spell_shadow_curseofsargeras",
+"pt": "Ruína da Agonia"
+},
+"spell:1235827": {
+"en": "Lacerate",
+"ic": "ability_druid_lacerate",
+"pt": "Lacerar"
+},
+"spell:1237313": {
+"en": "Frostfire Bolt",
+"ic": "ability_mage_frostfirebolt",
+"pt": "Seta de Fogofrio"
+},
+"spell:1238070": {
+"en": "Primal Bite",
+"ic": "ability_racial_cannibalize",
+"pt": "Mordida Primeva"
+},
+"spell:1239570": {
+"en": "Holy Shield",
+"ic": "spell_holy_blessingofprotection",
+"pt": "Escudo Sagrado"
+},
+"spell:1239700": {
+"en": "Arcane Blast",
+"ic": "spell_arcane_blast",
+"pt": "Impacto Arcano"
+},
+"spell:1240047": {
+"en": "Ice Lance",
+"ic": "spell_frost_frostblast",
+"pt": "Lança de Gelo"
+},
+"spell:1241584": {
+"en": "Mutilate",
+"ic": "ability_rogue_deadlybrew",
+"pt": "Mutilar"
+},
+"spell:1280349": {
+"en": "Consecration",
+"ic": "spell_holy_innerfire",
+"pt": "Consagração"
+},
+"spell:1293527": {
+"en": "Summon Hawk",
+"ic": "ability_hunter_animalhandler",
+"pt": "Evocar Falcão"
+},
+"spell:1293813": {
+"en": "Incinerate",
+"ic": "spell_fire_burnout",
+"pt": "Incinerar"
+},
+"spell:1308777": {
+"en": "Shield Spike",
+"ic": "temp",
+"pt": "Espigão de Escudo"
+},
+"spell:1309636": {
+"en": "Shadow Word: Death",
+"ic": "spell_shadow_demonicfortitude",
+"pt": "Palavra Sombria: Morte"
+},
+"spell:1310786": {
+"en": "Sniper Shot",
+"ic": "hunter_pvp_snipershot",
+"pt": "Tiro de Franco-atirador"
+},
+"spell:1316697": {
+"en": "Wrack",
+"ic": "ability_deathknight_hemorrhagicfever",
+"pt": "Destruição"
+},
+"spell:1317257": {
+"en": "Strider Kick",
+"ic": "ability_hunter_pet_tallstrider",
+"pt": "Chute de Moa"
+},
+"spell:1325758": {
+"en": "Death Mark",
+"ic": "ability_creature_cursed_02",
+"pt": "Marca da Morte"
+},
+"spell:1326082": {
+"en": "Arcane Wrath",
+"ic": "ability_mage_netherwindpresence",
+"pt": "Ira Arcana"
+},
+"spell:1329549": {
+"en": "Shank",
+"ic": "ability_theblackarrow",
+"pt": "Estocar"
+},
+"spell:13555": {
+"en": "Serpent Sting",
+"ic": "ability_hunter_quickshot",
+"pt": "Picada de Serpente"
+},
+"spell:14266": {
+"en": "Raptor Strike",
+"ic": "ability_meleedamage",
+"pt": "Golpe do Raptor"
+},
+"spell:14271": {
+"en": "Mongoose Bite",
+"ic": "ability_hunter_swiftstrike",
+"pt": "Mordida de Mangusto"
+},
+"spell:14287": {
+"en": "Arcane Shot",
+"ic": "ability_impalingbolt",
+"pt": "Tiro Arcano"
+},
+"spell:14305": {
+"en": "Immolation Trap",
+"ic": "spell_fire_flameshock",
+"pt": "Armadilha Imolante"
+},
+"spell:15208": {
+"en": "Lightning Bolt",
+"ic": "spell_nature_lightning",
+"pt": "Raio"
+},
+"spell:15851": {
+"en": "Dragonbreath Chili",
+"ic": "spell_fire_incinerate",
+"pt": "Chili Bafo de Dragão"
+},
+"spell:16511": {
+"en": "Hemorrhage",
+"ic": "spell_shadow_lifedrain",
+"pt": "Hemorragia"
+},
+"spell:16624": {
+"en": "Thorium Shield Spike",
+"ic": "temp",
+"pt": "Espigão de Escudo de Tório"
+},
+"spell:1680": {
+"en": "Whirlwind",
+"ic": "ability_whirlwind",
+"pt": "Redemoinho"
+},
+"spell:17364": {
+"en": "Stormstrike",
+"ic": "ability_shaman_stormstrike",
+"pt": "Ataque da Tempestade"
+},
+"spell:17923": {
+"en": "Searing Pain",
+"ic": "spell_fire_soulburn",
+"pt": "Dor Lancinante"
+},
+"spell:17924": {
+"en": "Soul Fire",
+"ic": "spell_fire_fireball02",
+"pt": "Fogo d'Alma"
+},
+"spell:17926": {
+"en": "Death Coil",
+"ic": "spell_shadow_deathcoil",
+"pt": "Espiral da Morte"
+},
+"spell:18807": {
+"en": "Mind Flay",
+"ic": "spell_shadow_siphonmana",
+"pt": "Açoite Mental"
+},
+"spell:18809": {
+"en": "Pyroblast",
+"ic": "spell_fire_fireball02",
+"pt": "Ignimpacto"
+},
+"spell:18871": {
+"en": "Shadowburn",
+"ic": "spell_shadow_scourgebuild",
+"pt": "Sombra Ardente"
+},
+"spell:18881": {
+"en": "Siphon Life",
+"ic": "spell_shadow_requiem",
+"pt": "Sifão de Vida"
+},
+"spell:18932": {
+"en": "Conflagrate",
+"ic": "spell_fire_fireball",
+"pt": "Conflagrar"
+},
+"spell:19280": {
+"en": "Devouring Plague",
+"ic": "spell_shadow_devouringplague",
+"pt": "Peste Devoradora"
+},
+"spell:20240": {
+"en": "Retaliation",
+"ic": "ability_warrior_challange",
+"pt": "Retaliação"
+},
+"spell:20414": {
+"en": "Judgement of Fury",
+"ic": "spell_holy_retributionaura",
+"pt": "Julgamento da Fúria"
+},
+"spell:20418": {
+"en": "Seal of Fury",
+"ic": "spell_holy_retributionaura",
+"pt": "Selo da Fúria"
+},
+"spell:20424": {
+"en": "Seal of Command",
+"ic": "ability_warrior_innerrage",
+"pt": "Selo de Comando"
+},
+"spell:20662": {
+"en": "Execute",
+"ic": "inv_sword_48",
+"pt": "Executar"
+},
+"spell:20904": {
+"en": "Aimed Shot",
+"ic": "inv_spear_07",
+"pt": "Tiro Certo"
+},
+"spell:20968": {
+"en": "Judgement of Command",
+"ic": "ability_warrior_innerrage",
+"pt": "Julgamento de Comando"
+},
+"spell:21553": {
+"en": "Mortal Strike",
+"ic": "ability_warrior_savageblow",
+"pt": "Golpe Mortal"
+},
+"spell:22829": {
+"en": "Ferocious Bite",
+"ic": "ability_druid_ferociousbite",
+"pt": "Mordida Feroz"
+},
+"spell:23894": {
+"en": "Bloodthirst",
+"ic": "spell_nature_bloodlust",
+"pt": "Sede de Sangue"
+},
+"spell:23925": {
+"en": "Shield Slam",
+"ic": "inv_shield_05",
+"pt": "Escudada"
+},
+"spell:24239": {
+"en": "Hammer of Wrath",
+"ic": "ability_thunderclap",
+"pt": "Martelo da Ira"
+},
+"spell:24977": {
+"en": "Insect Swarm",
+"ic": "spell_nature_insectswarm",
+"pt": "Nuvem de Insetos"
+},
+"spell:25713": {
+"en": "Seal of Righteousness",
+"ic": "ability_thunderbolt",
+"pt": "Selo da Retidão"
+},
+"spell:25902": {
+"en": "Holy Shock",
+"ic": "spell_holy_searinglight",
+"pt": "Choque Sagrado"
+},
+"spell:2643": {
+"en": "Multi-Shot",
+"ic": "ability_upgrademoonglaive",
+"pt": "Tiro Múltiplo"
+},
+"spell:27655": {
+"en": "Flame Lash",
+"ic": "spell_fire_flameshock",
+"pt": "Açoite Flamejante"
+},
+"spell:408345": {
+"en": "Fire Nova",
+"ic": "spell_fire_sealoffire",
+"pt": "Nova de Fogo"
+},
+"spell:412538": {
+"en": "Ignite",
+"ic": "spell_fire_incinerate",
+"pt": "Incendiar"
+},
+"spell:412609": {
+"en": "Deep Wound",
+"ic": "ability_backstab",
+"pt": "Ferida Profunda"
+},
+"spell:414647": {
+"en": "Lacerate",
+"ic": "ability_druid_lacerate",
+"pt": "Lacerar"
+},
+"spell:439440": {
+"en": "Windfury Weapon",
+"ic": "spell_nature_cyclone",
+"pt": "Arma de Fúria dos Ventos"
+},
+"spell:456544": {
+"en": "Holy Shield",
+"ic": "spell_holy_blessingofprotection",
+"pt": "Escudo Sagrado"
+},
+"spell:603": {
+"en": "Bane of Doom",
+"ic": "spell_shadow_auraofdarkness",
+"pt": "Ruína do Destino"
+},
+"spell:6063": {
+"en": "Heal",
+"ic": "spell_holy_heal02",
+"pt": "Cura"
+},
+"spell:6064": {
+"en": "Heal",
+"ic": "spell_holy_heal02",
+"pt": "Cura"
+},
+"spell:9830": {
+"en": "Shred",
+"ic": "spell_shadow_vampiricaura",
+"pt": "Despedaçar"
+},
+"spell:9835": {
+"en": "Moonfire",
+"ic": "spell_nature_starfall",
+"pt": "Fogo Lunar"
+},
+"spell:9876": {
+"en": "Starfire",
+"ic": "spell_arcane_starfire",
+"pt": "Fogo Estelar"
+},
+"spell:9881": {
+"en": "Maul",
+"ic": "ability_druid_maul",
+"pt": "Malho"
+},
+"spell:9896": {
+"en": "Rip",
+"ic": "ability_ghoulfrenzy",
+"pt": "Rasgar"
+},
+"spell:9904": {
+"en": "Rake",
+"ic": "ability_druid_disembowel",
+"pt": "Estraçalhar"
+},
+"spell:9910": {
+"en": "Thorns",
+"ic": "spell_nature_thorns",
+"pt": "Espinhos"
+},
+"spell:9912": {
+"en": "Wrath",
+"ic": "spell_nature_abolishmagic",
+"pt": "Ira"
+}
+}

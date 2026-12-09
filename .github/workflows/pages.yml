@@ -1,0 +1,47 @@
+# Publishes the site on GitHub Pages: on every push to main, and after the sim bot commits new numbers
+# (a push made by the bot's own token does not start other workflows, so this listens for the bot to finish).
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Update sim numbers']
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          cp -r index.html .nojekyll LICENSE data _site/
+          mkdir -p _site/assets
+          cp -r assets/css assets/js _site/assets/
+          mkdir -p _site/assets/img
+          find assets/img -maxdepth 1 -type f -exec cp {} _site/assets/img/ \;
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

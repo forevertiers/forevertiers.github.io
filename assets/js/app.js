@@ -1,0 +1,604 @@
+(() => {
+  const ICON = (name, size = 'large') => `https://wow.zamimg.com/images/wow/icons/${size}/${name}.jpg`;
+  const IMG = {
+    logo: 'assets/img/wow-forever-logo.png',
+    hero: 'assets/img/hero.webp',
+    raid: 'assets/img/banner-raid.webp',
+    // official Blizzard role icons (LFG atlas), served by Wowhead's CDN like the class icons
+    role: (r) => `https://wow.zamimg.com/images/wow/TextureAtlas/live/ui-lfg-roleicon-${r}.webp`
+  };
+  const TIERS = ['S', 'A', 'B', 'C', 'D'];
+  const ROLES = ['dps', 'tank', 'healer'];
+  const CLASSES = window.FT_CLASSES;
+  const SPECS = window.FT_SPECS;
+  const META = window.FT_META;
+  const I18N = window.FT_I18N;
+
+  const state = { lang: pickLang(), role: 'all', cls: null, q: '', bis: null, items: null };
+
+  function pickLang() {
+    const saved = localStorage.getItem('ft-lang');
+    if (saved === 'pt' || saved === 'en') return saved;
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+    return langs.some(l => /^pt\b/i.test(l)) ? 'pt' : 'en';
+  }
+  const t = (k) => k.split('.').reduce((o, p) => (o ? o[p] : undefined), I18N[state.lang]) ?? k;
+  const L = (o) => (o ? o[state.lang] || o.en : '');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const svg = (id, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const itemUrl = (id) => `https://www.wowhead.com/forever/${state.lang === 'pt' ? 'pt/' : ''}item=${id}`;
+  const fmtDate = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(state.lang === 'pt' ? 'pt-BR' : 'en-US', { day: '2-digit', month: 'short' });
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // role icon: generated 3D art, with an SVG fallback if the image is missing
+  const roleImg = (r, size) => `<img src="${IMG.role(r)}" alt="" width="${size}" height="${size}" onerror="this.outerHTML='${svg(r).replace(/"/g, '&quot;')}'">`;
+
+  const app = document.getElementById('app');
+
+  async function loadData() {
+    if (state.bis) return;
+    const opt = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const [bis, items, sims, spells] = await Promise.all([
+      fetch('data/bis.json').then(r => r.json()),
+      fetch('data/items.json').then(r => r.json()),
+      opt('data/sims.json'), opt('data/spells.json')
+    ]);
+    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {};
+  }
+
+  /* ---------------- sim numbers ----------------
+     data/sims.json comes from tools/sims/run.py (WoWSims Forever, one shared raid scenario).
+     DPS specs rank by DPS, healers by HPS (heals + absorbs), tanks by damage taken per second (lower is better). */
+  const METRIC = { dps: 'dps', healer: 'hps', tank: 'dtps' };
+  const lowerBetter = (role) => role === 'tank';
+  const fmtN = (n) => Math.round(n).toLocaleString(state.lang === 'pt' ? 'pt-BR' : 'en-US');
+  const simBuilds = (specId) => (state.sims ? state.sims.builds.filter(b => b.spec === specId) : []);
+  function simBest(specId, withExp = false) {
+    const list = simBuilds(specId).filter(b => withExp || !b.exp);
+    if (!list.length) return null;
+    const m = METRIC[list[0].role];
+    return list.reduce((a, b) => ((lowerBetter(b.role) ? b[m] < a[m] : b[m] > a[m]) ? b : a));
+  }
+  function roleBoard(role) {
+    // best regular build of every spec of the role, best first
+    const rows = SPECS.filter(x => x.role === role && !x.exp).map(x => ({ spec: x, b: simBest(x.id) })).filter(r => r.b);
+    const m = METRIC[role];
+    rows.sort((a, b) => (lowerBetter(role) ? a.b[m] - b.b[m] : b.b[m] - a.b[m]));
+    return rows;
+  }
+  function barPct(role, v) {
+    const rows = roleBoard(role);
+    if (!rows.length || !v) return 0;
+    const m = METRIC[role], top = rows[0].b[m];
+    return Math.max(4, Math.min(100, lowerBetter(role) ? (top / v) * 100 : (v / top) * 100));
+  }
+  const metricLabel = (role) => t('m_' + METRIC[role]);
+
+  /* ---------------- chrome ---------------- */
+  function renderChrome() {
+    document.documentElement.lang = state.lang === 'pt' ? 'pt-BR' : 'en';
+    const set = (id, k) => { const el = document.getElementById(id); if (el) el.textContent = t(k); };
+    set('nav-tiers', 'nav_tiers'); set('nav-roles', 'nav_roles'); set('nav-method', 'nav_method');
+    set('foot-l-tiers', 'nav_tiers'); set('foot-l-roles', 'nav_roles'); set('foot-l-method', 'nav_method');
+    set('foot-h-site', 'foot_h_site'); set('foot-h-src', 'foot_h_src');
+    set('foot-a', 'foot_a'); set('foot-b', 'foot_b'); set('foot-c', 'foot_c'); set('foot-copy', 'foot_copy'); set('foot-tag', 'foot_tag');
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === state.lang));
+  }
+
+  /* ---------------- home ---------------- */
+  function specCard(s, i = 0, build = null) {
+    const c = CLASSES[s.cls];
+    const b = build || simBest(s.id, !!s.exp);
+    const m = METRIC[s.role];
+    const num = b && b[m] ? `<span class="num" title="${esc(metricLabel(s.role))}"><b>${fmtN(b[m])}</b><small>${t('u_' + m)}</small></span>`
+      : `<span class="num none"><small>${t('no_sim_short')}</small></span>`;
+    const sub = build ? esc(build.name) : esc(L(c.name));
+    const isExp = !!(s.exp || (b && b.exp));
+    return `<a class="spec-card reveal${b ? '' : ' nosim'}${isExp ? ' is-exp' : ''}" style="--c:${c.color};--d:${(i * 0.02).toFixed(2)}s" href="#/spec/${s.id}${build ? '?b=' + build.id : ''}">
+      <span class="ic"><img class="sp" src="${ICON(s.icon)}" alt="" loading="lazy" width="46" height="46"><img class="cl" src="${ICON(c.icon, 'small')}" alt="" loading="lazy"></span>
+      <span class="t"><b>${esc(L(s.name))}${isExp ? ` <i class="exp-badge" title="${esc(t('exp_hint'))}">${svg('flask')}<span>${t('exp_short')}</span></i>` : ''}</b><span>${sub}</span></span>
+      ${num}
+      <span class="role" title="${esc(t('role_' + s.role))}">${roleImg(s.role, 26)}</span>
+      ${b && b[m] ? `<span class="bar"><i style="width:${barPct(s.role, b[m]).toFixed(1)}%"></i></span>` : ''}
+    </a>`;
+  }
+
+  function home() {
+    const nItems = state.bis ? new Set(Object.values(state.bis).flatMap(b => b.slots.flatMap(s => s.items.map(i => i.id)))).size : 0;
+    const orbit = Object.entries(CLASSES).map(([k, c], i, a) =>
+      `<div class="orb" style="--c:${c.color}"><a href="#tierlist" data-cls="${k}" aria-label="${esc(L(c.name))}"><img src="${ICON(c.icon)}" alt="" width="64" height="64" draggable="false"></a><span class="orb-name">${esc(L(c.name))}</span></div>`).join('');
+    const count = (r) => SPECS.filter(s => s.role === r).length;
+    const top = (r) => (roleBoard(r)[0] || {}).spec || SPECS.filter(s => s.role === r && !s.exp).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier))[0];
+
+    app.innerHTML = `
+    <header class="hero">
+      <div class="hero-art" style="background-image:url('${IMG.hero}')"></div>
+      <div class="wrap hero-inner">
+        <div class="orbit-stage" id="orbit-stage">
+          <div class="orbit-floor"></div>
+          <img class="logo-core" src="${IMG.logo}" alt="World of Warcraft: Forever">
+          <svg class="orbit-ring" aria-hidden="true"><ellipse id="orbit-ring"/></svg>
+          <div class="orbit" id="orbit">${orbit}</div>
+        </div>
+        <span class="over reveal">${t('hero_over')}</span>
+        <h1 class="h-xl reveal" style="--d:.06s">${t('hero_t1')} <span>${t('hero_t2')}</span></h1>
+        <p class="sub reveal" style="--d:.12s">${t('hero_sub')}</p>
+        <div class="hero-cta reveal" style="--d:.18s">
+          <a class="btn btn-ac" href="#tierlist">${t('cta_tiers')} ${svg('arrow')}</a>
+          <a class="btn btn-ghost" href="#method">${t('cta_method')}</a>
+        </div>
+        <p class="fan-note">${t('fan_note')}</p>
+      </div>
+    </header>
+
+    <div class="statbar"><div class="wrap">
+      <div class="stat"><b>${SPECS.length}</b><span>${t('st_specs')}</span></div>
+      <div class="stat"><b>${nItems}</b><span>${t('st_items')}</span></div>
+      <div class="stat"><b>${fmtDate(META.updated)}</b><span>${t('st_updated')}</span></div>
+      <div class="stat live"><b>3</b><span>${t('st_live')}</span></div>
+    </div></div>
+
+    <section class="section" id="roles">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="over">${t('roles_over')}</span>
+          <h2 class="h-lg" style="margin-top:12px">${t('roles_title')}</h2>
+          <p class="sub">${t('roles_sub')}</p>
+        </div>
+        <div class="roles">
+          ${ROLES.map((r, i) => {
+            const tp = top(r), c = CLASSES[tp.cls];
+            return `<button class="role-card reveal ${state.role === r ? 'on' : ''}" data-role="${r}" style="--d:${i * 0.08}s">
+              <div class="art">${roleImg(r, 190).replace('<svg class="ico"', '<svg class="fallback"')}</div>
+              <div class="body">
+                <h3 class="h-md">${t(r)}</h3>
+                <div class="meta">
+                  <small>${count(r)} ${t('specs_word')}</small>
+                  <span class="top">${t('top_pick')}: <img src="${ICON(tp.icon, 'small')}" alt=""> <span style="color:${c.color}">${esc(L(tp.name))}</span></span>
+                </div>
+              </div>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tierlist" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="over">${t('tl_kicker')}</span>
+          <h2 class="h-lg" style="margin-top:12px">${t('tl_title')}</h2>
+          <p class="sub">${t('tl_sub')}</p>
+        </div>
+        <div class="filters">
+          <div class="tabs" id="role-tabs">
+            ${['all', ...ROLES].map(r => `<button data-role="${r}" class="${state.role === r ? 'on' : ''}">${t(r)} <span class="n">${r === 'all' ? SPECS.length : count(r)}</span></button>`).join('')}
+          </div>
+          <div class="chips ${state.cls ? 'filtered' : ''}" id="cls-chips">
+            ${Object.entries(CLASSES).map(([k, c]) => `<button class="chip ${state.cls === k ? 'on' : ''}" style="--c:${c.color}" data-cls="${k}" title="${esc(L(c.name))}"><img src="${ICON(c.icon, 'medium')}" alt="${esc(L(c.name))}"></button>`).join('')}
+          </div>
+          <label class="search">${svg('search')}<input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(state.q)}"></label>
+        </div>
+        <div class="tiers" id="tiers"></div>
+      </div>
+    </section>
+
+    <section class="banner">
+      <div class="banner-art" style="background-image:url('${IMG.raid}')"></div>
+      <div class="wrap"><div class="copy">
+        <span class="over">${t('raid_over')}</span>
+        <h2 class="h-lg" style="margin-top:12px">${t('raid_title')}</h2>
+        <div class="raid-list"><span>Barrow Deeps</span><span>Hyjal Summit</span><span>Onyxia's Lair</span></div>
+        <p>${t('raid_p')}</p>
+        <a class="btn btn-ac" href="#method">${t('raid_cta')} ${svg('arrow')}</a>
+      </div></div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="over">${t('m_kicker')}</span>
+          <h2 class="h-lg" style="margin-top:12px">${t('m_title')}</h2>
+          <p class="sub">${t('m_sub')}</p>
+        </div>
+        <div class="method">
+          <div><div class="num">I</div><h3>${t('m1_t')}</h3><p>${t('m1_p')}</p>
+            <div class="links">
+              <a class="link-ac" href="${META.sources.dps}" target="_blank" rel="noopener">DPS ${svg('ext')}</a>
+              <a class="link-ac" href="${META.sources.tank}" target="_blank" rel="noopener">${t('tank')} ${svg('ext')}</a>
+              <a class="link-ac" href="${META.sources.healer}" target="_blank" rel="noopener">${t('healer')} ${svg('ext')}</a>
+            </div></div>
+          <div><div class="num">II</div><h3>${t('m2_t')}</h3><p>${t('m2_p')}</p>
+            <div class="links"><a class="link-ac" href="https://www.wowhead.com/forever/guides/classes" target="_blank" rel="noopener">Wowhead ${svg('ext')}</a></div></div>
+          <div><div class="num">III</div><h3>${t('m3_t')}</h3><p>${t('m3_p')}</p>
+            <div class="links"><a class="link-ac" href="${itemUrl(12640)}" target="_blank" rel="noopener">${esc(state.items && state.lang === 'pt' && state.items[12640]?.pt || 'Lionheart Helm')} ${svg('ext')}</a></div></div>
+          <div><div class="num">IV</div><h3>${t('m4_t')}</h3><p>${t('m4_p')}</p>
+            <div class="links"><a class="link-ac" href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever ${svg('ext')}</a></div></div>
+        </div>
+      </div>
+    </section>`;
+
+    renderTiers();
+    bindHome();
+    bindOrbit();
+  }
+
+  function renderTiers() {
+    const q = state.q.trim().toLowerCase();
+    const match = (s) => {
+      if (state.role !== 'all' && s.role !== state.role) return false;
+      if (state.cls && s.cls !== state.cls) return false;
+      if (q) {
+        const hay = [s.name.en, s.name.pt, CLASSES[s.cls].name.en, CLASSES[s.cls].name.pt].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    };
+    let i = 0;
+    const score = (s) => { const b = simBest(s.id); if (!b) return -Infinity; const v = b[METRIC[s.role]]; return lowerBetter(s.role) ? -v : v; };
+    // Experimental builds sit in the tiers with the regular specs, flagged with a flask badge.
+    // A simmed one takes the tier of the best regular spec of its role it matches or beats on the numbers.
+    const expTier = (role, v) => {
+      const board = roleBoard(role), m = METRIC[role];
+      if (!board.length) return 'C';
+      const hit = board.find(r => (lowerBetter(role) ? r.b[m] >= v : r.b[m] <= v));
+      return (hit || board[board.length - 1]).spec.tier;
+    };
+    const exp = [
+      ...(state.sims ? state.sims.builds.filter(b => b.exp) : []).map(b => ({ s: SPECS.find(x => x.id === b.spec), b })).filter(r => r.s && match(r.s))
+        .map(r => ({ ...r, tier: expTier(r.s.role, r.b[METRIC[r.s.role]]), v: r.b[METRIC[r.s.role]] })),
+      ...SPECS.filter(s => s.exp && match(s)).map(s => ({ s, b: simBest(s.id, true), tier: s.tier, v: null }))
+        .map(r => (r.b ? { ...r, tier: expTier(r.s.role, r.b[METRIC[r.s.role]]), v: r.b[METRIC[r.s.role]] } : r))
+    ];
+    document.getElementById('tiers').innerHTML = TIERS.map(tier => {
+      // regular specs and experimental builds together, ordered by role then by the number
+      const list = [
+        ...SPECS.filter(s => s.tier === tier && !s.exp && match(s)).map(s => ({ s, b: null, v: score(s) })),
+        ...exp.filter(r => r.tier === tier).map(r => ({ ...r, v: r.v == null ? -Infinity : (lowerBetter(r.s.role) ? -r.v : r.v) }))
+      ].sort((a, b) => (a.s.role === b.s.role ? b.v - a.v : ['dps', 'tank', 'healer'].indexOf(a.s.role) - ['dps', 'tank', 'healer'].indexOf(b.s.role)));
+      const nExp = list.filter(r => r.b && r.b.exp || r.s.exp).length;
+      return `<div class="tier-row" style="--tc:var(--t-${tier})">
+        <div class="tier-label"><b>${tier}</b><small>${list.length} ${t('specs_word')}</small>${nExp ? `<small class="exp-n">${svg('flask')} ${nExp}</small>` : ''}</div>
+        <div class="tier-items">${list.length ? list.map(r => specCard(r.s, i++, r.b && r.b.exp ? r.b : null)).join('') : `<span class="tier-empty">${t('empty')}</span>`}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function setRole(r) {
+    state.role = r;
+    document.querySelectorAll('#role-tabs button').forEach(x => x.classList.toggle('on', x.dataset.role === r));
+    document.querySelectorAll('.role-card').forEach(x => x.classList.toggle('on', x.dataset.role === r));
+    renderTiers();
+  }
+  function setClass(k) {
+    state.cls = k;
+    const wrap = document.getElementById('cls-chips');
+    wrap.classList.toggle('filtered', !!k);
+    wrap.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.cls === k));
+    renderTiers();
+  }
+
+  function bindHome() {
+    document.getElementById('role-tabs').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (b) setRole(b.dataset.role);
+    });
+    document.querySelectorAll('.role-card').forEach(b => b.addEventListener('click', () => {
+      setRole(state.role === b.dataset.role ? 'all' : b.dataset.role);
+      document.getElementById('tierlist').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+    }));
+    document.getElementById('cls-chips').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (b) setClass(state.cls === b.dataset.cls ? null : b.dataset.cls);
+    });
+    document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; renderTiers(); });
+    document.querySelectorAll('.orb a').forEach(a => a.addEventListener('click', () => setClass(a.dataset.cls)));
+  }
+
+  /* Orbit: icons travel on an ellipse but always face the viewer (billboards).
+     Depth is faked with scale, brightness, blur and z-order, so no icon ever turns
+     edge-on. Hover/focus pauses it and names the class; drag flicks it with inertia. */
+  let orbitRaf = 0;
+  function stopOrbit() { cancelAnimationFrame(orbitRaf); orbitRaf = 0; }
+
+  function bindOrbit() {
+    stopOrbit();
+    const stage = document.getElementById('orbit-stage');
+    if (!stage) return;
+    const orbs = [...stage.querySelectorAll('.orb')];
+    const ring = document.getElementById('orbit-ring');
+    const art = document.querySelector('.hero-art');
+    const N = orbs.length, TAU = Math.PI * 2;
+    const still = reduced();
+    const BASE = still ? 0 : 0.0028;           // rad per frame (~37 s per turn)
+    let rot = 0, vel = BASE, hover = null, drag = null, moved = 0;
+    let mx = 0, my = 0, tx = 0, ty = 0;        // mouse target / smoothed tilt
+
+    const frame = () => {
+      if (!stage.isConnected) return stopOrbit();
+      const w = stage.clientWidth, h = stage.clientHeight;
+      const small = w < 520;
+      const R = Math.min(w * 0.46, 290);
+      const RY = R * (0.33 + ty * 0.16);       // mouse Y opens/closes the ellipse
+      const roll = tx * 0.14;                  // mouse X rolls the ring plane
+      const cy = h * 0.06;
+      if (!drag) {
+        const target = hover ? 0 : BASE;
+        vel += (target - vel) * (hover ? 0.12 : 0.03);
+      }
+      rot += vel;
+      tx += (mx - tx) * 0.06; ty += (my - ty) * 0.06;
+      const cr = Math.cos(roll), sr = Math.sin(roll);
+      orbs.forEach((o, i) => {
+        const a = rot + (i / N) * TAU;
+        const x0 = Math.sin(a) * R, z = Math.cos(a), y0 = z * RY + cy;
+        const x = x0 * cr - (y0 - cy) * sr, y = x0 * sr + (y0 - cy) * cr + cy;
+        const d = (z + 1) / 2;                 // 0 back .. 1 front
+        const isH = o === hover;
+        const sc = (small ? 0.55 : 0.62) + d * 0.5 + (isH ? 0.22 : 0);
+        o.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+        o.style.zIndex = isH ? 300 : z > 0 ? 100 + Math.round(d * 100) : Math.round(d * 40);
+        o.style.filter = isH ? 'none' : `brightness(${(0.45 + d * 0.55).toFixed(2)}) blur(${((1 - d) * 1.2).toFixed(2)}px)`;
+        o.style.opacity = (0.55 + d * 0.45).toFixed(2);
+      });
+      if (ring) {
+        ring.setAttribute('cx', w / 2); ring.setAttribute('cy', h / 2 + cy);
+        ring.setAttribute('rx', R); ring.setAttribute('ry', Math.max(RY, 1));
+        ring.setAttribute('transform', `rotate(${(roll * 180 / Math.PI).toFixed(2)} ${w / 2} ${h / 2 + cy})`);
+      }
+      if (art && !still) art.style.transform = `scale(1.06) translate(${tx * -14}px, ${ty * -10}px)`;
+      orbitRaf = requestAnimationFrame(frame);
+    };
+
+    orbs.forEach(o => {
+      const on = () => { hover = o; stage.classList.add('has-hover'); };
+      const off = () => { if (hover === o) hover = null; stage.classList.remove('has-hover'); };
+      o.addEventListener('pointerenter', on); o.addEventListener('pointerleave', off);
+      o.firstElementChild.addEventListener('focus', on); o.firstElementChild.addEventListener('blur', off);
+    });
+
+    // drag / flick to spin
+    stage.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, last: e.clientX, t: performance.now() }; moved = 0;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.last; drag.last = e.clientX;
+      moved += Math.abs(dx);
+      if (moved > 4) { stage.classList.add('dragging'); hover = null; }
+      const dv = dx * 0.006; rot += dv; vel = dv;
+    });
+    const end = () => {
+      if (!drag) return;
+      drag = null; stage.classList.remove('dragging');
+      vel = Math.max(-0.12, Math.min(0.12, vel));
+    };
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    // a drag must not count as a click on the icon under the pointer
+    stage.addEventListener('click', e => { if (moved > 4) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    window.onmousemove = (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; };
+    frame();
+  }
+
+  /* ---------------- spec page ---------------- */
+  const SKILL_PT = {
+    Blacksmithing: 'Ferraria', Leatherworking: 'Couraria', Tailoring: 'Alfaiataria', Engineering: 'Engenharia',
+    Enchanting: 'Encantamento', Jewelcrafting: 'Joalheria', Alchemy: 'Alquimia', Cooking: 'Culinária', Crafted: 'Fabricado'
+  };
+  const skill = (n) => (state.lang === 'pt' ? SKILL_PT[n] || n : n);
+  const itemName = (x) => (state.lang === 'pt' && x.pt ? x.pt : x.n);
+  const qc = (q) => `var(--q${q ?? 1})`;
+  const missing = (id) => ({ n: `#${id}`, q: 1, ic: 'inv_misc_questionmark' });
+
+  function srcHtml(it) {
+    if (!it.src) return it.zone ? `${svg('pin')}<span>${esc(it.zone)}</span>` : '';
+    const s = it.src;
+    let icon = 'pin', label = s.n;
+    if (s.t === 'npc') icon = 'npc';
+    if (s.t === 'craft') { icon = 'craft'; label = `${t('craft')}: ${skill(s.n)}`; }
+    if (s.t === 'quest') { icon = 'quest'; label = `${t('quest')}: ${s.n}`; }
+    if (s.t === 'rep') label = `${t('rep')}: ${s.n}`;
+    const where = it.zone && s.t === 'npc' ? ` · ${esc(it.zone)}` : '';
+    return `${svg(icon)}<span>${esc(label)}${where}</span>`;
+  }
+  const srcShort = (a) => {
+    if (!a.src) return a.zone || '';
+    return a.src.t === 'craft' ? `${t('craft')}: ${skill(a.src.n)}` : a.src.n;
+  };
+
+  function slotCard(slot, i) {
+    const [top, ...rest] = slot.items;
+    const it = state.items[top.id] || missing(top.id);
+    const alts = rest.length ? `<details class="alts"><summary><span>+${rest.length} ${rest.length === 1 ? t('alt1') : t('alts')}</span>${svg('chev')}</summary><ul>
+      ${rest.map(a => {
+        const x = state.items[a.id] || missing(a.id);
+        return `<li style="--qc:${qc(x.q)}"><span class="iic"><img src="${ICON(x.ic, 'medium')}" alt="" loading="lazy"></span><div><a href="${itemUrl(a.id)}" target="_blank" rel="noopener">${esc(itemName(x))}</a><small>${esc(srcShort(a))}</small></div><span class="rk ${a.rank}">${t('rk_' + a.rank)}</span></li>`;
+      }).join('')}</ul></details>` : '';
+    return `<div class="slot reveal" style="--d:${(i * 0.025).toFixed(3)}s">
+      <div class="slot-top">
+        <div class="slot-name"><span>${esc(t('slots.' + slot.slot))}</span><span class="rk ${top.rank}">${t('rk_' + top.rank)}</span></div>
+        <div class="item" style="--qc:${qc(it.q)}">
+          <span class="iic"><img src="${ICON(it.ic, 'large')}" alt="" loading="lazy"></span>
+          <div><a class="nm" href="${itemUrl(top.id)}" target="_blank" rel="noopener">${esc(itemName(it))}</a>
+          <div class="where">${srcHtml(top)}</div></div>
+        </div>
+      </div>${alts}
+    </div>`;
+  }
+
+  function numbersSection(s, focusId) {
+    const sims = state.sims;
+    const role = s.role, m = METRIC[role];
+    const builds = simBuilds(s.id);
+    const head = `<div class="gear-head"><div><span class="over">${t('num_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('num_title')}</h2></div></div>`;
+    if (!sims || !builds.length) {
+      return `<section class="wrap numbers">${head}<div class="nosim-box"><b>${t('no_sim_t')}</b><p>${t(role === 'healer' ? 'no_sim_heal' : 'no_sim_p')}</p></div></section>`;
+    }
+    const main = builds.find(b => b.id === focusId) || simBest(s.id, !!s.exp) || builds[0];
+    const board = roleBoard(role);
+    const rank = board.findIndex(r => r.spec.id === s.id) + 1;
+    const top = board[0] && board[0].b[m];
+    const vsTop = top ? (lowerBetter(role) ? (top / main[m]) * 100 : (main[m] / top) * 100) : 100;
+    const stat = (k, v, unit, note = '') => `<div class="nstat"><small>${t(k)}</small><b>${v}<em>${unit}</em></b>${note ? `<span>${note}</span>` : ''}</div>`;
+    const stats = role === 'tank'
+      ? [stat('s_tps', fmtN(main.tps), t('u_tps'), t('s_tps_n')), stat('s_hps_self', fmtN(main.hps), t('u_hps'), t('s_hps_self_n')),
+         stat('s_dps', fmtN(main.dps), t('u_dps')), stat('s_death', main.death.toLocaleString(state.lang === 'pt' ? 'pt-BR' : 'en-US') + '%', '', t('s_death_n'))]
+      : role === 'healer'
+        ? [stat('s_absorb', main.absorbPct.toLocaleString(state.lang === 'pt' ? 'pt-BR' : 'en-US') + '%', '', t('s_absorb_n')), stat('s_tps', fmtN(main.tps), t('u_tps')),
+           stat('s_oom', main.oom ? fmtN(main.oom) + 's' : '—', '', t('s_oom_n'))]
+        : [stat('s_tps', fmtN(main.tps), t('u_tps'), t('s_tps_n')), stat('s_sd', '±' + fmtN(main.dpsSd), t('u_dps'), t('s_sd_n')),
+           stat('s_hps_self', fmtN(main.hps), t('u_hps'))];
+    const list = builds.slice().sort((a, b) => (lowerBetter(role) ? a[m] - b[m] : b[m] - a[m]));
+    const blist = list.map(b => `<a class="brow${b.id === main.id ? ' on' : ''}" href="#/spec/${s.id}?b=${b.id}">
+        <span class="bn">${esc(b.name)}${b.exp ? ` <i class="tag">${t('exp_tag')}</i>` : ''}${b.testing ? ` <i class="tag">${t('testing_tag')}</i>` : ''}</span>
+        <span class="bb"><i style="width:${barPct(role, b[m]).toFixed(1)}%"></i></span>
+        <span class="bv">${fmtN(b[m])} <small>${t('u_' + m)}</small></span></a>`).join('');
+    const spellName = (x) => {
+      const e = state.spells[x.t + ':' + x.id];
+      if (x.t === 'pet') return { n: t('pet'), ic: 'ability_hunter_beastcall' };
+      if (x.t === 'other') return { n: t('melee_auto'), ic: 'inv_sword_04' };
+      return { n: e ? (state.lang === 'pt' && e.pt) || e.en : '#' + x.id, ic: e && e.ic };
+    };
+    const bd = main.breakdown.map(x => {
+      const sp = spellName(x);
+      const href = x.t === 'spell' || x.t === 'item' ? `https://www.wowhead.com/forever/${state.lang === 'pt' ? 'pt/' : ''}${x.t}=${x.id}` : null;
+      const nm = href ? `<a href="${href}" target="_blank" rel="noopener">${esc(sp.n)}</a>` : esc(sp.n);
+      return `<li><span class="iic">${sp.ic ? `<img src="${ICON(sp.ic, 'medium')}" alt="" loading="lazy">` : ''}</span><span class="an">${nm}</span>
+        <span class="bb"><i style="width:${x.pct}%"></i></span><span class="ap">${x.pct.toLocaleString(state.lang === 'pt' ? 'pt-BR' : 'en-US')}%</span></li>`;
+    }).join('');
+    const sc = sims.scenario;
+    const when = new Date(sims.generated).toLocaleDateString(state.lang === 'pt' ? 'pt-BR' : 'en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+    return `<section class="wrap numbers">${head}
+      <div class="num-grid">
+        <div class="num-main reveal">
+          <small>${esc(metricLabel(role))}${main.exp ? ` · <i class="tag">${t('exp_tag')}</i>` : ''}</small>
+          <div class="big">${fmtN(main[m])}<em>${t('u_' + m)}</em></div>
+          <div class="build-name">${esc(main.name)}</div>
+          <div class="rankline">${rank && !s.exp ? `<b>#${rank}</b> ${t('of')} ${board.length} ${t('rank_' + role)}` : ''}<span>${vsTop.toFixed(0)}% ${t('of_top')}</span></div>
+          <div class="bigbar"><i style="width:${Math.min(100, vsTop).toFixed(1)}%"></i></div>
+          ${role === 'tank' ? `<p class="hint">${t('tank_hint')}</p>` : role === 'healer' ? `<p class="hint">${t('heal_hint')}</p>` : ''}
+          ${main.testing ? `<p class="hint warn">${t('testing_hint')}</p>` : ''}
+        </div>
+        <div class="nstats reveal" style="--d:.05s">${stats.join('')}</div>
+      </div>
+      <div class="num-cols">
+        <div class="reveal"><h3>${t('builds_t')}</h3><div class="blist">${blist}</div></div>
+        <div class="reveal" style="--d:.05s"><h3>${t(role === 'healer' ? 'bd_heal' : 'bd_dmg')}</h3><ul class="bd">${bd}</ul></div>
+      </div>
+      <p class="sim-note">${svg('clock')} ${t('sim_note').replace('{v}', esc(sims.sim)).replace('{n}', fmtN(sims.iterations)).replace('{d}', Math.round(sc.duration / 60)).replace('{lvl}', sc.targetLevel).replace('{when}', when)}
+        <a class="link-ac" href="${sims.repo}" target="_blank" rel="noopener">WoWSims Forever ${svg('ext')}</a></p>
+    </section>`;
+  }
+
+  async function specPage(id, focus) {
+    const s = SPECS.find(x => x.id === id);
+    if (!s) { location.hash = '#/'; return; }
+    await loadData();
+    const c = CLASSES[s.cls];
+    const b = state.bis[s.id];
+    const crit = t('crit.' + s.role);
+    const roman = ['I', 'II', 'III', 'IV', 'V'];
+    document.title = `${L(s.name)} ${L(c.name)} · Forever Tiers`;
+
+    app.innerHTML = `
+    <section class="spec-hero" style="--c:${c.color}">
+      <div class="bg" style="background-image:url('${IMG.hero}')"></div>
+      <div class="wrap">
+        <nav class="crumbs"><a href="#/">${svg('back')} ${t('nav_tiers')}</a><span>/</span><span>${esc(L(c.name))}</span></nav>
+        <div class="spec-head">
+          <div class="emblem"><div class="emblem-in" id="emblem-in">
+            <div class="emblem-frame"></div>
+            <img class="main" src="${ICON(s.icon)}" alt="">
+            <div class="shine"></div>
+            <img class="cls" src="${ICON(c.icon)}" alt="">
+          </div></div>
+          <div class="spec-title">
+            <span class="cls-name">${esc(L(c.name))}</span>
+            <h1 class="h-xl">${esc(L(s.name))}</h1>
+            <div class="pills">
+              <span class="pill">${roleImg(s.role, 20)} ${t('role_' + s.role)}</span>
+              <span class="pill">${t('tab_pre')}</span>
+              <span class="pill">${svg('clock')} ${fmtDate(META.updated)}</span>
+            </div>
+          </div>
+          <div class="tier-badge" style="--tc:var(--t-${s.tier})"><b>${s.tier}</b><small>${s.exp ? `${svg('flask')} ${t('exp_word')}` : 'Tier'}</small></div>
+        </div>
+
+        <div class="info">
+          <div class="reveal"><h3>${t('why')}</h3><p>${esc(L(s.why))}</p>
+            ${s.exp ? '' : `<div class="src-line"><a class="link-ac" href="${META.sources[s.role]}" target="_blank" rel="noopener">${t('tier_src')} ${svg('ext')}</a></div>`}</div>
+          <div class="reveal" style="--d:.06s"><h3>${t('how')}</h3>
+            <ul class="crit">${crit.map((cr, i) => `<li><span class="i">${roman[i]}</span><div><b>${esc(cr[0])}</b><span>${esc(cr[1])}</span></div></li>`).join('')}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    ${numbersSection(s, focus)}
+
+    <section class="wrap" style="padding-bottom:96px">
+      <div class="gear-head">
+        <div><span class="over">${t('gear_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('gear_title')}</h2></div>
+        <div class="tabs"><button class="on">${t('tab_pre')}</button><button disabled>${t('tab_raid')} <span class="soon">${t('soon')}</span></button></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--t-S)"></i>${t('rk_bis')}</span>
+        <span><i style="background:var(--t-A)"></i>${t('rk_great')}</span>
+        <span><i style="background:var(--t-B)"></i>${t('rk_good')}</span>
+        <span><i style="background:#444"></i>${t('rk_option')}</span>
+      </div>
+      ${b ? `<div class="gear">${b.slots.map(slotCard).join('')}</div>` : `<div class="nosim-box"><b>${t('no_bis_t')}</b><p>${t('no_bis_p')}</p></div>`}
+      ${b ? `<div class="src-line"><a class="link-ac" href="${b.source}" target="_blank" rel="noopener">${t('guide_src')} ${svg('ext')}</a></div>` : ''}
+    </section>`;
+
+    const ei = document.getElementById('emblem-in');
+    if (ei && !reduced()) {
+      window.onmousemove = (e) => {
+        const r = ei.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 420));
+        const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 420));
+        ei.style.transform = `rotateY(${x * 24}deg) rotateX(${-y * 18}deg)`;
+      };
+    }
+    refreshTooltips();
+  }
+
+  function refreshTooltips() {
+    try { window.$WowheadPower && window.$WowheadPower.refreshLinks(); } catch (_) { /* tooltips load async */ }
+  }
+
+  /* ---------------- router ---------------- */
+  const ANCHORS = ['#tierlist', '#method', '#roles'];
+  async function route() {
+    window.onmousemove = null;
+    stopOrbit();
+    renderChrome();
+    const h = location.hash;
+    const m = h.match(/^#\/spec\/([a-z-]+)(?:\?b=([a-z0-9-]+))?/);
+    document.getElementById('nav-tiers').classList.toggle('active', !m);
+    if (m) { await specPage(m[1], m[2]); window.scrollTo({ top: 0 }); return; }
+    document.title = 'Forever Tiers · WoW Forever Tier List & BiS';
+    try { await loadData(); } catch (_) { /* stats only */ }
+    home();
+    if (ANCHORS.includes(h)) document.getElementById(h.slice(1))?.scrollIntoView();
+    else window.scrollTo({ top: 0 });
+    refreshTooltips();
+  }
+
+  window.addEventListener('hashchange', () => {
+    const h = location.hash;
+    if (ANCHORS.includes(h) && document.getElementById(h.slice(1))) {
+      document.getElementById(h.slice(1)).scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+      return;
+    }
+    route();
+  });
+
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    state.lang = b.dataset.lang;
+    localStorage.setItem('ft-lang', state.lang);
+    route();
+  }));
+
+  route();
+})();

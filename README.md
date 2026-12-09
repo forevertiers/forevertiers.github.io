@@ -1,0 +1,85 @@
+# Forever Tiers
+
+Tier list de specs e pré-BiS do **World of Warcraft: Forever**, em português e inglês.
+Site estático (HTML, CSS e JS puros), pronto para o GitHub Pages.
+
+## Estrutura
+
+```
+index.html            página única (rotas por hash: #/ e #/spec/<id>)
+assets/css/style.css  design system
+assets/js/specs.js    classes, specs, tiers e textos "por que esse tier" (PT/EN)
+assets/js/i18n.js     textos da interface (PT/EN)
+assets/js/app.js      renderização, filtros, efeitos 3D, tooltips
+data/bis.json         pré-BiS por spec (slot → itens com rank e fonte)
+data/items.json       nome (EN/PT), qualidade e ícone de cada item
+```
+
+## Fontes dos dados
+
+- **Tier lists:** tier lists PvE do Wowhead para o Forever (DPS, Tanque e Curador).
+- **Pré-BiS:** guias de BiS da Fase 1 do Wowhead, um por spec.
+- **Itens e tooltips:** banco de dados do Forever no Wowhead (`dataEnv=classicplus`), extraído do cliente oficial.
+  Os links apontam para `wowhead.com/forever/item=ID`; o script `tooltips.js` do Wowhead mostra o tooltip.
+
+A Blizzard não publica tier list nem BiS. Ela tem uma API oficial de itens (Battle.net Game Data API),
+mas exige chave OAuth secreta, então não dá para usar direto num site estático.
+
+## Idioma
+
+O idioma é detectado pelo navegador (`pt*` → português, qualquer outro → inglês).
+O botão PT/EN troca o idioma e guarda a escolha no `localStorage`.
+
+## Rodar localmente
+
+```
+python -m http.server 5173
+```
+
+Depois abra http://localhost:5173. Abrir o `index.html` direto pelo arquivo não funciona,
+porque o navegador bloqueia o `fetch` dos JSON.
+
+## Publicar no GitHub Pages
+
+1. Crie um repositório no GitHub e envie o conteúdo desta pasta para a branch `main`.
+2. No repositório: **Settings → Pages → Source: GitHub Actions**. O workflow `Deploy site` publica a cada push e depois de cada atualização dos números.
+3. O site sai em `https://<seu-usuário>.github.io/<repositório>/`.
+
+O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
+
+## Atualizar tiers e BiS
+
+- Tier de uma spec: troque o campo `tier` em `assets/js/specs.js`.
+- BiS: edite `data/bis.json` (ranks: `bis`, `great`, `good`, `option`).
+- Quando sair o BiS de raide da Fase 2, a aba "BiS de raide" já está pronta na página da spec.
+
+## Números (DPS, HPS, dano recebido)
+
+Os números vêm do [WoWSims Forever](https://github.com/wowsims/forever) (licença MIT), o simulador open source da comunidade.
+O script [tools/sims/run.py](tools/sims/run.py) roda cada build de [tools/sims/builds.py](tools/sims/builds.py) no mesmo
+cenário de raide (buffs de raide completos, os mesmos para todas as specs; 1 alvo nível 63; 3 min; 25.000 lutas) e grava
+`data/sims.json`. Os nomes e ícones das habilidades vêm dos tooltips do Wowhead e ficam em `data/spells.json`.
+
+- DPS: dano por segundo.
+- Healers: cura por segundo somando escudos (absorção). Hoje o simulador só tem rotação de cura para o Priest (em teste).
+- Tanques: dano recebido por segundo (menos é melhor), mais ameaça, autocura e chance de morrer.
+- Builds experimentais (`exp`) aparecem na linha EXP da tier list.
+
+### Atualização automática
+
+O workflow [.github/workflows/update-sims.yml](.github/workflows/update-sims.yml) checa a cada 6 horas se saiu versão nova
+do simulador (ele lança versão a cada patch e hotfix). Se saiu, roda todas as builds, faz commit de `data/sims.json` e o
+GitHub Pages publica o site de novo. Para rodar na hora: aba **Actions** → **Update sim numbers** → **Run workflow**.
+Se alguma build falhar (por exemplo, o simulador renomeou um preset), ela mantém o número anterior marcado como `stale`
+e o workflow fica vermelho para avisar.
+
+Rodar localmente (com o `wowsimcli` baixado dos releases e a pasta `ui/specs` da mesma versão):
+
+```
+python tools/sims/run.py --cli caminho/wowsimcli --specs caminho/wowsims/ui/specs --version v1.0.36
+```
+
+## Copyright
+
+© 2026 Forever Tiers. Todos os direitos reservados: veja [LICENSE](LICENSE). World of Warcraft, WoW Forever, logos, ícones
+e nomes de itens são © Blizzard Entertainment. Este é um site de fãs, sem vínculo com a Blizzard.
