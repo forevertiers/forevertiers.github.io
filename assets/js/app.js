@@ -38,12 +38,12 @@
   async function loadData() {
     if (state.bis) return;
     const opt = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const [bis, items, sims, spells] = await Promise.all([
+    const [bis, items, sims, spells, talents] = await Promise.all([
       fetch('data/bis.json').then(r => r.json()),
       fetch('data/items.json').then(r => r.json()),
-      opt('data/sims.json'), opt('data/spells.json')
+      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json')
     ]);
-    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {};
+    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents;
   }
 
   /* ---------------- sim numbers ----------------
@@ -491,6 +491,52 @@
     </section>`;
   }
 
+  /* ---------------- talents ----------------
+     data/talents.json holds the Forever trees (tools/sims/talents.py). A build's talents string has one digit
+     per talent of each tree, in the tree file's order, trees joined by '-' (WoWSims talents_string.ts). */
+  function talentTree(tree, digits, ti) {
+    const pts = tree.talents.map((_, i) => +(digits[i] || 0));
+    const spent = pts.reduce((a, b) => a + b, 0);
+    const at = {};
+    tree.talents.forEach((x, i) => { at[x.r + ',' + x.c] = i; });
+    const rows = Math.max(...tree.talents.map(x => x.r)) + 1;
+    const arrows = tree.talents.map((x, i) => {
+      if (!x.pre) return '';
+      const [pr, pc] = x.pre, on = pts[i] > 0 ? ' on' : '';
+      return pc === x.c
+        ? `<i class="tl-arrow v${on}" style="grid-column:${x.c + 1};grid-row:${pr + 1} / ${x.r + 2}"></i>`
+        : `<i class="tl-arrow h${on}" style="grid-row:${x.r + 1};grid-column:${Math.min(pc, x.c) + 1} / ${Math.max(pc, x.c) + 2}"></i>`;
+    }).join('');
+    const cells = tree.talents.map((x, i) => {
+      const p = pts[i], name = state.lang === 'pt' ? x.pt : x.en;
+      const st = p === 0 ? 'off' : p === x.max ? 'max' : 'part';
+      return `<a class="tl ${st}" style="grid-row:${x.r + 1};grid-column:${x.c + 1}" href="https://www.wowhead.com/forever/${state.lang === 'pt' ? 'pt/' : ''}spell=${x.id}" target="_blank" rel="noopener" aria-label="${esc(name)} ${p}/${x.max}">
+        ${x.ic ? `<img src="${ICON(x.ic, 'medium')}" alt="" loading="lazy">` : ''}<b>${p}/${x.max}</b></a>`;
+    }).join('');
+    return `<div class="tl-tree reveal" style="--d:${(ti * 0.05).toFixed(2)}s">
+      <div class="tl-head"><b>${esc(state.lang === 'pt' ? tree.pt : tree.en)}</b><span>${spent}</span></div>
+      <div class="tl-body"${tree.bg ? ` style="--bg:url('${tree.bg}')"` : ''}><div class="tl-grid" style="grid-template-rows:repeat(${rows}, var(--tl))">${arrows}${cells}</div></div>
+    </div>`;
+  }
+
+  function talentsSection(s, focusId) {
+    const head = `<div class="gear-head"><div><span class="over">${t('tal_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('tal_title')}</h2></div></div>`;
+    const trees = state.talents && state.talents.classes[s.cls];
+    const builds = simBuilds(s.id).filter(b => b.talents);
+    if (!trees || !builds.length) {
+      return `<section class="wrap talents">${head}<div class="nosim-box"><b>${t('no_tal_t')}</b><p>${t('no_tal_p')}</p></div></section>`;
+    }
+    const b = builds.find(x => x.id === focusId) || builds.find(x => x.id === (simBest(s.id, !!s.exp) || {}).id) || builds[0];
+    const parts = b.talents.split('-');
+    const split = trees.map((_, i) => (parts[i] || '').split('').reduce((a, d) => a + +d, 0)).join(' / ');
+    const pick = builds.length > 1 ? `<div class="tl-pick">${builds.map(x => `<a href="#/spec/${s.id}?b=${x.id}" class="${x.id === b.id ? 'on' : ''}">${esc(x.name)}</a>`).join('')}</div>` : '';
+    return `<section class="wrap talents">${head}
+      <div class="tl-bar"><div><small>${t('tal_build')}</small><b>${esc(b.name)}</b><span class="tl-split">${split}</span></div>${pick}</div>
+      <div class="tl-trees">${trees.map((tr, i) => talentTree(tr, parts[i] || '', i)).join('')}</div>
+      <p class="sim-note">${t('tal_note')} <a class="link-ac" href="${state.sims.repo}" target="_blank" rel="noopener">WoWSims Forever ${svg('ext')}</a></p>
+    </section>`;
+  }
+
   async function specPage(id, focus) {
     const s = SPECS.find(x => x.id === id);
     if (!s) { location.hash = '#/'; return; }
@@ -535,6 +581,8 @@
     </section>
 
     ${numbersSection(s, focus)}
+
+    ${talentsSection(s, focus)}
 
     <section class="wrap" style="padding-bottom:96px">
       <div class="gear-head">

@@ -67,10 +67,16 @@ cenário de raide (buffs de raide completos, os mesmos para todas as specs; 1 al
 - Tanques: dano recebido por segundo (menos é melhor), mais ameaça, autocura e chance de morrer.
 - Builds experimentais (`exp`) aparecem na linha EXP da tier list.
 
+### Talentos
+
+[tools/sims/talents.py](tools/sims/talents.py) monta `data/talents.json` com as árvores do Forever (posição, pontos
+máximos e pré-requisitos, dos arquivos de árvore do WoWSims) e o nome PT/EN e ícone de cada talento (tooltips do
+Wowhead). A página de cada spec desenha as três árvores com os talentos da build simulada, os mesmos usados nos números.
+
 ### Atualização automática
 
 O workflow [.github/workflows/update-sims.yml](.github/workflows/update-sims.yml) checa a cada 6 horas se saiu versão nova
-do simulador (ele lança versão a cada patch e hotfix). Se saiu, roda todas as builds, faz commit de `data/sims.json` e o
+do simulador (ele lança versão a cada patch e hotfix). Se saiu, roda todas as builds, atualiza as árvores de talentos, faz commit de `data/sims.json` e `data/talents.json` e o
 GitHub Pages publica o site de novo. Para rodar na hora: aba **Actions** → **Update sim numbers** → **Run workflow**.
 Se alguma build falhar (por exemplo, o simulador renomeou um preset), ela mantém o número anterior marcado como `stale`
 e o workflow fica vermelho para avisar.

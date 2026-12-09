@@ -156,6 +156,8 @@ BUILDS = [
          player={'race': 'RaceTauren', 'profession1': 'Engineering', 'profession2': 'Blacksmithing',
                  'distanceFromTarget': 25, 'inFrontOfTarget': True, 'reactionTimeMs': 150, 'reactionTimeMaxMs': 350}),
     # ---------------- Healers ----------------
-    dict(id='priest-disc', spec='priest-discipline', name='Discipline', role='healer', exp=False, testing=True, src='buildjson', sim='healer_priest', dir='priest/healer', file='builds/disc_testing.build.json', gear='gear_sets/preraid.gear.json'),
-    dict(id='priest-holy', spec='priest-holy', name='Holy', role='healer', testing=True, src='buildjson', sim='healer_priest', dir='priest/healer', file='builds/holy_testing.build.json', gear='gear_sets/preraid.gear.json'),
+    dict(id='priest-disc', spec='priest-discipline', name='Discipline', role='healer', exp=False, testing=True, src='buildjson', sim='healer_priest', dir='priest/healer', file='builds/disc_testing.build.json', gear='gear_sets/preraid.gear.json',
+         talents='005005031330011531-335020030301'),  # DiscTalents in priest/healer/presets.ts: the build file carries none
+    dict(id='priest-holy', spec='priest-holy', name='Holy', role='healer', testing=True, src='buildjson', sim='healer_priest', dir='priest/healer', file='builds/holy_testing.build.json', gear='gear_sets/preraid.gear.json',
+         talents='00500502103-33505003030121531'),  # HolyTalents in priest/healer/presets.ts
 ]

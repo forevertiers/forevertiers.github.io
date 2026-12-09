@@ -83,6 +83,8 @@ def player_of(b):
         if b.get('gear') and not j['player'].get('equipment', {}).get('items'):
             g = load(os.path.join(d, b['gear']))
             j['player']['equipment'] = g.get('equipment', g)
+        if b.get('talents') and not j['player'].get('talentsString'):
+            j['player']['talentsString'] = b['talents']
         return j['player'], j
     base = mini(b['sim'], b['cons'])
     field = next(k for k, v in base.items() if isinstance(v, dict) and k != 'consumables')
