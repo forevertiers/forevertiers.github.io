@@ -1,5 +1,7 @@
 # Forever Tiers
 
+No ar em **https://forevertiers.github.io**.
+
 Tier list de specs e pré-BiS do **World of Warcraft: Forever**, em português e inglês.
 Site estático (HTML, CSS e JS puros), pronto para o GitHub Pages.
 
@@ -43,7 +45,7 @@ porque o navegador bloqueia o `fetch` dos JSON.
 
 1. Crie um repositório no GitHub e envie o conteúdo desta pasta para a branch `main`.
 2. No repositório: **Settings → Pages → Source: GitHub Actions**. O workflow `Deploy site` publica a cada push e depois de cada atualização dos números.
-3. O site sai em `https://<seu-usuário>.github.io/<repositório>/`.
+3. O site sai em `https://<seu-usuário>.github.io/<repositório>/`. Este repositório se chama `forevertiers.github.io` dentro da organização `forevertiers`, então o site fica na raiz: https://forevertiers.github.io.
 
 O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
 
