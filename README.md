@@ -82,8 +82,10 @@ máximos e pré-requisitos, dos arquivos de árvore do WoWSims) e o nome PT/EN e
 Wowhead).
 
 A página de cada spec mostra as builds dos guias de talentos do Wowhead para o Forever, com um seletor **PvE / PvP**
-(no PvE, separadas em raide e masmorra). As builds do simulador aparecem à parte, marcadas como "Simulador": são os
-presets do WoWSims usados nos números e podem ter talentos de PvP.
+(no PvE, separadas em raide e masmorra). Os números são simulados com os talentos dessas builds de PvE: cada build em
+[tools/sims/builds.py](tools/sims/builds.py) aponta para a build do guia correspondente (`wh`), e a página marca essa
+build com um frasco. Uma build sem correspondente no guia (o Caçador Sobrevivência à distância) mantém os talentos do
+preset do WoWSims e aparece à parte, como "Simulador".
 
 As builds do Wowhead ficam em `data/talent-builds.json`, gerado por
 [tools/talents/build_guides.py](tools/talents/build_guides.py) a partir de `tools/talents/wowhead_raw.txt`. O Wowhead

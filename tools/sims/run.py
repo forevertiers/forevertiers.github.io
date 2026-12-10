@@ -15,6 +15,7 @@ from builds import BUILDS  # noqa: E402
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'data', 'sims.json')
 SPELLS = os.path.join(ROOT, 'data', 'spells.json')
+GUIDES = os.path.join(ROOT, 'data', 'talent-builds.json')
 TRI = {'TristateEffectMissing': 0, 'TristateEffectRegular': 1, 'TristateEffectImproved': 2}
 TANK_BOSS_DAMAGE = 4000  # boss swing for tanks: hard enough to matter, low enough that no pre-raid tank dies (a dead tank takes no damage and would look better)
 HEALING_MODEL = {'hps': 985, 'cadenceSeconds': 0.3, 'cadenceVariation': 0.64, 'absorbFrac': 0.015,
@@ -65,7 +66,26 @@ def spec_dir(b):
     return os.path.join(A.specs, b['dir'])
 
 
+def guide_talents(b):
+    """The Wowhead guide build a sim build maps to (builds.py `wh`), or None."""
+    if not b.get('wh') or not os.path.exists(GUIDES):
+        return None
+    spec, i = b['wh']
+    g = json.load(open(GUIDES, encoding='utf-8'))['specs'][spec]['builds'][i]
+    if g['mode'] != 'pve':
+        raise RuntimeError('wh %s/%d is a %s build' % (spec, i, g['mode']))
+    return g['t']
+
+
 def player_of(b):
+    p, setup = preset_player(b)
+    t = guide_talents(b)
+    if t:
+        p['talentsString'] = t
+    return p, setup
+
+
+def preset_player(b):
     d = spec_dir(b)
     if b['src'] == 'siml':
         setup = parse_siml(os.path.join(d, 'defaults.siml'))
@@ -165,7 +185,7 @@ def run_one(b, env, encounter):
         'testing': bool(b.get('testing')), 'dps': avg('dps'), 'dpsSd': round(pm['dps']['stdev'], 1),
         'tps': avg('threat'), 'dtps': avg('dtps'), 'hps': avg('hps'), 'tmi': avg('tmi'),
         'death': round(100 * (pm.get('chanceOfDeath') or 0), 1), 'oom': round(pm.get('secondsOomAvg') or 0, 1),
-        'talents': p.get('talentsString'), 'race': p.get('race'), 'gear': [x.get('id') for x in p.get('equipment', {}).get('items', [])],
+        'talents': p.get('talentsString'), 'wh': list(b['wh']) if guide_talents(b) else None, 'race': p.get('race'), 'gear': [x.get('id') for x in p.get('equipment', {}).get('items', [])],
         'breakdown': breakdown,
         'absorbPct': round(100 * shield_total / (heal_total + shield_total), 1) if heal_total + shield_total else 0,
         'hpsActions': heal_total + shield_total, 'seconds': round(time.time() - t0, 1),

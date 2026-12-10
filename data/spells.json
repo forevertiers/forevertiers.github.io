@@ -2594,6 +2594,11 @@
 "ic": "spell_holy_blessingofstrength",
 "pt": "Aptidão com Arma"
 },
+"spell:350026": {
+"en": "Shadow Bolt",
+"ic": "spell_shadow_shadowbolt",
+"pt": "Seta Sombria"
+},
 "spell:399956": {
 "en": "Mutilate",
 "ic": "ability_rogue_deadlybrew",

@@ -637,18 +637,30 @@
       const n = {};
       list.forEach(x => { if (x.base && seen[x.base] > 1) x.name = x.base + ' ' + (n[x.base] = (n[x.base] || 0) + 1); });
     }
-    simBuilds(s.id).filter(b => b.talents).forEach(b => list.push({ key: b.id, mode: 'pve', ctx: 'sim', name: b.name, t: b.talents, src: 'sim' }));
+    // a sim build run with a guide build's talents marks that guide build; only sim builds with talents of their own stay apart
+    simBuilds(s.id).filter(b => b.talents && !(b.wh && b.wh[0] !== s.id)).forEach(b => {
+      const g = list.find(x => x.src === 'wowhead' && x.mode === 'pve' && x.t === b.talents);
+      if (g) { g.simmed = true; if (b.id === state.talFocus) state.talFocus = g.key; return; }
+      list.push({ key: b.id, mode: 'pve', ctx: 'sim', name: b.name, t: b.talents, src: 'sim' });
+    });
+    // a guide build the sim ran for another spec page (Frostfire lives in the Fire guide) is shown here too
+    simBuilds(s.id).filter(b => b.talents && b.wh && b.wh[0] !== s.id).forEach(b => {
+      const og = state.tbuilds && state.tbuilds.specs[b.wh[0]];
+      const gb = og && og.builds[b.wh[1]];
+      if (gb && !list.some(x => x.t === b.talents)) list.push({ key: b.id, mode: 'pve', ctx: gb.ctx, name: gb.name || b.name, t: gb.t, src: 'wowhead', url: og.url, named: true, simmed: true });
+    });
     return list;
   }
 
   function talentsSection(s, focusId) {
     const head = `<div class="gear-head"><div><span class="over">${t('tal_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('tal_title')}</h2></div></div>`;
     const trees = state.talents && state.talents.classes[s.cls];
+    state.talFocus = focusId;
     const all = trees ? talentBuilds(s) : [];
     if (!all.length) {
       return `<section class="wrap talents" id="talents">${head}<div class="nosim-box"><b>${t('no_tal_t')}</b><p>${t('no_tal_p')}</p></div></section>`;
     }
-    const focus = all.find(x => x.key === (state.talPick || focusId));
+    const focus = all.find(x => x.key === (state.talPick || state.talFocus));
     const mode = focus ? focus.mode : (state.talMode || (state.mode === 'pvp' ? 'pvp' : 'pve'));
     const list = all.filter(x => x.mode === mode);
     const b = focus && focus.mode === mode ? focus : list[0];
@@ -658,12 +670,12 @@
     }
     const parts = b.t.split('-');
     const split = trees.map((_, i) => (parts[i] || '').split('').reduce((a, d) => a + +d, 0)).join(' / ');
-    const btn = (x) => `<button data-tb="${x.key}" class="${x.key === b.key ? 'on' : ''}">${esc(x.name)}${x.named && x.ctx !== 'pvp' && x.ctx !== 'pve' ? ` <small>${t('ctx_' + x.ctx)}</small>` : ''}</button>`;
+    const btn = (x) => `<button data-tb="${x.key}" class="${x.key === b.key ? 'on' : ''}"${x.simmed ? ` title="${esc(t('tb_simmed_hint'))}"` : ''}>${x.simmed ? svg('flask') + ' ' : ''}${esc(x.name)}${x.named && x.ctx !== 'pvp' && x.ctx !== 'pve' ? ` <small>${t('ctx_' + x.ctx)}</small>` : ''}</button>`;
     const guide = list.filter(x => x.src === 'wowhead'), sim = list.filter(x => x.src === 'sim');
     const pick = `<div class="tl-pick">${guide.map(btn).join('')}${sim.length ? `<span class="tl-pick-sep">${t('tb_sim_group')}</span>${sim.map(btn).join('')}` : ''}</div>`;
     const note = b.src === 'sim'
       ? `<p class="sim-note warn-note">${t('tal_note_sim')} <a class="link-ac" href="${state.sims.repo}" target="_blank" rel="noopener">WoWSims Forever ${svg('ext')}</a></p>`
-      : `<p class="sim-note">${t('tal_note_wh')} <a class="link-ac" href="${b.url}" target="_blank" rel="noopener">${t('tal_open_wh')} ${svg('ext')}</a></p>`;
+      : `<p class="sim-note">${t('tal_note_wh')}${b.simmed ? ' ' + t('tal_note_simmed') : ''} <a class="link-ac" href="${b.url}" target="_blank" rel="noopener">${t('tal_open_wh')} ${svg('ext')}</a></p>`;
     return `<section class="wrap talents" id="talents">${head}${tabs}
       ${pick}
       <div class="tl-bar"><div><small>${b.src === 'sim' ? t('tal_build_sim') : t(mode === 'pvp' ? 'tal_build_pvp' : 'tal_build_pve')}</small><b>${esc(b.name)}</b><span class="tl-split">${split}</span></div></div>
