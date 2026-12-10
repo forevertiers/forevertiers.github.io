@@ -558,10 +558,11 @@ footer { background: var(--bg-2); margin-top: 0; padding: 48px 0 28px; font-size
 .tl-bar small { display: block; font: 600 11px/1 var(--f-head); letter-spacing: .16em; text-transform: uppercase; color: var(--ac); margin-bottom: 6px; }
 .tl-bar b { font: 700 22px/1 var(--f-head); text-transform: uppercase; }
 .tl-split { margin-left: 14px; font: 700 18px/1 var(--f-head); color: var(--bronze-2); letter-spacing: .06em; }
-.tl-pick { display: flex; gap: 6px; flex-wrap: wrap; }
-.tl-pick a { font: 600 12px/1 var(--f-head); letter-spacing: .08em; text-transform: uppercase; padding: 9px 12px; border: 1px solid #2a2a2a; color: #aaa; background: #0f0f0f; }
-.tl-pick a:hover { color: #fff; border-color: #444; }
-.tl-pick a.on { color: #fff; border-color: rgba(31,213,217,.55); background: rgba(31,213,217,.08); }
+.tl-pick { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+.tl-pick button { cursor: pointer; }
+.tl-pick a, .tl-pick button { font: 600 12px/1 var(--f-head); letter-spacing: .08em; text-transform: uppercase; padding: 9px 12px; border: 1px solid #2a2a2a; color: #aaa; background: #0f0f0f; }
+.tl-pick button:hover, .tl-pick a:hover { color: #fff; border-color: #444; }
+.tl-pick button.on, .tl-pick a.on { color: #fff; border-color: rgba(31,213,217,.55); background: rgba(31,213,217,.08); }
 .tl-trees { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); box-shadow: 0 0 0 1px var(--line); }
 .tl-tree { background: var(--bg-1); display: flex; flex-direction: column; }
 .tl-head { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 18px; border-bottom: 1px solid var(--line); }
@@ -609,3 +610,10 @@ footer { background: var(--bg-2); margin-top: 0; padding: 48px 0 28px; font-size
 .pvp-src a:hover { color: var(--ac); }
 .pvp-src .m { grid-column: 1; font-size: 12.5px; color: #7d7d7d; }
 .pvp-src .pl { grid-column: 2; grid-row: 1 / 3; font: 800 30px/1 var(--f-rune, serif); color: var(--tc); min-width: 28px; text-align: center; }
+
+.tl-mode { margin: 0 0 18px; }
+.tl-mode .n { font-size: 11px; opacity: .6; margin-left: 4px; }
+.tl-pick button small { font-size: 10px; color: #777; margin-left: 6px; letter-spacing: .06em; }
+.tl-pick button.on small { color: var(--ac); }
+.tl-pick-sep { font: 600 10.5px/1 var(--f-head); letter-spacing: .16em; text-transform: uppercase; color: #666; margin: 0 4px 0 14px; padding-left: 14px; border-left: 1px solid #2a2a2a; }
+.warn-note { color: #d9b48a; }

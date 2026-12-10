@@ -79,7 +79,18 @@ A atualização é manual: quando um site mudar a lista, troque a letra e a data
 
 [tools/sims/talents.py](tools/sims/talents.py) monta `data/talents.json` com as árvores do Forever (posição, pontos
 máximos e pré-requisitos, dos arquivos de árvore do WoWSims) e o nome PT/EN e ícone de cada talento (tooltips do
-Wowhead). A página de cada spec desenha as três árvores com os talentos da build simulada, os mesmos usados nos números.
+Wowhead).
+
+A página de cada spec mostra as builds dos guias de talentos do Wowhead para o Forever, com um seletor **PvE / PvP**
+(no PvE, separadas em raide e masmorra). As builds do simulador aparecem à parte, marcadas como "Simulador": são os
+presets do WoWSims usados nos números e podem ter talentos de PvP.
+
+As builds do Wowhead ficam em `data/talent-builds.json`, gerado por
+[tools/talents/build_guides.py](tools/talents/build_guides.py) a partir de `tools/talents/wowhead_raw.txt`. O Wowhead
+bloqueia leitura automática, então a atualização é manual: abra a página `talent-builds-pve-<função>` de cada spec num
+navegador e copie o código de cada build **já convertido** (o link `talent-calc/<classe>/vgakgd…` que a página mostra,
+não o `[talent=…]` do texto, que pode estar num formato antigo com outra ordem de talentos). Cada linha do arquivo é
+`página|título|aba|código|data`. O script confere cada código contra as árvores e recusa os que não fecham.
 
 ### Atualização automática
 

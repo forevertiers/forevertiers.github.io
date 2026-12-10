@@ -38,12 +38,12 @@
   async function loadData() {
     if (state.bis) return;
     const opt = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const [bis, items, sims, spells, talents, pvp] = await Promise.all([
+    const [bis, items, sims, spells, talents, pvp, tbuilds] = await Promise.all([
       fetch('data/bis.json').then(r => r.json()),
       fetch('data/items.json').then(r => r.json()),
-      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json')
+      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json')
     ]);
-    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp;
+    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds;
   }
 
   /* ---------------- sim numbers ----------------
@@ -611,28 +611,86 @@
     </section>`;
   }
 
+  /* Talents: PvE and PvP builds from the Wowhead Forever class guides (data/talent-builds.json, built by
+     tools/talents/build_guides.py), plus the builds the sim ran, so the numbers above can be traced to a tree. */
+  function talentBuilds(s) {
+    const g = state.tbuilds && state.tbuilds.specs[s.id];
+    const list = [];
+    if (g) {
+      const count = {};
+      g.builds.forEach(b => { const k = b.mode + (b.name || b.weave || b.melee ? '' : b.ctx); count[k] = (count[k] || 0) + 1; });
+      const seen = {};
+      g.builds.forEach((b, i) => {
+        let name = b.name || (b.melee ? t('tb_melee') : b.weave ? t('tb_weave') : t('ctx_' + b.ctx));
+        const k = b.mode + (b.name || b.weave || b.melee ? '' : b.ctx);
+        if (!b.name && !b.melee && !b.weave && count[k] > 1) {
+          // several unnamed builds of one kind: tell them apart by the tree that gets the most points
+          const pts = b.t.split('-').map(p => p.split('').reduce((a, d) => a + +d, 0));
+          const tr = (state.talents.classes[s.cls] || [])[pts.indexOf(Math.max(...pts))];
+          const base = name + (tr ? ' · ' + (state.lang === 'pt' ? tr.pt : tr.en) : '');
+          seen[base] = (seen[base] || 0) + 1;
+          name = base;
+          b._base = base;
+        }
+        list.push({ key: 'w' + i, mode: b.mode, ctx: b.ctx, name, t: b.t, src: 'wowhead', url: g.url, base: b._base, named: !!(b.name || b.melee || b.weave) });
+      });
+      const n = {};
+      list.forEach(x => { if (x.base && seen[x.base] > 1) x.name = x.base + ' ' + (n[x.base] = (n[x.base] || 0) + 1); });
+    }
+    simBuilds(s.id).filter(b => b.talents).forEach(b => list.push({ key: b.id, mode: 'pve', ctx: 'sim', name: b.name, t: b.talents, src: 'sim' }));
+    return list;
+  }
+
   function talentsSection(s, focusId) {
     const head = `<div class="gear-head"><div><span class="over">${t('tal_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('tal_title')}</h2></div></div>`;
     const trees = state.talents && state.talents.classes[s.cls];
-    const builds = simBuilds(s.id).filter(b => b.talents);
-    if (!trees || !builds.length) {
-      return `<section class="wrap talents">${head}<div class="nosim-box"><b>${t('no_tal_t')}</b><p>${t('no_tal_p')}</p></div></section>`;
+    const all = trees ? talentBuilds(s) : [];
+    if (!all.length) {
+      return `<section class="wrap talents" id="talents">${head}<div class="nosim-box"><b>${t('no_tal_t')}</b><p>${t('no_tal_p')}</p></div></section>`;
     }
-    const b = builds.find(x => x.id === focusId) || builds.find(x => x.id === (simBest(s.id, !!s.exp) || {}).id) || builds[0];
-    const parts = b.talents.split('-');
+    const focus = all.find(x => x.key === (state.talPick || focusId));
+    const mode = focus ? focus.mode : (state.talMode || (state.mode === 'pvp' ? 'pvp' : 'pve'));
+    const list = all.filter(x => x.mode === mode);
+    const b = focus && focus.mode === mode ? focus : list[0];
+    const tabs = `<div class="mode-switch tl-mode">${['pve', 'pvp'].map(m => `<button data-tm="${m}" class="${m === mode ? 'on' : ''}">${m === 'pve' ? 'PvE' : 'PvP'} <span class="n">${all.filter(x => x.mode === m).length}</span></button>`).join('')}</div>`;
+    if (!b) {
+      return `<section class="wrap talents" id="talents">${head}${tabs}<div class="nosim-box"><b>${t('no_tal_pvp_t')}</b><p>${t('no_tal_pvp_p')}</p></div></section>`;
+    }
+    const parts = b.t.split('-');
     const split = trees.map((_, i) => (parts[i] || '').split('').reduce((a, d) => a + +d, 0)).join(' / ');
-    const pick = builds.length > 1 ? `<div class="tl-pick">${builds.map(x => `<a href="#/spec/${s.id}?b=${x.id}" class="${x.id === b.id ? 'on' : ''}">${esc(x.name)}</a>`).join('')}</div>` : '';
-    return `<section class="wrap talents">${head}
-      <div class="tl-bar"><div><small>${t('tal_build')}</small><b>${esc(b.name)}</b><span class="tl-split">${split}</span></div>${pick}</div>
+    const btn = (x) => `<button data-tb="${x.key}" class="${x.key === b.key ? 'on' : ''}">${esc(x.name)}${x.named && x.ctx !== 'pvp' && x.ctx !== 'pve' ? ` <small>${t('ctx_' + x.ctx)}</small>` : ''}</button>`;
+    const guide = list.filter(x => x.src === 'wowhead'), sim = list.filter(x => x.src === 'sim');
+    const pick = `<div class="tl-pick">${guide.map(btn).join('')}${sim.length ? `<span class="tl-pick-sep">${t('tb_sim_group')}</span>${sim.map(btn).join('')}` : ''}</div>`;
+    const note = b.src === 'sim'
+      ? `<p class="sim-note warn-note">${t('tal_note_sim')} <a class="link-ac" href="${state.sims.repo}" target="_blank" rel="noopener">WoWSims Forever ${svg('ext')}</a></p>`
+      : `<p class="sim-note">${t('tal_note_wh')} <a class="link-ac" href="${b.url}" target="_blank" rel="noopener">${t('tal_open_wh')} ${svg('ext')}</a></p>`;
+    return `<section class="wrap talents" id="talents">${head}${tabs}
+      ${pick}
+      <div class="tl-bar"><div><small>${b.src === 'sim' ? t('tal_build_sim') : t(mode === 'pvp' ? 'tal_build_pvp' : 'tal_build_pve')}</small><b>${esc(b.name)}</b><span class="tl-split">${split}</span></div></div>
       <div class="tl-trees">${trees.map((tr, i) => talentTree(tr, parts[i] || '', i)).join('')}</div>
-      <p class="sim-note">${t('tal_note')} <a class="link-ac" href="${state.sims.repo}" target="_blank" rel="noopener">WoWSims Forever ${svg('ext')}</a></p>
+      ${note}
     </section>`;
   }
+
+  // Talent mode/build buttons swap the section in place (no navigation, so the page keeps its scroll).
+  document.addEventListener('click', (e) => {
+    const m = e.target.closest('#talents [data-tm]'), p = e.target.closest('#talents [data-tb]');
+    if (!m && !p) return;
+    if (m) { state.talMode = m.dataset.tm; state.talPick = null; } else state.talPick = p.dataset.tb;
+    const id = (location.hash.match(/#\/spec\/([^?]+)/) || [])[1], s = SPECS.find(x => x.id === id);
+    const sec = document.getElementById('talents');
+    if (!s || !sec) return;
+    sec.outerHTML = talentsSection(s, null);
+    const n = document.getElementById('talents');
+    n.querySelectorAll('.reveal').forEach(x => x.classList.add('in'));
+    if (window.$WowheadPower) window.$WowheadPower.refreshLinks();
+  });
 
   async function specPage(id, focus) {
     const s = SPECS.find(x => x.id === id);
     if (!s) { location.hash = '#/'; return; }
     await loadData();
+    state.talPick = null;
     const c = CLASSES[s.cls];
     const b = state.bis[s.id];
     const crit = t('crit.' + s.role);
