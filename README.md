@@ -55,6 +55,16 @@ O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
 - BiS: edite `data/bis.json` (ranks: `bis`, `great`, `good`, `option`).
 - Quando sair o BiS de raide da Fase 2, a aba "BiS de raide" já está pronta na página da spec.
 
+## Prioridade de atributos
+
+Vem dos guias "Stat Priority" do Wowhead Forever
+(`/forever/guide/classes/<classe>/<spec>/stat-priority-pve-<dps|tank|healer>`).
+
+1. Atualize as listas em inglês, como o Wowhead escreve, em `tools/stats/wowhead_stats.json`
+   (`speculative: true` quando o guia diz que a lista ainda é especulativa).
+2. Rode `python tools/stats/build_stats.py AAAA-MM-DD`. Ele traduz para português e gera `data/stats.json`.
+   Se aparecer uma frase nova que ele não sabe traduzir, o script para e mostra qual é: adicione-a à lista `PT` do script.
+
 ## Números (DPS, HPS, dano recebido)
 
 Os números vêm do [WoWSims Forever](https://github.com/wowsims/forever) (licença MIT), o simulador open source da comunidade.

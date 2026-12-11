@@ -38,12 +38,12 @@
   async function loadData() {
     if (state.bis) return;
     const opt = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const [bis, items, sims, spells, talents, pvp, tbuilds] = await Promise.all([
+    const [bis, items, sims, spells, talents, pvp, tbuilds, stats] = await Promise.all([
       fetch('data/bis.json').then(r => r.json()),
       fetch('data/items.json').then(r => r.json()),
-      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json')
+      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json')
     ]);
-    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds;
+    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats;
   }
 
   /* ---------------- sim numbers ----------------
@@ -698,6 +698,21 @@
     if (window.$WowheadPower) window.$WowheadPower.refreshLinks();
   });
 
+  /* Stat priority, copied from the Wowhead Forever "Stat Priority" guide of each spec (data/stats.json,
+     built by tools/stats/build_stats.py). Tanks get one list per approach (defensive, balanced, offensive). */
+  function statsSection(s) {
+    const d = state.stats && state.stats.specs[s.id];
+    const head = `<div class="gear-head"><div><span class="over">${t('st_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('st_title')}</h2></div></div>`;
+    if (!d) return `<section class="wrap stats-sec" id="stats">${head}<div class="nosim-box"><b>${t('no_st_t')}</b><p>${t('no_st_p')}</p></div></section>`;
+    const lang = state.lang === 'pt' ? 'pt' : 'en';
+    const lists = d.lists.map((l) => `<div class="st-list">${l.h ? `<h3>${esc(l.h[lang])}</h3>` : ''}<ol>${l[lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('');
+    return `<section class="wrap stats-sec" id="stats">${head}
+      <div class="st-grid${d.lists.length > 1 ? ' multi' : ''}">${lists}</div>
+      ${d.speculative ? `<p class="sim-note warn-note">${t('st_spec_note')}</p>` : ''}
+      <p class="sim-note">${t('st_note')} ${t('st_upd')} ${fmtDate(d.updated)}. <a class="link-ac" href="${d.url}" target="_blank" rel="noopener">${t('tal_open_wh')} ${svg('ext')}</a></p>
+    </section>`;
+  }
+
   async function specPage(id, focus) {
     const s = SPECS.find(x => x.id === id);
     if (!s) { location.hash = '#/'; return; }
@@ -747,6 +762,8 @@
     ${pvpSection(s)}
 
     ${talentsSection(s, focus)}
+
+    ${statsSection(s)}
 
     <section class="wrap" style="padding-bottom:96px">
       <div class="gear-head">
