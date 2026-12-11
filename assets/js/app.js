@@ -680,6 +680,7 @@
       ${pick}
       <div class="tl-bar"><div><small>${b.src === 'sim' ? t('tal_build_sim') : t(mode === 'pvp' ? 'tal_build_pvp' : 'tal_build_pve')}</small><b>${esc(b.name)}</b><span class="tl-split">${split}</span></div></div>
       <div class="tl-trees">${trees.map((tr, i) => talentTree(tr, parts[i] || '', i)).join('')}</div>
+      ${statsLine(s, b, mode)}
       ${note}
     </section>`;
   }
@@ -699,18 +700,18 @@
   });
 
   /* Stat priority, copied from the Wowhead Forever "Stat Priority" guide of each spec (data/stats.json,
-     built by tools/stats/build_stats.py). Tanks get one list per approach (defensive, balanced, offensive). */
-  function statsSection(s) {
+     built by tools/stats/build_stats.py). It sits under the talent trees and follows the picked build:
+     tank guides have defensive/balanced/offensive lists, and byBuild says which one goes with each build. */
+  function statsLine(s, b, mode) {
     const d = state.stats && state.stats.specs[s.id];
-    const head = `<div class="gear-head"><div><span class="over">${t('st_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('st_title')}</h2></div></div>`;
-    if (!d) return `<section class="wrap stats-sec" id="stats">${head}<div class="nosim-box"><b>${t('no_st_t')}</b><p>${t('no_st_p')}</p></div></section>`;
+    if (!d) return '';
     const lang = state.lang === 'pt' ? 'pt' : 'en';
-    const lists = d.lists.map((l) => `<div class="st-list">${l.h ? `<h3>${esc(l.h[lang])}</h3>` : ''}<ol>${l[lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('');
-    return `<section class="wrap stats-sec" id="stats">${head}
-      <div class="st-grid${d.lists.length > 1 ? ' multi' : ''}">${lists}</div>
-      ${d.speculative ? `<p class="sim-note warn-note">${t('st_spec_note')}</p>` : ''}
-      <p class="sim-note">${t('st_note')} ${t('st_upd')} ${fmtDate(d.updated)}. <a class="link-ac" href="${d.url}" target="_blank" rel="noopener">${t('tal_open_wh')} ${svg('ext')}</a></p>
-    </section>`;
+    let idx = d.lists.map((_, i) => i);
+    if (d.byBuild) idx = [d.byBuild[b.key] ?? d.default];
+    const rows = idx.map(i => d.lists[i]).map(l => `<div class="st-row">${l.h ? `<small>${esc(l.h[lang])}</small>` : ''}<p class="st-line">${l[lang].map(x => `<span>${esc(x)}</span>`).join(' <i>&gt;</i> ')}</p></div>`).join('');
+    const notes = [mode === 'pvp' ? t('st_pvp_note') : '', d.speculative ? t('st_spec_note') : ''].filter(Boolean);
+    return `<div class="st-box"><div class="st-head"><b>${t('st_title')}</b><a class="link-ac" href="${d.url}" target="_blank" rel="noopener">${t('st_src')} · ${fmtDate(d.updated)} ${svg('ext')}</a></div>
+      ${rows}${notes.map(n => `<p class="sim-note warn-note">${n}</p>`).join('')}</div>`;
   }
 
   async function specPage(id, focus) {
@@ -762,8 +763,6 @@
     ${pvpSection(s)}
 
     ${talentsSection(s, focus)}
-
-    ${statsSection(s)}
 
     <section class="wrap" style="padding-bottom:96px">
       <div class="gear-head">

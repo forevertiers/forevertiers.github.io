@@ -619,14 +619,15 @@ footer { background: var(--bg-2); margin-top: 0; padding: 48px 0 28px; font-size
 .warn-note { color: #d9b48a; }
 .tl-pick button svg { width: 12px; height: 12px; vertical-align: -2px; color: var(--ac); }
 
-/* stat priority */
-.stats-sec { padding-top: 64px; }
-.st-grid { display: grid; gap: 1px; background: var(--line); box-shadow: 0 0 0 1px var(--line); max-width: 560px; }
-.st-grid.multi { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: none; }
-.st-list { background: var(--bg-1); padding: 22px 26px; }
-.st-list h3 { font: 700 15px/1 var(--f-head); letter-spacing: .12em; text-transform: uppercase; color: var(--ac); margin: 0 0 14px; }
-.st-list ol { list-style: none; margin: 0; padding: 0; counter-reset: st; }
-.st-list li { counter-increment: st; display: flex; gap: 14px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
-.st-list li:first-child { border-top: 0; }
-.st-list li::before { content: counter(st); font: 700 16px/1 var(--f-head); color: var(--muted); min-width: 20px; text-align: right; }
-.st-list li:nth-child(-n+3)::before { color: var(--ac); }
+/* stat priority (under the talent trees) */
+.st-box { margin-top: 20px; background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--line); padding: 18px 22px; }
+.st-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.st-head b { font: 700 15px/1 var(--f-head); letter-spacing: .12em; text-transform: uppercase; color: var(--ac); }
+.st-head .link-ac { font-size: 12px; }
+.st-row + .st-row { margin-top: 12px; }
+.st-row small { display: block; font: 600 11px/1 var(--f-head); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.st-line { margin: 0; font-size: 15px; line-height: 1.9; }
+
+.st-line span:nth-of-type(-n+3) { color: #fff; font-weight: 600; }
+.st-line i { font-style: normal; color: var(--ac); margin: 0 2px; font-weight: 700; }
+.st-box .sim-note { margin-top: 10px; }

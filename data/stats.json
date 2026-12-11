@@ -237,7 +237,14 @@
       "Block Chance"
      ]
     }
-   ]
+   ],
+   "default": 1,
+   "byBuild": {
+    "w0": 1,
+    "w1": 1,
+    "w2": 2,
+    "w3": 2
+   }
   },
   "rogue-assassination": {
    "url": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/stat-priority-pve-dps",
@@ -484,7 +491,14 @@
       "Intellect"
      ]
     }
-   ]
+   ],
+   "default": 1,
+   "byBuild": {
+    "w0": 1,
+    "w1": 2,
+    "w2": 1,
+    "w3": 2
+   }
   },
   "rogue-subtlety": {
    "url": "https://www.wowhead.com/forever/guide/classes/rogue/subtlety/stat-priority-pve-dps",

@@ -65,6 +65,9 @@ Vem dos guias "Stat Priority" do Wowhead Forever
 2. Rode `python tools/stats/build_stats.py AAAA-MM-DD`. Ele traduz para português e gera `data/stats.json`.
    Se aparecer uma frase nova que ele não sabe traduzir, o script para e mostra qual é: adicione-a à lista `PT` do script.
 
+A prioridade aparece embaixo da árvore de talentos, em uma linha, e acompanha a build escolhida.
+Nos tanques com listas defensiva/equilibrada/ofensiva, `BY_BUILD` no script diz qual lista vai com cada build do guia de talentos.
+
 ## Números (DPS, HPS, dano recebido)
 
 Os números vêm do [WoWSims Forever](https://github.com/wowsims/forever) (licença MIT), o simulador open source da comunidade.

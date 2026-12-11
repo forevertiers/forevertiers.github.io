@@ -95,6 +95,16 @@ HEADS = {
     'Balanced Priority': ('Prioridade equilibrada', 'Balanced priority'),
     'Offensive Priority': ('Prioridade ofensiva', 'Offensive priority'),
 }
+# Which stat list goes with which Wowhead talent build (index in data/talent-builds.json), for specs whose
+# stat guide has several lists. Based on how the Wowhead talent guide describes each build; builds not listed
+# (and builds only in the simulator) use 'default', the list the stat guide says to start with.
+BY_BUILD = {
+    # lists: 0 defensive, 1 balanced, 2 offensive
+    # Standard, Impale: "balances defensiveness and threat"; Fury-prot, Dual Wield: offensive; dungeon builds: default
+    'warrior-protection': {'default': 1, 'builds': {0: 1, 1: 1, 2: 2, 3: 2}},
+    # Standard: go-to; Shockprot: "more offensively skewed"; Retprot: between the two; Offensive Off-Tank: offensive
+    'paladin-protection': {'default': 1, 'builds': {0: 1, 1: 2, 2: 1, 3: 2}},
+}
 ENGLISH = re.compile(r'\b(Hit|Crit|Strike|Spell|Power|Damage|Strength|Agility|Stamina|Intellect|Spirit|Haste|'
                      r'Expertise|Armor|Parry|Dodge|Block|Defense|Weapon|until|after|before|from|with|per|Only|cap|Cap)\b')
 
@@ -120,6 +130,9 @@ def main():
                 bad.append(f'{sid}: heading {l["h"]!r}')
             lists.append({'h': {'pt': h[0], 'en': h[1]} if h else None, 'pt': pt, 'en': l['items']})
         specs[sid] = {'url': v['url'], 'updated': v['updated'], 'speculative': v['speculative'], 'lists': lists}
+        if sid in BY_BUILD:
+            specs[sid]['default'] = BY_BUILD[sid]['default']
+            specs[sid]['byBuild'] = {'w%d' % i: l for i, l in BY_BUILD[sid]['builds'].items()}
     if bad:
         sys.exit('Untranslated:\n' + '\n'.join(bad))
     out = {'source': 'Wowhead', 'checked': checked, 'specs': specs}
