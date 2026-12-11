@@ -1,23 +1,1193 @@
 {
+"item:10305": {
+"en": "Scroll of Protection IV",
+"ic": "inv_scroll_07",
+"pt": "Pergaminho de Proteção IV",
+"q": 1
+},
+"item:10548": {
+"en": "Sniper Scope",
+"ic": "inv_misc_spyglass_02",
+"pt": "Mira de Francoatirador",
+"q": 1
+},
 "item:10646": {
 "en": "Goblin Sapper Charge",
 "ic": "spell_fire_selfdestruct",
 "pt": "Carga Sapadora Goblínica"
+},
+"item:10724": {
+"en": "Gnomish Rocket Boots",
+"ic": "inv_boots_02",
+"pt": "Botas-foguete Gnômicas",
+"q": 2
+},
+"item:11645": {
+"en": "Lesser Arcanum of Voracity",
+"ic": "inv_misc_gem_03",
+"pt": "Arcano Inferior da Voracidade",
+"q": 2
+},
+"item:11646": {
+"en": "Lesser Arcanum of Voracity",
+"ic": "inv_misc_gem_03",
+"pt": "Arcano Inferior da Voracidade",
+"q": 2
+},
+"item:11647": {
+"en": "Lesser Arcanum of Voracity",
+"ic": "inv_misc_gem_03",
+"pt": "Arcano Inferior da Voracidade",
+"q": 2
+},
+"item:11649": {
+"en": "Lesser Arcanum of Voracity",
+"ic": "inv_misc_gem_03",
+"pt": "Arcano Inferior da Voracidade",
+"q": 2
+},
+"item:11951": {
+"en": "Whipper Root Tuber",
+"ic": "inv_misc_food_55",
+"pt": "Tubérculo de Raiz-açoite",
+"q": 1
+},
+"item:11952": {
+"en": "Night Dragon's Breath",
+"ic": "inv_misc_food_45",
+"pt": "Sopro de Dragão Noturno",
+"q": 1
+},
+"item:12217": {
+"en": "Dragonbreath Chili",
+"ic": "inv_drink_17",
+"pt": "Chili Bafo de Dragão",
+"q": 1
+},
+"item:12404": {
+"en": "Dense Sharpening Stone",
+"ic": "inv_stone_sharpeningstone_05",
+"pt": "Pedra de Afiar Densa",
+"q": 1
+},
+"item:12451": {
+"en": "Juju Power",
+"ic": "inv_misc_monsterscales_11",
+"pt": "Poderio Juju",
+"q": 1
+},
+"item:12460": {
+"en": "Juju Might",
+"ic": "inv_misc_monsterscales_07",
+"pt": "Poder Juju",
+"q": 1
+},
+"item:12643": {
+"en": "Dense Weightstone",
+"ic": "inv_stone_weightstone_05",
+"pt": "Contrapeso Denso",
+"q": 1
+},
+"item:12645": {
+"en": "Thorium Shield Spike",
+"ic": "inv_misc_armorkit_20",
+"pt": "Espigão de Escudo de Tório",
+"q": 2
 },
 "item:12662": {
 "en": "Demonic Rune",
 "ic": "inv_misc_rune_04",
 "pt": "Runa Demoníaca"
 },
+"item:12820": {
+"en": "Winterfall Firewater",
+"ic": "inv_potion_92",
+"pt": "Aguardente Invernosa",
+"q": 1
+},
+"item:13180": {
+"en": "Stratholme Holy Water",
+"ic": "inv_potion_75",
+"pt": "Água Benta de Stratholme",
+"q": 1
+},
+"item:13442": {
+"en": "Mighty Rage Potion",
+"ic": "inv_potion_41",
+"pt": "Poção Potente de Raiva",
+"q": 1
+},
+"item:13443": {
+"en": "Superior Mana Potion",
+"ic": "inv_potion_74",
+"pt": "Poção Superior de Mana",
+"q": 1
+},
+"item:13444": {
+"en": "Major Mana Potion",
+"ic": "inv_potion_76",
+"pt": "Poção Elevada de Mana",
+"q": 1
+},
+"item:13445": {
+"en": "Elixir of Greater Defense",
+"ic": "inv_potion_66",
+"pt": "Elixir de Defesa Maior",
+"q": 1
+},
+"item:13446": {
+"en": "Major Healing Potion",
+"ic": "inv_potion_54",
+"pt": "Poção Elevada de Cura",
+"q": 1
+},
+"item:13447": {
+"en": "Elixir of the Sages",
+"ic": "inv_potion_29",
+"pt": "Elixir dos Sábios",
+"q": 1
+},
+"item:13452": {
+"en": "Elixir of the Mongoose",
+"ic": "inv_potion_32",
+"pt": "Elixir do Mangusto",
+"q": 1
+},
+"item:13454": {
+"en": "Greater Arcane Elixir",
+"ic": "inv_potion_109",
+"pt": "Elixir Arcano Maior",
+"q": 1
+},
+"item:13455": {
+"en": "Greater Stoneshield Potion",
+"ic": "inv_potion_69",
+"pt": "Poção Maior de Escudopétreo",
+"q": 1
+},
+"item:13456": {
+"en": "Greater Frost Protection Potion",
+"ic": "inv_potion_20",
+"pt": "Poção Maior de Proteção contra o Gelo",
+"q": 1
+},
+"item:13457": {
+"en": "Greater Fire Protection Potion",
+"ic": "inv_potion_24",
+"pt": "Poção Maior de Proteção contra o Fogo",
+"q": 1
+},
+"item:13458": {
+"en": "Greater Nature Protection Potion",
+"ic": "inv_potion_22",
+"pt": "Poção Maior de Proteção contra a Natureza",
+"q": 1
+},
+"item:13459": {
+"en": "Greater Shadow Protection Potion",
+"ic": "inv_potion_23",
+"pt": "Poção Maior de Proteção contra a Sombra",
+"q": 1
+},
+"item:13460": {
+"en": "Greater Holy Protection Potion",
+"ic": "inv_potion_09",
+"pt": "Poção Maior de Proteção contra o Sagrado",
+"q": 1
+},
+"item:13461": {
+"en": "Greater Arcane Protection Potion",
+"ic": "inv_potion_83",
+"pt": "Poção Maior de Proteção contra o Arcano",
+"q": 1
+},
+"item:13506": {
+"en": "Flask of Petrification",
+"ic": "inv_potion_26",
+"pt": "Frasco de Petrificação",
+"q": 1
+},
+"item:13510": {
+"en": "Flask of the Titans",
+"ic": "inv_potion_62",
+"pt": "Frasco dos Titãs",
+"q": 1
+},
+"item:13511": {
+"en": "Flask of Distilled Wisdom",
+"ic": "inv_potion_97",
+"pt": "Frasco de Sabedoria Destilada",
+"q": 1
+},
+"item:13512": {
+"en": "Flask of Supreme Power",
+"ic": "inv_potion_41",
+"pt": "Frasco de Poder Supremo",
+"q": 1
+},
+"item:13513": {
+"en": "Flask of Chromatic Resistance",
+"ic": "inv_potion_48",
+"pt": "Frasco de Resistência Cromática",
+"q": 1
+},
+"item:13603": {
+"en": "Major Spellstone",
+"ic": "inv_misc_gem_sapphire_01",
+"pt": "Pedra Mágica Elevada",
+"q": 1
+},
+"item:13701": {
+"en": "Major Firestone",
+"ic": "inv_misc_gem_bloodstone_02",
+"pt": "Pedra de Fogo Elevada",
+"q": 1
+},
+"item:13724": {
+"en": "Enriched Manna Biscuit",
+"ic": "inv_misc_food_33",
+"pt": "Biscoito de Maná Enriquecido",
+"q": 1
+},
+"item:13810": {
+"en": "Blessed Sunfruit",
+"ic": "inv_misc_food_41",
+"pt": "Frutassol Abençoada",
+"q": 1
+},
+"item:13928": {
+"en": "Grilled Squid",
+"ic": "inv_misc_fish_13",
+"pt": "Lula Grelhada",
+"q": 1
+},
+"item:13931": {
+"en": "Nightfin Soup",
+"ic": "inv_drink_17",
+"pt": "Sopa de Pinoturno",
+"q": 1
+},
+"item:13932": {
+"en": "Poached Sunscale Salmon",
+"ic": "inv_misc_fish_19",
+"pt": "Salmão Helióscamo Poché",
+"q": 1
+},
+"item:13933": {
+"en": "Lobster Stew",
+"ic": "inv_drink_17",
+"pt": "Ensopado de Lagosta",
+"q": 1
+},
+"item:13934": {
+"en": "Mightfish Steak",
+"ic": "inv_misc_food_47",
+"pt": "Filé de Parrudo",
+"q": 1
+},
+"item:13935": {
+"en": "Baked Salmon",
+"ic": "inv_misc_fish_20",
+"pt": "Salmão Assado",
+"q": 1
+},
+"item:15564": {
+"en": "Rugged Armor Kit",
+"ic": "inv_misc_armorkit_09",
+"pt": "Kit de Armadura Rústica",
+"q": 1
+},
+"item:15723": {
+"en": "Tea with Sugar",
+"ic": "inv_drink_15",
+"pt": "Chá com Açúcar",
+"q": 2
+},
+"item:15993": {
+"en": "Thorium Grenade",
+"ic": "inv_misc_bomb_08",
+"pt": "Granada de Tório",
+"q": 1
+},
+"item:16005": {
+"en": "Dark Iron Bomb",
+"ic": "inv_misc_bomb_05",
+"pt": "Bomba de Ferro Negro",
+"q": 1
+},
+"item:16023": {
+"en": "Masterwork Target Dummy",
+"ic": "inv_crate_02",
+"pt": "Boneco-alvo Magistral",
+"q": 1
+},
+"item:16040": {
+"en": "Arcane Bomb",
+"ic": "spell_shadow_mindbomb",
+"pt": "Bomba Arcana",
+"q": 1
+},
+"item:16245": {
+"en": "Formula: Enchant Boots - Greater Agility",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento Maior de Agilidade - Botas",
+"q": 2
+},
+"item:16246": {
+"en": "Formula: Enchant Bracer - Superior Strength",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento Superior de Força - Braçadeiras",
+"q": 2
+},
+"item:16253": {
+"en": "Formula: Enchant Chest - Greater Stats",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento Maior de Atributos - Torso",
+"q": 2
+},
+"item:16766": {
+"en": "Undermine Clam Chowder",
+"ic": "inv_drink_17",
+"pt": "Ensopado de Marisco Inframina",
+"q": 1
+},
+"item:17222": {
+"en": "Spider Sausage",
+"ic": "inv_misc_food_66",
+"pt": "Linguiça de Aranha",
+"q": 1
+},
+"item:17708": {
+"en": "Elixir of Frost Power",
+"ic": "inv_potion_76",
+"pt": "Elixir de Poder Gélido",
+"q": 1
+},
+"item:18172": {
+"en": "Nature Mantle of the Dawn",
+"ic": "spell_nature_protectionformnature",
+"pt": "Dragonas Naturais da Aurora",
+"q": 2
+},
+"item:18173": {
+"en": "Shadow Mantle of the Dawn",
+"ic": "spell_shadow_ragingscream",
+"pt": "Dragonas Sombrias da Aurora",
+"q": 2
+},
+"item:18182": {
+"en": "Chromatic Mantle of the Dawn",
+"ic": "inv_misc_gem_variety_02",
+"pt": "Dragonas Cromáticas da Aurora",
+"q": 2
+},
+"item:18253": {
+"en": "Major Rejuvenation Potion",
+"ic": "inv_potion_47",
+"pt": "Poção Elevada de Rejuvenescimento",
+"q": 1
+},
+"item:18262": {
+"en": "Elemental Sharpening Stone",
+"ic": "inv_stone_02",
+"pt": "Pedra de Afiar Elemental",
+"q": 2
+},
+"item:18269": {
+"en": "Gordok Green Grog",
+"ic": "inv_drink_03",
+"pt": "Grogue Verde dos Gordok",
+"q": 2
+},
+"item:18284": {
+"en": "Kreeg's Stout Beatdown",
+"ic": "inv_drink_05",
+"pt": "Engasga-gato do Kreeg",
+"q": 2
+},
+"item:18329": {
+"en": "Arcanum of Rapidity",
+"ic": "inv_misc_gem_02",
+"pt": "Arcano de Rapidez",
+"q": 2
+},
+"item:18330": {
+"en": "Arcanum of Focus",
+"ic": "inv_misc_gem_02",
+"pt": "Arcano de Concentração",
+"q": 2
+},
+"item:18587": {
+"en": "Goblin Jumper Cables XL",
+"ic": "inv_misc_enggizmos_11",
+"pt": "Cabo de Chupeta Goblínico XG",
+"q": 1
+},
 "item:18588": {
 "en": "Ez-Thro Dynamite II",
 "ic": "inv_misc_bomb_03",
 "pt": "Dinamite Taca-fácil II"
 },
+"item:18641": {
+"en": "Dense Dynamite",
+"ic": "inv_misc_bomb_06",
+"pt": "Dinamite Densa",
+"q": 1
+},
+"item:19301": {
+"en": "Alterac Manna Biscuit",
+"ic": "inv_misc_food_33",
+"pt": "Biscoito de Maná de Alterac",
+"q": 1
+},
+"item:20007": {
+"en": "Mageblood Elixir",
+"ic": "inv_potion_137",
+"pt": "Elixir de Sangue de Mago",
+"q": 1
+},
+"item:20008": {
+"en": "Living Action Potion",
+"ic": "inv_potion_07",
+"pt": "Poção de Ação Vivaz",
+"q": 1
+},
+"item:20452": {
+"en": "Smoked Desert Dumplings",
+"ic": "inv_misc_food_64",
+"pt": "Bolinhos Defumados do Deserto",
+"q": 1
+},
+"item:20520": {
+"en": "Dark Rune",
+"ic": "spell_shadow_sealofkings",
+"pt": "Runa Negra",
+"q": 2
+},
+"item:20735": {
+"en": "Formula: Enchant Cloak - Subtlety",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento de Sutileza - Manto",
+"q": 3
+},
+"item:20744": {
+"en": "Minor Wizard Oil",
+"ic": "inv_poison_mindnumbing",
+"pt": "Óleo Menor de Teurgo",
+"q": 1
+},
+"item:20746": {
+"en": "Lesser Wizard Oil",
+"ic": "inv_potion_103",
+"pt": "Óleo Inferior de Teurgo",
+"q": 1
+},
+"item:20747": {
+"en": "Lesser Mana Oil",
+"ic": "inv_potion_99",
+"pt": "Óleo Inferior de Mana",
+"q": 1
+},
+"item:20749": {
+"en": "Brilliant Wizard Oil",
+"ic": "inv_potion_105",
+"pt": "Óleo Brilhante de Teurgo",
+"q": 1
+},
+"item:20750": {
+"en": "Wizard Oil",
+"ic": "inv_potion_104",
+"pt": "Óleo de Teurgo",
+"q": 1
+},
+"item:21072": {
+"en": "Smoked Sagefish",
+"ic": "inv_misc_fish_20",
+"pt": "Sabichão Defumado",
+"q": 1
+},
+"item:21114": {
+"en": "Rumsey Rum Dark",
+"ic": "inv_drink_04",
+"pt": "Rum Rumsey Carta Ouro",
+"q": 1
+},
+"item:21151": {
+"en": "Rumsey Rum Black Label",
+"ic": "inv_drink_04",
+"pt": "Rum Rumsey Carta Negra",
+"q": 1
+},
+"item:21537": {
+"en": "Festival Dumplings",
+"ic": "inv_misc_food_dimsum",
+"pt": "Bolinhos do Festival",
+"q": 1
+},
+"item:21546": {
+"en": "Elixir of Holy Power",
+"ic": "inv_potion_62",
+"pt": "Elixir de Poder Sagrado",
+"q": 1
+},
+"item:22261": {
+"en": "Love Fool",
+"ic": "inv_crate_03",
+"pt": "Tolo Apaixonado",
+"q": 1
+},
+"item:227286": {
+"en": "Warmed Rumsey Rum with Cream",
+"ic": "inv_drink_03",
+"pt": "Rum Rumsey Aquecido com Creme",
+"q": 1
+},
+"item:241650": {
+"en": "Major Discolored Healing Potion",
+"ic": "inv_potion_40",
+"pt": "Poção Elevada Descolorida de Cura",
+"q": 1
+},
+"item:2459": {
+"en": "Swiftness Potion",
+"ic": "inv_potion_95",
+"pt": "Poção de Rapidez",
+"q": 1
+},
+"item:246948": {
+"en": "Distilled Firewater",
+"ic": "inv_potion_92",
+"pt": "Aguardente Destilada",
+"q": 1
+},
+"item:247754": {
+"en": "Minor Arcane Elixir",
+"ic": "inv_potion_106",
+"pt": "Elixir Arcano Menor",
+"q": 1
+},
+"item:247755": {
+"en": "Elixir of Minor Force",
+"ic": "inv_potion_77",
+"pt": "Elixir de Potência Menor",
+"q": 1
+},
+"item:249496": {
+"en": "Formula: Enchant Necklace - Strength",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento de Força - Colar",
+"q": 2
+},
+"item:249870": {
+"en": "Sage's Tea",
+"ic": "inv_drink_15",
+"pt": "Chá do Sábio",
+"q": 1
+},
+"item:249876": {
+"en": "Wicked Smoothie",
+"ic": "inv_drink_15_color04",
+"pt": "Vitamina Perversa",
+"q": 1
+},
+"item:250065": {
+"en": "Savory Stag Sliders",
+"ic": "inv_misc_food_122_steak",
+"pt": "Sanduichinhos Saborosos de Cervo",
+"q": 1
+},
+"item:250066": {
+"en": "Soaring Pamplona",
+"ic": "inv_misc_food_meat_cooked_05",
+"pt": "Pamplona Alada",
+"q": 1
+},
+"item:250067": {
+"en": "Bat Hachee",
+"ic": "inv_misc_food_115_condorsoup",
+"pt": "Hachee de Morcego",
+"q": 1
+},
+"item:250068": {
+"en": "Savory Turtle Stew",
+"ic": "inv_misc_food_cooked_braisedturtle",
+"pt": "Ensopado Saboroso de Tartaruga",
+"q": 1
+},
+"item:250069": {
+"en": "Flank au Poivre",
+"ic": "inv_misc_food_meat_cooked_06",
+"pt": "Bife de Flanco au Poivre",
+"q": 1
+},
+"item:250070": {
+"en": "Bear Bruscitti",
+"ic": "inv_misc_food_legion_fighterchow",
+"pt": "Bruscitti de Urso",
+"q": 1
+},
+"item:250071": {
+"en": "Steaming Stag Steak",
+"ic": "inv_misc_food_meat_cooked_01",
+"pt": "Bife Fumegante de Cervo",
+"q": 1
+},
+"item:250072": {
+"en": "Swiftstrike Steak",
+"ic": "inv_misc_food_49",
+"pt": "Bife Golpepresto",
+"q": 1
+},
+"item:250081": {
+"en": "Clam Linguine",
+"ic": "inv_misc_bowl_01",
+"pt": "Linguine com Mariscos",
+"q": 1
+},
+"item:250328": {
+"en": "Elixir of Cunning",
+"ic": "inv_potion_166",
+"pt": "Elixir da Astúcia",
+"q": 1
+},
+"item:250329": {
+"en": "Elixir of the Phalanx",
+"ic": "trade_alchemy_dpotion_a25",
+"pt": "Elixir da Falange",
+"q": 1
+},
+"item:250333": {
+"en": "Greater Cleric's Elixir",
+"ic": "inv_potion_150",
+"pt": "Elixir Maior do Clérigo",
+"q": 1
+},
+"item:250335": {
+"en": "Elixir of Greater Fortitude",
+"ic": "inv_potion_45",
+"pt": "Elixir de Fortitude Maior",
+"q": 1
+},
+"item:250336": {
+"en": "Elixir of Wicked Regeneration",
+"ic": "trade_alchemy_dpotion_a22",
+"pt": "Elixir da Regeneração Perversa",
+"q": 1
+},
+"item:250337": {
+"en": "Elixir of the Owl",
+"ic": "inv_potion_164",
+"pt": "Elixir da Coruja",
+"q": 1
+},
+"item:250338": {
+"en": "Elixir of Sages",
+"ic": "inv_potion_165",
+"pt": "Elixir dos Sábios",
+"q": 1
+},
+"item:250339": {
+"en": "Minor Mageblood Elixir",
+"ic": "trade_alchemy_dpotion_a12",
+"pt": "Elixir Menor de Sangue de Mago",
+"q": 1
+},
+"item:250340": {
+"en": "Lesser Mageblood Elixir",
+"ic": "inv_potion_126",
+"pt": "Elixir Inferior de Sangue de Mago",
+"q": 1
+},
+"item:250341": {
+"en": "Greater Mageblood Elixir",
+"ic": "inv_potion_168",
+"pt": "Elixir Maior de Sangue de Mago",
+"q": 1
+},
+"item:250342": {
+"en": "Lesser Arcane Elixir",
+"ic": "inv_potion_107",
+"pt": "Elixir Arcano Inferior",
+"q": 1
+},
+"item:250343": {
+"en": "Elixir of Nature Power",
+"ic": "inv_potion_97",
+"pt": "Elixir de Poder da Natureza",
+"q": 1
+},
+"item:250347": {
+"en": "Elixir of Greater Spirit",
+"ic": "inv_potion_116",
+"pt": "Elixir de Espírito Maior",
+"q": 1
+},
+"item:250348": {
+"en": "Elixir of the Whale",
+"ic": "inv_potion_163",
+"pt": "Elixir da Baleia",
+"q": 1
+},
+"item:250351": {
+"en": "Elixir of the Grizzly",
+"ic": "inv_potion_160",
+"pt": "Elixir do Cinzento",
+"q": 1
+},
+"item:250353": {
+"en": "Elixir of Lesser Intellect",
+"ic": "inv_potion_43",
+"pt": "Elixir de Intelecto Inferior",
+"q": 1
+},
+"item:250354": {
+"en": "Elixir of Intellect",
+"ic": "inv_potion_44",
+"pt": "Elixir de Intelecto",
+"q": 1
+},
+"item:250932": {
+"en": "Minor Spellblasting Potion",
+"ic": "trade_alchemy_dpotion_d14",
+"pt": "Poção Menor de Impacto Mágico",
+"q": 1
+},
+"item:250933": {
+"en": "Lesser Spellblasting Potion",
+"ic": "inv_misc_potionsetc",
+"pt": "Poção Inferior de Impacto Mágico",
+"q": 1
+},
+"item:250934": {
+"en": "Spellblasting Potion",
+"ic": "inv_potiond_2",
+"pt": "Poção de Impacto Mágico",
+"q": 1
+},
+"item:250935": {
+"en": "Greater Spellblasting Potion",
+"ic": "inv_potionf_4",
+"pt": "Poção Maior de Impacto Mágico",
+"q": 1
+},
+"item:250936": {
+"en": "Superior Spellblasting Potion",
+"ic": "inv_misc_potiona2",
+"pt": "Poção de Superior Impacto Mágico",
+"q": 1
+},
+"item:250937": {
+"en": "Major Spellblasting Potion",
+"ic": "inv_potione_4",
+"pt": "Poção Elevada de Impacto Mágico",
+"q": 1
+},
+"item:250943": {
+"en": "Major Frenzy Potion",
+"ic": "inv_potione_6",
+"pt": "Poção Elevada de Frenesi",
+"q": 1
+},
+"item:250949": {
+"en": "Major Mender's Potion",
+"ic": "inv_potione_2",
+"pt": "Poção Elevada do Reparador",
+"q": 1
+},
+"item:250950": {
+"en": "Potion of Venomous Blood",
+"ic": "inv_potion_19",
+"pt": "Poção de Sangue Peçonhento",
+"q": 1
+},
+"item:250951": {
+"en": "Caustic Smog Potion",
+"ic": "trade_alchemy_dpotion_c26",
+"pt": "Poção de Névoa Cáustica",
+"q": 1
+},
+"item:250953": {
+"en": "Dragonfire Potion",
+"ic": "inv_potion_33",
+"pt": "Poção de Fogo de Dragão",
+"q": 1
+},
+"item:250954": {
+"en": "Potion of Elemental Purging",
+"ic": "inv_alchemy_80_potion02blue",
+"pt": "Poção da Purga Elemental",
+"q": 1
+},
+"item:250955": {
+"en": "Potion of Beast Slaying",
+"ic": "inv_alchemy_80_potion02yellow",
+"pt": "Poção da Matança de Feras",
+"q": 1
+},
+"item:252487": {
+"en": "Mystic Rugged Armor Kit",
+"ic": "inv_misc_armorkit_09",
+"pt": "Kit de Armadura Rústica Mística",
+"q": 2
+},
+"item:252488": {
+"en": "Forceful Rugged Armor Kit",
+"ic": "inv_misc_armorkit_09",
+"pt": "Kit de Armadura Rústica Vigorosa",
+"q": 2
+},
 "item:260814": {
 "en": "SAF-T Clever Dynamite",
 "ic": "inv_misc_bomb_06",
 "pt": "Dinamite Esperto SGR-O"
+},
+"item:260816": {
+"en": "EZ-Thro Thorium Grenade",
+"ic": "inv_misc_bomb_08",
+"pt": "Granada de Tório Taca-fácil",
+"q": 1
+},
+"item:260817": {
+"en": "EZ-Thro Dark Bomb",
+"ic": "inv_misc_bomb_05",
+"pt": "Bomba Negra Taca-fácil",
+"q": 1
+},
+"item:260818": {
+"en": "EZ-Thro Mana Bomb",
+"ic": "spell_shadow_mindbomb",
+"pt": "Bomba de Mana Taca-fácil",
+"q": 1
+},
+"item:260825": {
+"en": "Ultralight Goblin Glider",
+"ic": "inv_misc_clothscrap_01",
+"pt": "Planador Goblínico Ultraleve",
+"q": 2
+},
+"item:260830": {
+"en": "SAF-T Teleport",
+"ic": "inv_misc_enggizmos_16",
+"pt": "Teleporte SGR-O",
+"q": 2
+},
+"item:267341": {
+"en": "Sweetpaw Jam",
+"ic": "inv_misc_bowl_01",
+"pt": "Geleia de Patadoce",
+"q": 1
+},
+"item:273604": {
+"en": "Enchant Cloak - Agility",
+"ic": "inv_misc_enchantedscroll",
+"pt": "Encantamento de Agilidade - Manto",
+"q": 1
+},
+"item:273606": {
+"en": "Enchant Bracer - Greater Spellpower",
+"ic": "inv_misc_enchantedscroll",
+"pt": "Encantamento Maior de Poder Mágico - Braçadeiras",
+"q": 1
+},
+"item:273623": {
+"en": "Enchant Gloves - Superior Strength",
+"ic": "inv_misc_enchantedscroll",
+"pt": "Encantamento Superior de Força - Luvas",
+"q": 1
+},
+"item:274273": {
+"en": "Flask of Natural Accuracy",
+"ic": "inv_potionc_5",
+"pt": "Frasco da Exatidão Natural",
+"q": 2
+},
+"item:274274": {
+"en": "Flask of Natural Aggression",
+"ic": "inv_potionc_1",
+"pt": "Frasco da Agressão Natural",
+"q": 2
+},
+"item:274275": {
+"en": "Flask of Natural Precision",
+"ic": "inv_potionc_3",
+"pt": "Frasco da Precisão Natural",
+"q": 2
+},
+"item:274276": {
+"en": "Flask of Natural Swiftness",
+"ic": "inv_potionc_4",
+"pt": "Frasco da Rapidez Natural",
+"q": 2
+},
+"item:274387": {
+"en": "Swiftfeather Arrow",
+"ic": "inv_ammo_arrow_06",
+"pt": "Flecha Penaveloz",
+"q": 4
+},
+"item:274388": {
+"en": "Swiftstrike Shot",
+"ic": "inv_ammo_bullet_06",
+"pt": "Projétil Tiroveloz",
+"q": 4
+},
+"item:274971": {
+"en": "Briny Seafood Stew",
+"ic": "inv_misc_food_154_fish_77green",
+"pt": "Ensopado Salgado de Frutos do Mar",
+"q": 1
+},
+"item:277493": {
+"en": "Scroll of Cat Familiar",
+"ic": "inv_10_inscription2_repcontracts_scroll_02_uprez_color1",
+"pt": "Pergaminho de Familiar Gato",
+"q": 1
+},
+"item:277499": {
+"en": "Scroll of Greater Cryoblast",
+"ic": "inv_10_inscription2_repcontracts_scroll_02_uprez",
+"pt": "Pergaminho de Crioimpacto Maior",
+"q": 1
+},
+"item:277500": {
+"en": "Scroll of Imbue Greater Flame",
+"ic": "inv_10_inscription2_repcontracts_scroll_02_uprez_color2",
+"pt": "Pergaminho de Imbuir Chama Maior",
+"q": 2
+},
+"item:277502": {
+"en": "Scroll of Imbue Precision",
+"ic": "inv_10_inscription2_repcontracts_scroll_02_uprez_color4",
+"pt": "Pergaminho de Imbuir Precisão",
+"q": 2
+},
+"item:282013": {
+"en": "Restored Mana Potion",
+"ic": "inv_potion_17",
+"pt": "Poção de Mana Recuperada",
+"q": 1
+},
+"item:3385": {
+"en": "Lesser Mana Potion",
+"ic": "inv_potion_71",
+"pt": "Poção Inferior de Mana",
+"q": 1
+},
+"item:3387": {
+"en": "Limited Invulnerability Potion",
+"ic": "inv_potion_62",
+"pt": "Poção de Invulnerabilidade Limitada",
+"q": 1
+},
+"item:3824": {
+"en": "Shadow Oil",
+"ic": "inv_potion_23",
+"pt": "Óleo de Sombra",
+"q": 1
+},
+"item:3826": {
+"en": "Troll's Blood Elixir",
+"ic": "inv_potion_80",
+"pt": "Elixir de Sangue de Troll",
+"q": 1
+},
+"item:3827": {
+"en": "Mana Potion",
+"ic": "inv_potion_72",
+"pt": "Poção de Mana",
+"q": 1
+},
+"item:3829": {
+"en": "Frost Oil",
+"ic": "inv_potion_20",
+"pt": "Óleo Gélido",
+"q": 1
+},
+"item:5206": {
+"en": "Bogling Root",
+"ic": "inv_misc_herb_07",
+"pt": "Raiz de Brejicola",
+"q": 1
+},
+"item:5421": {
+"en": "Fiery Blaze Enchantment",
+"ic": "inv_jewelry_talisman_01",
+"pt": "Encantamento de Labareda Abrasadora",
+"q": 1
+},
+"item:5513": {
+"en": "Mana Jade",
+"ic": "inv_misc_gem_emerald_02",
+"pt": "Jade de Mana",
+"q": 1
+},
+"item:5514": {
+"en": "Mana Agate",
+"ic": "inv_misc_gem_emerald_01",
+"pt": "Ágata de Mana",
+"q": 1
+},
+"item:5633": {
+"en": "Great Rage Potion",
+"ic": "inv_potion_21",
+"pt": "Poção Grandiosa de Raiva",
+"q": 1
+},
+"item:5634": {
+"en": "Free Action Potion",
+"ic": "inv_potion_04",
+"pt": "Poção de Ação Desimpedida",
+"q": 1
+},
+"item:6043": {
+"en": "Iron Counterweight",
+"ic": "inv_misc_orb_01",
+"pt": "Contrapeso de Ferro",
+"q": 1
+},
+"item:6149": {
+"en": "Greater Mana Potion",
+"ic": "inv_potion_73",
+"pt": "Poção Maior de Mana",
+"q": 1
+},
+"item:6373": {
+"en": "Elixir of Fire Power",
+"ic": "inv_potion_55",
+"pt": "Elixir de Poder do Fogo",
+"q": 1
+},
+"item:6887": {
+"en": "Spotted Yellowtail",
+"ic": "inv_misc_fish_01",
+"pt": "Rabo-amarelo Mosqueado",
+"q": 1
+},
+"item:7676": {
+"en": "Thistle Tea",
+"ic": "inv_drink_milk_05",
+"pt": "Chá de Cardo",
+"q": 1
+},
+"item:7967": {
+"en": "Mithril Shield Spike",
+"ic": "inv_misc_armorkit_02",
+"pt": "Espigão de Escudo de Mithril",
+"q": 2
+},
+"item:8007": {
+"en": "Mana Citrine",
+"ic": "inv_misc_gem_opal_01",
+"pt": "Citrino de Mana",
+"q": 1
+},
+"item:8008": {
+"en": "Mana Ruby",
+"ic": "inv_misc_gem_ruby_01",
+"pt": "Rubi de Mana",
+"q": 1
+},
+"item:8079": {
+"en": "Conjured Crystal Water",
+"ic": "inv_drink_18",
+"pt": "Água Cristalina Conjurada",
+"q": 1
+},
+"item:8410": {
+"en": "R.O.I.D.S.",
+"ic": "inv_stone_15",
+"pt": "B.O.M.B.A.",
+"q": 1
+},
+"item:8411": {
+"en": "Lung Juice Cocktail",
+"ic": "inv_drink_12",
+"pt": "Coquetel de Sumo de Pulmão",
+"q": 1
+},
+"item:8412": {
+"en": "Ground Scorpok Assay",
+"ic": "inv_misc_dust_02",
+"pt": "Amostra de Escórpode Macerado",
+"q": 1
+},
+"item:8423": {
+"en": "Cerebral Cortex Compound",
+"ic": "inv_potion_32",
+"pt": "Composto de Córtex Cerebral",
+"q": 1
+},
+"item:8424": {
+"en": "Gizzard Gum",
+"ic": "inv_misc_food_30",
+"pt": "Chiclete de Moela",
+"q": 1
+},
+"item:8928": {
+"en": "Instant Poison VI",
+"ic": "ability_poisons",
+"pt": "Veneno Instantâneo VI",
+"q": 1
+},
+"item:8985": {
+"en": "Deadly Poison IV",
+"ic": "ability_rogue_dualweild",
+"pt": "Veneno Mortal IV",
+"q": 1
+},
+"item:9088": {
+"en": "Gift of Arthas",
+"ic": "inv_potion_28",
+"pt": "Dádiva de Arthas",
+"q": 1
+},
+"item:9155": {
+"en": "Arcane Elixir",
+"ic": "inv_potion_30",
+"pt": "Elixir Arcano",
+"q": 1
+},
+"item:9172": {
+"en": "Invisibility Potion",
+"ic": "inv_potion_25",
+"pt": "Poção de Invisibilidade",
+"q": 1
+},
+"item:9179": {
+"en": "Elixir of Greater Intellect",
+"ic": "inv_potion_10",
+"pt": "Elixir de Intelecto Maior",
+"q": 1
+},
+"item:9187": {
+"en": "Elixir of Greater Agility",
+"ic": "inv_potion_94",
+"pt": "Elixir de Agilidade Maior",
+"q": 1
+},
+"item:9206": {
+"en": "Elixir of Greater Strength",
+"ic": "inv_potion_59",
+"pt": "Elixir de Força Maior",
+"q": 1
+},
+"item:9224": {
+"en": "Potion of Demon Slaying",
+"ic": "inv_potion_27",
+"pt": "Poção da Matança de Demônios",
+"q": 1
+},
+"item:9264": {
+"en": "Elixir of Shadow Power",
+"ic": "inv_potion_48",
+"pt": "Elixir de Poder Sombrio",
+"q": 1
+},
+"item:9421": {
+"en": "Major Healthstone",
+"ic": "inv_stone_04",
+"pt": "Pedra de Vida Elevada",
+"q": 1
 },
 "spell:10060": {
 "en": "Power Infusion",
@@ -384,10 +1554,52 @@
 "ic": "spell_nature_enchantarmor",
 "pt": "Presença de Espírito"
 },
+"spell:1213622": {
+"en": "Enchant Gloves - Holy Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Poder Sagrado - Luvas",
+"q": -1
+},
+"spell:1213626": {
+"en": "Enchant Gloves - Arcane Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Poder Arcano - Luvas",
+"q": -1
+},
 "spell:12163": {
 "en": "Two-Handed Weapon Specialization",
 "ic": "inv_axe_09",
 "pt": "Especialização em Arma de Duas Mãos"
+},
+"spell:1219577": {
+"en": "Enchant Off-Hand - Superior Intellect",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Intelecto Superior - Mão Secundária",
+"q": -1
+},
+"spell:1219579": {
+"en": "Enchant Off-Hand - Wisdom",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Sabedoria - Mão Secundária",
+"q": -1
+},
+"spell:1219580": {
+"en": "Enchant 2H Weapon - Spellblasting",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Impacto Mágico - Arma de 2M",
+"q": -1
+},
+"spell:1219587": {
+"en": "Enchant Cloak - Agility",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Agilidade - Manto",
+"q": -1
+},
+"spell:1220624": {
+"en": "Enchant Bracer - Greater Spellpower",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento Maior de Poder Mágico - Braçadeiras",
+"q": -1
 },
 "spell:1222988": {
 "en": "Earthbound",
@@ -673,6 +1885,126 @@
 "en": "Cold Snap",
 "ic": "spell_frost_wizardmark",
 "pt": "Ruptura do Gelo"
+},
+"spell:1248498": {
+"en": "Enchant Bracer - Lesser Healing Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Inferior de Poder de Cura - Braçadeiras",
+"q": -1
+},
+"spell:1248500": {
+"en": "Enchant Bracer - Greater Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Agilidade - Braçadeiras",
+"q": -1
+},
+"spell:1248599": {
+"en": "Enchant Bracer - Superior Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Agilidade - Braçadeiras",
+"q": -1
+},
+"spell:1248607": {
+"en": "Enchant 2H Weapon - Mighty Spell Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Enchant 2H Weapon - Mighty Spell Power",
+"q": -1
+},
+"spell:1248636": {
+"en": "Enchant 2H Weapon - Mighty Healing Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Enchant 2H Weapon - Mighty Healing Power",
+"q": -1
+},
+"spell:1248640": {
+"en": "Enchant Gloves - Superior Strength",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento Superior de Força - Luvas",
+"q": -1
+},
+"spell:1248645": {
+"en": "Enchant Gloves - Natural Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Poder Natural - Luvas",
+"q": -1
+},
+"spell:1248661": {
+"en": "Enchant Bracer - Superior Intellect",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Intelecto - Braçadeiras",
+"q": -1
+},
+"spell:1248665": {
+"en": "Enchant Bracer - Superior Deflection",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Deflexão - Braçadeiras",
+"q": -1
+},
+"spell:1248757": {
+"en": "Enchant Weapon - Insight",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Percepção - Arma",
+"q": -1
+},
+"spell:1248760": {
+"en": "Enchant Weapon - Recovery",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Recuperação - Arma",
+"q": -1
+},
+"spell:1248805": {
+"en": "Enchant Weapon - Revelation",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Revelação - Arma",
+"q": -1
+},
+"spell:1249019": {
+"en": "Enchant Necklace - Strength",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Força - Colar",
+"q": -1
+},
+"spell:1249057": {
+"en": "Enchant Necklace - Spell Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Poder Mágico - Colar",
+"q": -1
+},
+"spell:1249058": {
+"en": "Enchant Necklace - Healing Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Poder de Cura - Colar",
+"q": -1
+},
+"spell:1249059": {
+"en": "Enchant Necklace - Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Agilidade - Colar",
+"q": -1
+},
+"spell:1249060": {
+"en": "Enchant Necklace - Deflection",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Deflexão - Colar",
+"q": -1
+},
+"spell:1254770": {
+"en": "Mystic Rugged Armor Kit",
+"ic": "temp",
+"pt": "Kit de Armadura Rústica Mística",
+"q": -1
+},
+"spell:1254965": {
+"en": "Forceful Rugged Armor Kit",
+"ic": "inv_misc_armorkit_09",
+"pt": "Kit de Armadura Rústica Vigorosa",
+"q": 2
+},
+"spell:1254966": {
+"en": "Mystic Rugged Armor Kit",
+"ic": "inv_misc_armorkit_09",
+"pt": "Kit de Armadura Rústica Mística",
+"q": 2
 },
 "spell:12792": {
 "en": "Defiance",
@@ -1039,6 +2371,12 @@
 "ic": "inv_misc_herb_felblossom",
 "pt": "Florir"
 },
+"spell:1328948": {
+"en": "Enchant Boots - Speed",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Velocidade - Botas",
+"q": -1
+},
 "spell:1329256": {
 "en": "Blood Splatter",
 "ic": "ability_rogue_rupture",
@@ -1074,10 +2412,22 @@
 "ic": "ability_warrior_bloodfrenzy",
 "pt": "Golpes Imprudentes"
 },
+"spell:13522": {
+"en": "Enchant Cloak - Lesser Shadow Resistance",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Inferior de Resistência à Sombra - Manto",
+"q": -1
+},
 "spell:13555": {
 "en": "Serpent Sting",
 "ic": "ability_hunter_quickshot",
 "pt": "Picada de Serpente"
+},
+"spell:13689": {
+"en": "Enchant Shield - Lesser Block",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Inferior de Bloqueio - Escudo",
+"q": -1
 },
 "spell:13705": {
 "en": "Precision",
@@ -1119,6 +2469,12 @@
 "ic": "ability_rogue_sprint",
 "pt": "Disparada Aprimorada"
 },
+"spell:13746": {
+"en": "Enchant Cloak - Greater Defense",
+"ic": "spell_holy_greaterheal",
+"pt": "Encantamento Maior de Defesa - Manto",
+"q": -1
+},
 "spell:13750": {
 "en": "Adrenaline Rush",
 "ic": "spell_shadow_shadowworddominate",
@@ -1129,10 +2485,52 @@
 "ic": "ability_kick",
 "pt": "Chute Aprimorado"
 },
+"spell:13815": {
+"en": "Enchant Gloves - Agility",
+"ic": "spell_holy_greaterheal",
+"pt": "Encantamento de Agilidade – Luvas",
+"q": -1
+},
+"spell:13817": {
+"en": "Enchant Shield - Stamina",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Vigor - Escudo",
+"q": -1
+},
 "spell:13877": {
 "en": "Blade Flurry",
 "ic": "ability_warrior_punishingblow",
 "pt": "Rajada de Lâminas"
+},
+"spell:13882": {
+"en": "Enchant Cloak - Lesser Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Inferior de Agilidade - Manto",
+"q": -1
+},
+"spell:13898": {
+"en": "Enchant Weapon - Fiery Weapon",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Arma Ígnea - Arma",
+"q": -1
+},
+"spell:13935": {
+"en": "Enchant Boots - Agility",
+"ic": "spell_holy_greaterheal",
+"pt": "Encantamento de Agilidade – Botas",
+"q": -1
+},
+"spell:13941": {
+"en": "Enchant Chest - Stats",
+"ic": "spell_holy_greaterheal",
+"pt": "Encantamento de Atributos - Torso",
+"q": -1
+},
+"spell:13948": {
+"en": "Enchant Gloves - Minor Haste",
+"ic": "spell_holy_greaterheal",
+"pt": "Encantamento Menor de Aceleração - Luvas",
+"q": -1
 },
 "spell:13958": {
 "en": "Master of Deception",
@@ -1434,6 +2832,12 @@
 "ic": "spell_shadow_psychicscream",
 "pt": "Grito Psíquico Aprimorado"
 },
+"spell:15406": {
+"en": "Lesser Arcane Amalgamation",
+"ic": "temp",
+"pt": "Amalgamação Arcana Inferior",
+"q": -1
+},
 "spell:15407": {
 "en": "Mind Flay",
 "ic": "spell_shadow_siphonmana",
@@ -1644,6 +3048,12 @@
 "ic": "temp",
 "pt": "Espigão de Escudo de Tório"
 },
+"spell:16640": {
+"en": "Dense Weightstone",
+"ic": "inv_stone_weightstone_05",
+"pt": "Contrapeso Denso",
+"q": 1
+},
 "spell:16757": {
 "en": "Arctic Reach",
 "ic": "spell_shadow_darkritual",
@@ -1828,6 +3238,12 @@
 "en": "Ancestral Knowledge",
 "ic": "spell_shadow_grimward",
 "pt": "Conhecimento Ancestral"
+},
+"spell:17553": {
+"en": "Superior Mana Potion",
+"ic": "inv_potion_74",
+"pt": "Poção Superior de Mana",
+"q": 1
 },
 "spell:17778": {
 "en": "Cataclysm",
@@ -2064,6 +3480,12 @@
 "ic": "spell_shadow_gathershadows",
 "pt": "Vínculo Anímico"
 },
+"spell:19057": {
+"en": "Rugged Armor Kit",
+"ic": "temp",
+"pt": "Kit de Armadura Rústica",
+"q": -1
+},
 "spell:19159": {
 "en": "Savage Strikes",
 "ic": "ability_racial_bloodrage",
@@ -2233,6 +3655,96 @@
 "en": "Frenzy",
 "ic": "inv_misc_monsterclaw_03",
 "pt": "Frenesi"
+},
+"spell:20004": {
+"en": "Life Steal",
+"ic": "temp",
+"pt": "Roubar Vida",
+"q": -1
+},
+"spell:20010": {
+"en": "Enchant Bracer - Superior Strength",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Força - Braçadeiras",
+"q": -1
+},
+"spell:20011": {
+"en": "Enchant Bracer - Superior Stamina",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Vigor - Braçadeiras",
+"q": -1
+},
+"spell:20012": {
+"en": "Enchant Gloves - Greater Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Agilidade - Luvas",
+"q": -1
+},
+"spell:20013": {
+"en": "Enchant Gloves - Greater Strength",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Força - Luvas",
+"q": -1
+},
+"spell:20014": {
+"en": "Enchant Cloak - Greater Resistance",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Resistência - Manto",
+"q": -1
+},
+"spell:20015": {
+"en": "Enchant Cloak - Superior Defense",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento Superior de Defesa - Manto",
+"q": -1
+},
+"spell:20017": {
+"en": "Enchant Shield - Greater Stamina",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento Maior de Vigor - Escudo",
+"q": -1
+},
+"spell:20020": {
+"en": "Enchant Boots - Greater Stamina",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Vigor - Botas",
+"q": -1
+},
+"spell:20023": {
+"en": "Enchant Boots - Greater Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Agilidade - Botas",
+"q": -1
+},
+"spell:20025": {
+"en": "Enchant Chest - Greater Stats",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Atributos – Torso",
+"q": -1
+},
+"spell:20026": {
+"en": "Enchant Chest - Major Stamina",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento Elevado de Vigor - Torso",
+"q": -1
+},
+"spell:20028": {
+"en": "Enchant Chest - Major Intellect",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Elevado de Intelecto - Torso",
+"q": -1
+},
+"spell:20030": {
+"en": "Enchant 2H Weapon - Superior Impact",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Impacto - Arma de 2M",
+"q": -1
+},
+"spell:20034": {
+"en": "Enchant Weapon - Crusader",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento do Cruzado – Arma",
+"q": -1
 },
 "spell:20049": {
 "en": "Vengeance",
@@ -2414,10 +3926,22 @@
 "ic": "ability_warrior_savageblow",
 "pt": "Golpe Mortal"
 },
+"spell:22749": {
+"en": "Enchant Weapon - Spell Power",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Poder Mágico - Arma",
+"q": -1
+},
 "spell:22829": {
 "en": "Ferocious Bite",
 "ic": "ability_druid_ferociousbite",
 "pt": "Mordida Feroz"
+},
+"spell:22844": {
+"en": "Arcanum of Focus",
+"ic": "temp",
+"pt": "Arcano de Concentração",
+"q": -1
 },
 "spell:23584": {
 "en": "Dual Wield Specialization",
@@ -2428,6 +3952,24 @@
 "en": "Master Demonologist",
 "ic": "spell_shadow_shadowpact",
 "pt": "Mestre Demonologista"
+},
+"spell:23799": {
+"en": "Enchant Weapon - Strength",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento de Força - Arma",
+"q": -1
+},
+"spell:23800": {
+"en": "Enchant Weapon - Agility",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento de Agilidade - Arma",
+"q": -1
+},
+"spell:23802": {
+"en": "Enchant Bracer - Healing Power",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento de Poder de Cura – Braçadeiras",
+"q": -1
 },
 "spell:23881": {
 "en": "Bloodthirst",
@@ -2479,6 +4021,18 @@
 "ic": "spell_nature_insectswarm",
 "pt": "Nuvem de Insetos"
 },
+"spell:25074": {
+"en": "Enchant Gloves - Frost Power",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Poder Gélido – Luvas",
+"q": -1
+},
+"spell:25080": {
+"en": "Enchant Gloves - Superior Agility",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento Superior de Agilidade – Luvas",
+"q": -1
+},
 "spell:25713": {
 "en": "Seal of Righteousness",
 "ic": "ability_thunderbolt",
@@ -2518,6 +4072,12 @@
 "en": "Blessed Recovery",
 "ic": "spell_holy_blessedrecovery",
 "pt": "Recuperação Abençoada"
+},
+"spell:27837": {
+"en": "Enchant 2H Weapon - Agility",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento de Agilidade - Arma de 2M",
+"q": -1
 },
 "spell:27900": {
 "en": "Spell Warding",

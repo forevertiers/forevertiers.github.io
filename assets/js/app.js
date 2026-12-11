@@ -38,12 +38,12 @@
   async function loadData() {
     if (state.bis) return;
     const opt = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const [bis, items, sims, spells, talents, pvp, tbuilds, stats] = await Promise.all([
+    const [bis, items, sims, spells, talents, pvp, tbuilds, stats, enchants] = await Promise.all([
       fetch('data/bis.json').then(r => r.json()),
       fetch('data/items.json').then(r => r.json()),
-      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json')
+      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json'), opt('data/enchants.json')
     ]);
-    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats;
+    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats; state.enchants = enchants;
   }
 
   /* ---------------- sim numbers ----------------
@@ -694,6 +694,8 @@
     const sec = document.getElementById('talents');
     if (!s || !sec) return;
     sec.outerHTML = talentsSection(s, null);
+    const en = document.getElementById('enchants');
+    if (en) { en.outerHTML = enchantsSection(s); document.getElementById('enchants').querySelectorAll('.reveal').forEach(x => x.classList.add('in')); }
     const n = document.getElementById('talents');
     n.querySelectorAll('.reveal').forEach(x => x.classList.add('in'));
     if (window.$WowheadPower) window.$WowheadPower.refreshLinks();
@@ -712,6 +714,53 @@
     const notes = [mode === 'pvp' ? t('st_pvp_note') : '', d.speculative ? t('st_spec_note') : ''].filter(Boolean);
     return `<div class="st-box"><div class="st-head"><b>${t('st_title')}</b><a class="link-ac" href="${d.url}" target="_blank" rel="noopener">${t('st_src')} · ${fmtDate(d.updated)} ${svg('ext')}</a></div>
       ${rows}${notes.map(n => `<p class="sim-note warn-note">${n}</p>`).join('')}</div>`;
+  }
+
+  /* Enchants and consumables, from the Wowhead Forever "Enchants & Consumables" guide of each spec
+     (data/enchants.json, built by tools/enchants/build_enchants.py; names and icons in data/spells.json).
+     Tank guides split some enchant slots into defensive and offensive: those follow the picked talent build,
+     the same way the stat priority does (balanced builds show both). */
+  function enchantApproach(s) {
+    const d = state.stats && state.stats.specs[s.id];
+    if (!d || !d.byBuild) return null;
+    const key = state.talPick || (talentBuilds(s).find(x => x.mode === 'pve') || {}).key;
+    const h = (d.lists[d.byBuild[key] ?? d.default] || {}).h;
+    return h ? h.en.split(' ')[0] : null; // Defensive / Balanced / Offensive
+  }
+  function enchantsSection(s) {
+    const d = state.enchants && state.enchants.specs[s.id];
+    const head = `<div class="gear-head"><div><span class="over">${t('en_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('en_title')}</h2></div></div>`;
+    if (!d) return `<section class="wrap ench-sec" id="enchants">${head}<div class="nosim-box"><b>${t('no_en_t')}</b><p>${t('no_en_p')}</p></div></section>`;
+    const lang = state.lang === 'pt' ? 'pt' : 'en';
+    const url = (k, id) => `https://www.wowhead.com/forever/${lang === 'pt' ? 'pt/' : ''}${k}=${id}`;
+    const chip = (x, alt) => {
+      const n = state.spells[x[0] + ':' + x[1]] || {};
+      return `<a class="en-chip${alt ? ' alt' : ''}" href="${url(x[0], x[1])}" target="_blank" rel="noopener" style="--qc:${qc(x[0] === 'item' ? n.q : 1)}">${n.ic ? `<img src="${ICON(n.ic, 'small')}" alt="" loading="lazy">` : ''}${x[2] ? `<small>${esc(t('tag_' + x[2]) || x[2])}</small>` : ''}${esc(n[lang] || n.en || '#' + x[1])}</a>`;
+    };
+    // tanks: keep the enchant rows of the build's approach ("Head · Defensive" vs "Head · Offensive")
+    const ap = enchantApproach(s);
+    const keep = (r) => {
+      const m = r.l.en.match(/^(.*) · (Defensive|Offensive)$/);
+      if (!m || !ap || ap === 'Balanced') return true;
+      if (m[2] === ap) return true;
+      return !d.ench.some(o => o.l.en === m[1] + ' · ' + ap); // no row of the build's approach for this slot
+    };
+    const rows = (list) => {
+      let g = null;
+      return list.filter(keep).map(r => {
+        const gh = r.g && r.g.en !== g ? `<div class="en-group">${esc(r.g[lang])}</div>` : '';
+        g = r.g ? r.g.en : null;
+        return `${gh}<div class="en-row"><span class="en-l">${esc(r.l[lang])}</span><div class="en-items">${r.b.map(x => chip(x)).join('')}${r.a.length ? `<span class="en-or">${t('en_alt')}</span>${r.a.map(x => chip(x, true)).join('')}` : ''}</div></div>`;
+      }).join('');
+    };
+    return `<section class="wrap ench-sec" id="enchants">${head}
+      ${ap && ap !== 'Balanced' ? `<p class="sim-note">${t('en_ap_' + ap.toLowerCase())}</p>` : ''}
+      <div class="en-grid">
+        <div class="en-col"><h3>${t('en_ench')}</h3>${rows(d.ench) || `<p class="sim-note">${t('no_en_part')}</p>`}</div>
+        <div class="en-col"><h3>${t('en_cons')}</h3>${rows(d.cons) || `<p class="sim-note">${t('no_en_part')}</p>`}</div>
+      </div>
+      <p class="sim-note">${t('en_note')} ${fmtDate(d.updated)}. <a class="link-ac" href="${d.url}" target="_blank" rel="noopener">${t('tal_open_wh')} ${svg('ext')}</a></p>
+    </section>`;
   }
 
   async function specPage(id, focus) {
@@ -777,7 +826,9 @@
       </div>
       ${b ? `<div class="gear">${b.slots.map(slotCard).join('')}</div>` : `<div class="nosim-box"><b>${t('no_bis_t')}</b><p>${t('no_bis_p')}</p></div>`}
       ${b ? `<div class="src-line"><a class="link-ac" href="${b.source}" target="_blank" rel="noopener">${t('guide_src')} ${svg('ext')}</a></div>` : ''}
-    </section>`;
+    </section>
+
+    ${enchantsSection(s)}`;
 
     const ei = document.getElementById('emblem-in');
     if (ei && !reduced()) {

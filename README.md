@@ -68,6 +68,19 @@ Vem dos guias "Stat Priority" do Wowhead Forever
 A prioridade aparece embaixo da árvore de talentos, em uma linha, e acompanha a build escolhida.
 Nos tanques com listas defensiva/equilibrada/ofensiva, `BY_BUILD` no script diz qual lista vai com cada build do guia de talentos.
 
+## Encantamentos e consumíveis
+
+Vêm dos guias "Enchants & Consumables" do Wowhead Forever
+(`/forever/guide/classes/<classe>/<spec>/enchants-consumables-pve-<dps|tank|healer>`), só as tabelas de nível 60.
+
+1. `tools/enchants/wowhead_enchants.json` guarda as tabelas: para cada spec, linhas `[grupo, rótulo, melhores, alternativas]`,
+   com os itens/feitiços como `["i"|"s", id]`.
+2. Rode `python tools/enchants/build_enchants.py AAAA-MM-DD`. Ele traduz os rótulos, busca nomes (EN e PT) e ícones nos
+   tooltips do Wowhead (salvos em `data/spells.json`) e gera `data/enchants.json`. Se aparecer um rótulo novo sem tradução,
+   o script para e mostra qual é: adicione-o ao dicionário `PT`.
+
+Nos tanques, os encantamentos "Defensivo"/"Ofensivo" seguem a build escolhida nos talentos, igual à prioridade de atributos.
+
 ## Números (DPS, HPS, dano recebido)
 
 Os números vêm do [WoWSims Forever](https://github.com/wowsims/forever) (licença MIT), o simulador open source da comunidade.
