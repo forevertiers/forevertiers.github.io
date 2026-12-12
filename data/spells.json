@@ -3561,6 +3561,11 @@
 "ic": "ability_searingarrow",
 "pt": "Ataques Letais"
 },
+"spell:19434": {
+"en": "Aimed Shot",
+"ic": "inv_spear_07",
+"pt": "Tiro Certo"
+},
 "spell:19454": {
 "en": "Improved Arcane Shot",
 "ic": "ability_impalingbolt",
