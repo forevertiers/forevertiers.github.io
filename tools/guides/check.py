@@ -98,7 +98,7 @@ def main():
     lines = []
     if changed:
         lines += ['Estes guias do Wowhead foram editados depois da data em que copiamos os dados.',
-                  'Reveja cada um e rode o script da seção correspondente no README.', '']
+                  'O robô relê esses guias e abre um pull request com os dados novos (link no fim). Tier lists, e o que ele não conseguir refazer, ficam para você.', '']
         for kind in KINDS:
             rows = [c for c in changed if c[0] == kind]
             if not rows:
