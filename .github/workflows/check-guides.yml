@@ -45,6 +45,7 @@ jobs:
         run: python3 tools/guides/check.py --out report.md --json changed.json
 
       - name: Re-read the edited guides and open a pull request
+        timeout-minutes: 15
         continue-on-error: true # the issue below still lists everything
         env:
           BRANCH: auto/guias

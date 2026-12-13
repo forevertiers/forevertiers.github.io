@@ -6,6 +6,7 @@ the date on the first line, the markup after it) instead of fetching them, e.g. 
 import json
 import os
 import re
+import threading
 import time
 import urllib.request
 from pathlib import Path
@@ -13,10 +14,27 @@ from pathlib import Path
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; forever-tiers; +https://forevertiers.github.io)'}
 
 
-def get(url, tries=3):
+def _fetch(url, deadline):
+    """The page, or an error once `deadline` seconds pass: a server that trickles bytes never trips urlopen's timeout."""
+    box = {}
+
+    def work():
+        try:
+            box['v'] = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read().decode('utf-8')
+        except Exception as e:  # noqa: BLE001
+            box['e'] = e
+    t = threading.Thread(target=work, daemon=True)
+    t.start()
+    t.join(deadline)
+    if 'v' in box:
+        return box['v']
+    raise box.get('e') or TimeoutError(f'no answer in {deadline}s')
+
+
+def get(url, tries=3, deadline=60):
     for i in range(tries):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read().decode('utf-8')
+            return _fetch(url, deadline)
         except Exception:  # noqa: BLE001
             if i == tries - 1:
                 raise

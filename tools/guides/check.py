@@ -14,11 +14,12 @@ import json
 import re
 import sys
 import time
-import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from wowhead import get  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
-UA = 'Mozilla/5.0 (compatible; forever-tiers guide check; +https://forevertiers.github.io)'
 KINDS = {
     'tier': 'Tier list',
     'stats': 'Prioridade de atributos',
@@ -52,30 +53,34 @@ def guides():
     return out
 
 
-def modified(url, tries=3):
-    for i in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={'User-Agent': UA})
-            html = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
-            m = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d\d-\d\d)', html)
-            return m.group(1) if m else None
-        except Exception as e:  # noqa: BLE001
-            err = e
-            time.sleep(5 * (i + 1))
-    raise RuntimeError(f'{url}: {err}')
+def modified(url):
+    try:
+        html = get(url, tries=2, deadline=45)
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError(f'{url}: {e}') from e
+    m = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d\d-\d\d)', html)
+    return m.group(1) if m else None
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='guide-report.md')
     ap.add_argument('--delay', type=float, default=1.0)
+    ap.add_argument('--budget', type=float, default=600, help='seconds; pages not read by then count as failed')
     ap.add_argument('--json', help='also write the changed guides here, for tools/guides/update.py')
     a = ap.parse_args()
 
     changed, failed, nodate, seen = [], [], [], {}
     items = guides()
+    start = time.time()
     for kind, spec, url, ours in items:
         if url not in seen:
+            # Give up early when Wowhead is not answering us at all: the first pages all failed, or time ran out.
+            blocked = len(failed) >= 5 and len(failed) == len(seen)
+            if blocked or time.time() - start > a.budget:
+                seen[url] = 'ERR'
+                failed.append(f'{url}: skipped, Wowhead was not answering')
+                continue
             try:
                 seen[url] = modified(url)
             except RuntimeError as e:
