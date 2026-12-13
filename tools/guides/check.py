@@ -97,8 +97,10 @@ def main():
 
     lines = []
     if changed:
-        lines += ['Estes guias do Wowhead foram editados depois da data em que copiamos os dados.',
-                  'O robô relê esses guias e abre um pull request com os dados novos (link no fim). Tier lists, e o que ele não conseguir refazer, ficam para você.', '']
+        # The Action replaces this report with tools/guides/update.py's when the updater runs; this one is what the
+        # issue shows only if the updater itself failed.
+        lines += ['Estes guias do Wowhead foram editados depois da data em que copiamos os dados, e o robô não conseguiu',
+                  'atualizar sozinho (veja o log da Action). Rode o script da seção correspondente no README.', '']
         for kind in KINDS:
             rows = [c for c in changed if c[0] == kind]
             if not rows:

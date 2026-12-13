@@ -10,7 +10,11 @@ data file the site uses:
   bis       tools/bis/build_bis.py
 A section that fails (a guide changed shape, or a new phrase has no Portuguese yet) is put back as it was and
 listed in the report for a person to do. Tier lists are always left to a person: moving a spec is a judgment call.
-Writes a Markdown description of what changed to --out, for the pull request.
+Before keeping a section it checks that no changed spec lost more than half of its data (a guide that changed
+shape can read as almost empty): such a section also goes back to a person.
+
+Writes --commit, a commit message listing what was re-read, and --manual, the part a person still has to do
+(empty when nothing): the guide check Action publishes the first and puts the second in its issue.
 """
 import argparse
 import datetime
@@ -43,27 +47,58 @@ def restore(files):
     subprocess.run(['git', 'checkout', '--', *files], cwd=ROOT, capture_output=True)
 
 
+def pages(specs):
+    builds = json.loads((ROOT / 'data/talent-builds.json').read_text(encoding='utf-8'))['specs']
+    return sorted({re.search(r'/classes/([a-z-]+/[a-z-]+)/', builds[s]['url']).group(1) for s in specs})
+
+
+def size(kind, specs):
+    """How much data each changed spec holds now: list items, table rows, builds or pre-BiS items."""
+    def load(f):
+        return json.loads((ROOT / f).read_text(encoding='utf-8'))
+    if kind == 'stats':
+        d = load('tools/stats/wowhead_stats.json')
+        return {s: sum(len(l['items']) for l in d[s]['lists']) for s in specs if s in d}
+    if kind == 'enchants':
+        d = load('tools/enchants/wowhead_enchants.json')
+        return {s: len(d[s]['ench']) + len(d[s]['cons']) for s in specs if s in d}
+    if kind == 'talents':
+        lines = (ROOT / 'tools/talents/wowhead_raw.txt').read_text(encoding='utf-8').split('\n')
+        return {p: sum(l.startswith(p + '|') for l in lines) for p in pages(specs)}
+    if kind == 'bis':
+        d = load('data/bis.json')
+        return {s: sum(len(x['items']) for x in d[s]['slots']) for s in specs if isinstance(d.get(s), dict)}
+    return {}
+
+
 def apply(kind, specs, today):
+    before = size(kind, specs)
     if kind == 'stats':
         run('tools/stats/refresh.py', *specs)
-        return run('tools/stats/build_stats.py', today)
-    if kind == 'enchants':
+        log = run('tools/stats/build_stats.py', today)
+    elif kind == 'enchants':
         run('tools/enchants/refresh.py', *specs)
-        return run('tools/enchants/build_enchants.py', today)
-    if kind == 'talents':
-        builds = json.loads((ROOT / 'data/talent-builds.json').read_text(encoding='utf-8'))['specs']
-        pages = sorted({re.search(r'/classes/([a-z-]+/[a-z-]+)/', builds[s]['url']).group(1) for s in specs})
-        run('tools/talents/refresh.py', *pages)
-        return run('tools/talents/build_guides.py', today)
-    if kind == 'bis':
-        return run('tools/bis/build_bis.py', *specs)
-    raise ValueError(kind)
+        log = run('tools/enchants/build_enchants.py', today)
+    elif kind == 'talents':
+        run('tools/talents/refresh.py', *pages(specs))
+        log = run('tools/talents/build_guides.py', today)
+    elif kind == 'bis':
+        log = run('tools/bis/build_bis.py', *specs)
+    else:
+        raise ValueError(kind)
+    after = size(kind, specs)
+    shrunk = [f'{k}: {before[k]} -> {after.get(k, 0)}' for k in before if after.get(k, 0) * 2 < before[k]]
+    if shrunk:
+        raise RuntimeError('o guia rendeu menos da metade dos dados de antes, pode ter mudado de formato: '
+                           + ', '.join(shrunk))
+    return log
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('changed')
-    ap.add_argument('--out', default='pr.md')
+    ap.add_argument('--commit', default='commit.txt')
+    ap.add_argument('--manual', default='manual.md')
     a = ap.parse_args()
     changed = json.loads(Path(a.changed).read_text(encoding='utf-8'))
     today = datetime.date.today().isoformat()
@@ -76,7 +111,7 @@ def main():
         specs = sorted({c['spec'] for c in rows})
         try:
             log = apply(kind, specs, today)
-            done.append((title, rows, log))
+            done.append((title, specs, log))
             print(f'{kind}: updated {", ".join(specs)}')
         except Exception as e:  # noqa: BLE001
             restore(files)
@@ -87,24 +122,22 @@ def main():
         manual.append(('Tier list', tier, 'Mudar uma spec de tier é decisão sua: abra o guia e compare com '
                                           'assets/js/specs.js.'))
 
-    def table(rows):
-        return ['| Spec | Nossa data | Wowhead | Guia |', '|---|---|---|---|'] + \
-               [f'| {c["spec"]} | {c["ours"] or "—"} | {c["theirs"]} | [abrir]({c["url"]}) |'
-                for c in sorted(rows, key=lambda c: c['spec'])]
-
-    lines = ['O Wowhead editou guias que o site usa. Este pull request traz os dados relidos desses guias.',
-             'Confira a aba **Files changed** e clique em **Merge** para publicar.', '']
-    for title, rows, log in done:
-        lines += [f'### {title}', ''] + table(rows) + ['']
+    msg = ['Guides: re-read the Wowhead guides edited since the last sync', '']
+    for title, specs, log in done:
+        msg.append(f'- {title}: {", ".join(specs)}')
         if title == 'Pré-BiS' and log.strip():
-            lines += ['<details><summary>Itens que mudaram</summary>', '', '```', log.strip()[-6000:], '```',
-                      '</details>', '']
+            msg += ['', log.strip()[-4000:], '']
+    Path(a.commit).write_text('\n'.join(msg) + '\n', encoding='utf-8')
+
+    lines = []
     if manual:
-        lines += ['## Precisa de você', '']
+        lines = ['O robô já publicou sozinho o que conseguiu reler dos guias do Wowhead. Isto aqui ficou para você:', '']
         for title, rows, why in manual:
-            lines += [f'### {title}', ''] + table(rows) + ['', '```', why, '```', '']
-    lines += ['🤖 Generated with [Claude Code](https://claude.com/claude-code)']
-    Path(a.out).write_text('\n'.join(lines), encoding='utf-8')
+            lines += [f'### {title}', '', '| Spec | Nossa data | Wowhead | Guia |', '|---|---|---|---|']
+            lines += [f'| {c["spec"]} | {c["ours"] or "—"} | {c["theirs"]} | [abrir]({c["url"]}) |'
+                      for c in sorted(rows, key=lambda c: c['spec'])]
+            lines += ['', '```', why, '```', '']
+    Path(a.manual).write_text('\n'.join(lines), encoding='utf-8')
     print(f'{len(done)} section(s) updated, {len(manual)} left for a person')
 
 

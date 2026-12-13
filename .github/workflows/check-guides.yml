@@ -1,10 +1,9 @@
 # Once a day, checks whether the Wowhead guides the site copies from (tier lists, stat priority,
 # enchants, talents, pre-BiS) were edited after we read them. Then:
-#  - re-reads the edited guides (tools/guides/update.py) and opens a pull request with the new data on the
-#    branch auto/guias, updated on later runs; merging it publishes the data;
-#  - keeps one open issue listing the edited guides: opened when something changes, a comment when more
-#    guides change, closed when all are back in sync (after the pull request is merged).
-# Tier lists, and any section the updater could not redo, stay in the issue for a person.
+#  - re-reads the edited guides (tools/guides/update.py) and publishes the new data straight to main, which
+#    deploys the site (and re-runs the sims when talents changed); no one has to merge anything;
+#  - keeps one open issue only for what a person must do: tier lists (a judgment call) and any section the
+#    updater refused (a guide changed shape, a phrase with no Portuguese yet). It closes once that is done.
 name: Check Wowhead guides
 
 on:
@@ -24,7 +23,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  actions: write # start the deploy and the sims after publishing: a push by this token does not start them
   issues: write
 
 concurrency:
@@ -44,32 +43,24 @@ jobs:
       - name: Compare guide dates
         run: python3 tools/guides/check.py --out report.md --json changed.json
 
-      - name: Re-read the edited guides and open a pull request
+      - name: Re-read the edited guides and publish them
         timeout-minutes: 15
-        continue-on-error: true # the issue below still lists everything
-        env:
-          BRANCH: auto/guias
+        continue-on-error: true # if this fails, the issue below still lists every edited guide
         run: |
           [ -s report.md ] || exit 0
-          python3 tools/guides/update.py changed.json --out pr.md
+          python3 tools/guides/update.py changed.json --commit commit.txt --manual manual.md
           git config user.name "forever-tiers-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$BRANCH"
           git add data tools
-          if git diff --cached --quiet; then echo "nothing the updater could redo"; exit 0; fi
-          git commit -q -m "Guides: re-read the Wowhead guides edited since the last sync"
-          git push -f origin "$BRANCH"
-          num=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
-          if [ -n "$num" ]; then gh pr edit "$num" --body-file pr.md
-          elif ! gh pr create --head "$BRANCH" --base main --title "Dados novos dos guias do Wowhead" --body-file pr.md; then
-            # Actions may not open pull requests until "Allow GitHub Actions to create and approve pull requests"
-            # is ticked in Settings > Actions > General: link the ready branch instead, one click to open it.
-            printf '\n**Os dados já atualizados estão prontos no branch `%s`:** [abrir o pull request](https://github.com/%s/compare/main...%s?expand=1)\n' \
-              "$BRANCH" "$GITHUB_REPOSITORY" "$BRANCH" >> report.md
-            exit 0
+          if ! git diff --cached --quiet; then
+            sims=$(git diff --cached --name-only | grep -c talent-builds || true)
+            git commit -q -F commit.txt
+            git pull --rebase --quiet origin main
+            git push origin HEAD:main
+            gh workflow run pages.yml
+            if [ "$sims" != "0" ]; then gh workflow run update-sims.yml -f force=true; fi
           fi
-          url=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
-          if [ -n "$url" ]; then printf '\n**Pull request com os dados já atualizados:** %s\n' "$url" >> report.md; fi
+          cp manual.md report.md # the issue keeps only what a person still has to do
 
       - name: Open, update or close the issue
         run: |

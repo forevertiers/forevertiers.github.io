@@ -98,21 +98,15 @@ que o site usa com a data em que copiamos os dados:
 - pré-BiS: [tools/guides/synced.json](tools/guides/synced.json), gravado por `tools/bis/build_bis.py`;
 - tier lists: `tier` no mesmo arquivo (atualize à mão depois de revisar as tier lists).
 
-Se algum guia mudou:
+Se algum guia mudou, [tools/guides/update.py](tools/guides/update.py) relê os guias editados com os scripts de cada
+seção (atributos, encantamentos, talentos, pré-BiS) e a Action publica os dados novos direto no `main`, sem ninguém
+precisar aprovar. Ela dispara a publicação do site e, se os talentos mudaram, os sims de novo. O commit
+"Guides: re-read the Wowhead guides…" lista o que mudou.
 
-1. [tools/guides/update.py](tools/guides/update.py) relê os guias editados com os scripts de cada seção (atributos,
-   encantamentos, talentos, pré-BiS) e a Action abre o pull request "Dados novos dos guias do Wowhead" no branch
-   `auto/guias` (nas execuções seguintes ela só atualiza o mesmo pull request). Confira em **Files changed** e clique em
-   **Merge**: o site publica sozinho.
-2. Ela abre a issue "Guias do Wowhead atualizados" com a lista e o link do pull request. Quando aparece um guia novo na
-   lista, ela comenta na issue. Depois do merge, tudo volta a ficar em dia e ela fecha a issue.
-
-Ficam na issue, para uma pessoa: as tier lists (mudar uma spec de tier é decisão sua) e qualquer seção que o script não
-conseguiu refazer (o guia mudou de formato, ou apareceu uma frase sem tradução: o erro aparece na issue).
-
-Para a Action abrir o pull request, marque **Allow GitHub Actions to create and approve pull requests** em
-Settings → Actions → General. Sem isso, ela deixa os dados prontos no branch e põe na issue um link para abrir o pull
-request com um clique.
+Antes de publicar, o script confere que nenhuma spec perdeu mais da metade dos dados (um guia que mudou de formato pode
+render quase nada). Se perdeu, ou se o script falhou, aquela seção volta ao que era e vai para a issue
+"Guias do Wowhead atualizados", junto com as tier lists (mudar uma spec de tier é decisão sua). A issue só existe quando
+há algo para você fazer, e fecha sozinha quando tudo volta a ficar em dia.
 
 Todos os scripts que leem o Wowhead usam [tools/guides/wowhead.py](tools/guides/wowhead.py). Para testar sem rede, aponte
 `WOWHEAD_CACHE` para uma pasta com as páginas salvas (veja o próprio arquivo).
