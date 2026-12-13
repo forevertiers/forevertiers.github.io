@@ -1,6 +1,6 @@
-warrior/arms|Best Arms Warrior PVE Build||30303213132215201-05500005002-2|2026/11/04
-warrior/arms|Best Arms Warrior PVP Build||03303213132215231-55000105|2026/11/04
-warrior/arms|Best Arms Warrior Leveling Build||05323213032215201-05500105|2026/11/04
+warrior/arms|Best Arms Warrior PVE Build||30303213132215201-05050005012-1|2026/12/13
+warrior/arms|Best Arms Warrior PVP Build||03303213132215231-55000105|2026/12/13
+warrior/arms|Best Arms Warrior Leveling Build||05323213032215201-05500105|2026/12/13
 warrior/fury|Best Fury Warrior PvE Raid Build||30303213002-050530045122100231|2026/12/01
 warrior/fury|Best Fury Warrior PvE Raid Build||30303213032-050500250122102231|2026/12/01
 warrior/fury|Best Fury Warrior PvE Dungeon Build||30303213002-051530055120100231|2026/12/01
@@ -21,10 +21,10 @@ paladin/protection|Best Protection Paladin PvE Raid Builds||-05302102213101-5223
 paladin/protection|Best Protection Paladin PvE Raid Builds||05025211220021--5523300120100033|2026/11/04
 paladin/protection|Best Protection Paladin PvE Dungeon Build||-05322102313001531-50233300201|2026/11/04
 paladin/protection|Best Protection Paladin PvP Build||50325210020021-503221300130215|2026/11/04
-paladin/retribution|Best Retribution Paladin PvE Raid Build|Retribution (Unsealed Wrath)|050050002-503-05233011201301351|2026/11/24
-paladin/retribution|Best Retribution Paladin PvE Raid Build|Holy (Shockadin)|05025210221021--0523320120130033|2026/11/24
-paladin/retribution|Best Retribution Paladin PvP Build|Retribution|050050002-503-50233011201301351|2026/11/24
-paladin/retribution|Best Retribution Paladin PvP Build|Holy (Shockadin)|50025010222101--5023310120130135|2026/11/24
+paladin/retribution|Best Retribution Paladin PvE Raid Build|Retribution (Unsealed Wrath)|050050002-503-05233011201301351|2026/12/13
+paladin/retribution|Best Retribution Paladin PvE Raid Build|Holy (Shockadin)|05025210221021--0523320120130033|2026/12/13
+paladin/retribution|Best Retribution Paladin PvP Build|Retribution|050050002-503-50233011201301351|2026/12/13
+paladin/retribution|Best Retribution Paladin PvP Build|Holy (Shockadin)|50025010222101--5023310120130135|2026/12/13
 hunter/beast-mastery|Best Beast Mastery Hunter PvE Dungeon and Raid Build||5320001505101251-00530520014|2026/12/06
 hunter/beast-mastery|Best Beast Mastery Hunter PvP Build||5023001505121231-0550050001-4|2026/12/06
 hunter/marksmanship|Best Marksmanship Hunter PvE Dungeon and Raid Build||502-0053552501520051-5|2026/12/04
@@ -56,21 +56,20 @@ shaman/elemental|Best Elemental Shaman PvE Raid Build|Shamanistic Focus|45003310
 shaman/elemental|Best Elemental Shaman PvE Dungeon Build||3500331023101351-04-053150001001|2026/12/05
 shaman/elemental|Best Elemental Shaman PvP Build||0505301303121351-2522000130012|2026/12/05
 shaman/elemental|Best Elemental Shaman PvP Build||050530120312134--05300213140101|2026/12/05
-shaman/enhancement|Best Enhancement Shaman PvE Raid Build||053303102-053030310051212251|2026/12/07
-shaman/enhancement|Best Enhancement Shaman PvE Dungeon Build||053303102-053030310031202251-03|2026/12/07
-shaman/enhancement|Best Enhancement Shaman PvP Build||05350310001-2502300130212122-050002|2026/12/07
-shaman/enhancement|Best Enhancement Shaman PvP Build||-0512300131012-0530523315003101|2026/12/07
+shaman/enhancement|Best Enhancement Shaman PvE Raid Build||053303102-053030310051212151-01|2026/12/12
+shaman/enhancement|Best Enhancement Shaman PvE Dungeon Build||053303102-053030310031202251-03|2026/12/12
+shaman/enhancement|Best Enhancement Shaman PvP Build||05350310001-2502300130212122-050002|2026/12/12
+shaman/enhancement|Best Enhancement Shaman PvP Build||-0512300131012-0530523315003101|2026/12/12
 shaman/restoration|Best Restoration Shaman PvE Raid Build||-2552000100002-5330003315013151|2026/11/24
 shaman/restoration|Best Restoration Shaman PvE Raid Build||-055-5530003315513151|2026/11/24
 shaman/restoration|Best Restoration Shaman PvE Dungeon Build||-2552000100002-5330003315013151|2026/11/24
 shaman/restoration|Best Restoration Shaman PvP Build||-2552000100002-5330003315013151|2026/11/24
-mage/arcane|Best Arcane Mage PvE Raid and Dungeon Build|Arcane Fire|050205203100311531-525000012001-003|2026/11/18
-mage/arcane|Best Arcane Mage PvE Raid and Dungeon Build|Pure Arcane|050205223101311531-5500003-003|2026/11/18
-mage/arcane|Best Arcane Mage PvE Raid and Dungeon Build|Experimental Arcane Fire Hybrid|05020520310020153-505002012301-003|2026/11/18
-mage/arcane|Best Arcane Mage PvP Build||050205220102211531-505230012001|2026/11/18
-mage/fire|Best Fire Mage PvE Raid and Dungeon Build|Deep Fire|0502052001001-55500001230133031-003|2026/11/04
-mage/fire|Best Fire Mage PvE Raid and Dungeon Build|Frostfire|-5550000123011303-2035000311113002|2026/11/04
-mage/fire|Best Fire Mage PvP Build||050205220002201-35523001230103-002|2026/11/04
+mage/arcane|Best Arcane Mage PvE Raid and Dungeon Build|Arcane Fire|050205203100311531-525000012001-003|2026/12/13
+mage/arcane|Best Arcane Mage PvP Build||050205220102211531-505230012001|2026/12/13
+mage/fire|Best Fire Mage PvE Raid and Dungeon Build|Standard Deep Fire|0502052001001-55500001230133031-003|2026/12/13
+mage/fire|Best Fire Mage PvE Raid and Dungeon Build|Scorch Deep Fire|0502052001002-50500301230133131-003|2026/12/13
+mage/fire|Best Fire Mage PvE Raid and Dungeon Build|Frostfire|-5550000123011303-2035000311113002|2026/12/13
+mage/fire|Best Fire Mage PvP Build||050205220002201-35523001230103-002|2026/12/13
 mage/frost|Best Frost Mage PvE Raid Build||2032250100003--053500020120331251|2026/11/30
 mage/frost|Best Frost Mage PvE Dungeon Build||2032250100003--053530001100331251|2026/11/30
 mage/frost|Best Frost Mage PvE Dungeon Build||2032050030003--250501333121301201|2026/11/30

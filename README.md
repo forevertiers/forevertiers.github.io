@@ -52,7 +52,12 @@ O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
 ## Atualizar tiers e BiS
 
 - Tier de uma spec: troque o campo `tier` em `assets/js/specs.js`.
-- BiS: edite `data/bis.json` (ranks: `bis`, `great`, `good`, `option`).
+- Pré-BiS: `python tools/bis/build_bis.py SPEC [SPEC ...]` lê de novo o guia de BiS do Wowhead de cada spec e atualiza
+  `data/bis.json` (os 5 primeiros itens de cada slot, com rank e fonte), os itens novos em `data/items.json` e a data em
+  `tools/guides/synced.json`. Use `--check` antes para ver o que muda. Um item que já estava mantém a fonte salva.
+  Nomes de facção não vêm do Wowhead por script: se o script pedir, adicione em `tools/bis/names.json`.
+- Talentos: atualize `tools/talents/wowhead_raw.txt` e rode `tools/talents/build_guides.py`. O push dispara a Action
+  de sims de novo, porque os sims usam esses talentos (confira os índices `wh` em `tools/sims/builds.py`).
 - Quando sair o BiS de raide da Fase 2, a aba "BiS de raide" já está pronta na página da spec.
 
 ## Prioridade de atributos
@@ -88,7 +93,8 @@ Uma vez por dia, a Action [check-guides.yml](.github/workflows/check-guides.yml)
 que o site usa com a data em que copiamos os dados:
 
 - prioridade de atributos, encantamentos e talentos: o campo `updated` de cada spec em `data/*.json`;
-- tier lists e pré-BiS: [tools/guides/synced.json](tools/guides/synced.json) (atualize à mão ao refazer esses dados).
+- pré-BiS: [tools/guides/synced.json](tools/guides/synced.json), gravado por `tools/bis/build_bis.py`;
+- tier lists: `tier` no mesmo arquivo (atualize à mão depois de revisar as tier lists).
 
 Se algum guia mudou, ela abre a issue "Guias do Wowhead atualizados" com a lista. Quando aparece um guia novo na lista,
 ela comenta na issue. Quando tudo volta a ficar em dia, ela fecha a issue.

@@ -1,5 +1,5 @@
 # Reruns every build whenever WoWSims Forever ships a new version (it follows each patch and hotfix),
-# then commits data/sims.json. GitHub Pages republishes the site on the push.
+# and whenever the builds or the guide talents change, then commits data/sims.json. GitHub Pages republishes the site on the push.
 name: Update sim numbers
 
 on:
@@ -11,6 +11,11 @@ on:
         description: 'Sim again even if the sim version did not change'
         type: boolean
         default: false
+  push: # the builds or the guide talents changed: sim again on the same version
+    branches: [main]
+    paths:
+      - 'tools/sims/**'
+      - 'data/talent-builds.json'
 
 permissions:
   contents: write
@@ -35,7 +40,7 @@ jobs:
           cur=$(jq -r '.sim // "none"' data/sims.json 2>/dev/null || echo none)
           echo "latest=$tag current=$cur"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          if [ "$tag" = "$cur" ] && [ "${{ inputs.force }}" != "true" ]; then
+          if [ "$tag" = "$cur" ] && [ "${{ inputs.force }}" != "true" ] && [ "${{ github.event_name }}" != "push" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 

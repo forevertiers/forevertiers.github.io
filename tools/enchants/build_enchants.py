@@ -43,7 +43,7 @@ PT = {
     'Rune': 'Runa', 'Runes': 'Runas', 'Rune CD': 'Runa (recarga)', 'Healthstone': 'Pedra de Vida', 'Scrolls': 'Pergaminhos',
     'Weapon Buff': 'Bônus de arma', 'Weapon Buffs': 'Bônus de arma', 'Weapon Imbue': 'Imbuição de arma', 'Weapon Imbues': 'Imbuições de arma',
     'Weapon Oil': 'Óleo de arma', 'Wizard Oil': 'Óleo de Feiticeiro', 'Poisons': 'Venenos', 'Mace / Staff': 'Maça / Cajado', 'Polearm': 'Arma de haste',
-    'Explosives': 'Explosivos', 'Bombs': 'Bombas', 'Engineering': 'Engenharia', 'Engineering Items': 'Itens de Engenharia',
+    'Explosives': 'Explosivos', 'Explosive': 'Explosivo', 'Utility Potions': 'Poções utilitárias', 'Specific Damage Consumable': 'Consumível de dano específico', 'Bombs': 'Bombas', 'Engineering': 'Engenharia', 'Engineering Items': 'Itens de Engenharia',
     'Blasted Lands': 'Barreira do Inferno', 'Blasted Lands Buffs': 'Bônus da Barreira do Inferno',
     'Unique Blasted Lands Consumable': 'Consumível único da Barreira do Inferno', 'Zanza': 'Zanza',
     'Mana Gems & Shared CD Items': 'Gemas de mana e itens de recarga compartilhada',

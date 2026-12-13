@@ -1,17 +1,17 @@
 {
  "source": "Wowhead",
  "note": "Talent builds from the Wowhead WoW: Forever class guides, PvE and PvP sections.",
- "checked": "2026-12-10",
+ "checked": "2026-12-13",
  "specs": {
   "warrior-arms": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/arms/talent-builds-pve-dps",
-   "updated": "2026-11-04",
+   "updated": "2026-12-13",
    "builds": [
     {
      "mode": "pve",
      "ctx": "pve",
      "name": "",
-     "t": "30303213132215201-05500005002-2",
+     "t": "30303213132215201-05050005012-1",
      "pts": 51
     },
     {
@@ -189,7 +189,7 @@
   },
   "paladin-retribution": {
    "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/talent-builds-pve-dps",
-   "updated": "2026-11-24",
+   "updated": "2026-12-13",
    "builds": [
     {
      "mode": "pve",
@@ -495,13 +495,13 @@
   },
   "shaman-enhancement": {
    "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/talent-builds-pve-dps",
-   "updated": "2026-12-07",
+   "updated": "2026-12-12",
    "builds": [
     {
      "mode": "pve",
      "ctx": "raid",
      "name": "",
-     "t": "053303102-053030310051212251",
+     "t": "053303102-053030310051212151-01",
      "pts": 51
     },
     {
@@ -556,27 +556,13 @@
   },
   "mage-arcane": {
    "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/talent-builds-pve-dps",
-   "updated": "2026-11-18",
+   "updated": "2026-12-13",
    "builds": [
     {
      "mode": "pve",
      "ctx": "raid+dungeon",
      "name": "Arcane Fire",
      "t": "050205203100311531-525000012001-003",
-     "pts": 51
-    },
-    {
-     "mode": "pve",
-     "ctx": "raid+dungeon",
-     "name": "Pure Arcane",
-     "t": "050205223101311531-5500003-003",
-     "pts": 51
-    },
-    {
-     "mode": "pve",
-     "ctx": "raid+dungeon",
-     "name": "Experimental Arcane Fire Hybrid",
-     "t": "05020520310020153-505002012301-003",
      "pts": 51
     },
     {
@@ -590,13 +576,20 @@
   },
   "mage-fire": {
    "url": "https://www.wowhead.com/forever/guide/classes/mage/fire/talent-builds-pve-dps",
-   "updated": "2026-11-04",
+   "updated": "2026-12-13",
    "builds": [
     {
      "mode": "pve",
      "ctx": "raid+dungeon",
-     "name": "Deep Fire",
+     "name": "Standard Deep Fire",
      "t": "0502052001001-55500001230133031-003",
+     "pts": 51
+    },
+    {
+     "mode": "pve",
+     "ctx": "raid+dungeon",
+     "name": "Scorch Deep Fire",
+     "t": "0502052001002-50500301230133131-003",
      "pts": 51
     },
     {

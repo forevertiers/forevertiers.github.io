@@ -1,6 +1,6 @@
 {
  "source": "Wowhead",
- "checked": "2026-12-10",
+ "checked": "2026-12-13",
  "specs": {
   "warrior-fury": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/stat-priority-pve-dps",
@@ -622,7 +622,7 @@
   },
   "priest-holy": {
    "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/stat-priority-pve-healer",
-   "updated": "2026-12-09",
+   "updated": "2026-12-11",
    "speculative": false,
    "lists": [
     {
@@ -1025,14 +1025,14 @@
   },
   "warrior-arms": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/arms/stat-priority-pve-dps",
-   "updated": "2026-11-04",
-   "speculative": true,
+   "updated": "2026-12-13",
+   "speculative": false,
    "lists": [
     {
      "h": null,
      "pt": [
       "Chance de Acerto até 8%",
-      "Especialização até 6,5%",
+      "Especialização",
       "Chance de Acerto Crítico",
       "Força",
       "Agilidade",
@@ -1041,7 +1041,7 @@
      ],
      "en": [
       "Hit Chance until 8%",
-      "Expertise until 6.5%",
+      "Expertise",
       "Critical Strike Chance",
       "Strength",
       "Agility",

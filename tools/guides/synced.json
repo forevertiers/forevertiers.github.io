@@ -1,5 +1,23 @@
 {
-  "_note": "Day each source was last copied into the site. Update it when you refresh the tier lists or a pre-BiS page.",
-  "tier": "2026-12-09",
-  "bis": { "default": "2026-12-09" }
+  "_note": "Day each source was last copied into the site. tools/bis/build_bis.py writes the pre-BiS dates; set \"tier\" by hand when you review the tier lists.",
+  "tier": "2026-12-13",
+  "bis": {
+    "default": "2026-12-09",
+    "warrior-arms": "2026-12-13",
+    "paladin-retribution": "2026-12-13",
+    "hunter-marksmanship": "2026-12-13",
+    "hunter-survival": "2026-12-13",
+    "priest-holy": "2026-12-11",
+    "shaman-elemental": "2026-12-11",
+    "priest-shadow": "2026-12-11",
+    "shaman-enhancement": "2026-12-12",
+    "mage-arcane": "2026-12-11",
+    "mage-frost": "2026-12-13",
+    "mage-fire": "2026-12-11",
+    "warlock-affliction": "2026-12-13",
+    "druid-balance": "2026-12-11",
+    "druid-feral-tank": "2026-12-11",
+    "druid-feral-dps": "2026-12-11",
+    "druid-restoration": "2026-12-12"
+  }
 }

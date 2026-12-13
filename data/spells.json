@@ -931,6 +931,12 @@
 "pt": "Projétil Tiroveloz",
 "q": 4
 },
+"item:274401": {
+"en": "Formula: Enchant Bracer - Greater Spellpower",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Fórmula: Encantamento Maior de Poder Mágico - Braçadeiras",
+"q": 3
+},
 "item:274971": {
 "en": "Briny Seafood Stew",
 "ic": "inv_misc_food_154_fish_77green",
@@ -1575,6 +1581,12 @@
 "en": "Enchant Off-Hand - Superior Intellect",
 "ic": "inv_enchant_formulasuperior_01",
 "pt": "Encantamento de Intelecto Superior - Mão Secundária",
+"q": -1
+},
+"spell:1219578": {
+"en": "Enchant Off-Hand - Excellent Spirit",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento Excelente de Espírito - Mão Secundária",
 "q": -1
 },
 "spell:1219579": {
