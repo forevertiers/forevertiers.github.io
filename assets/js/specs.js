@@ -1,8 +1,8 @@
 /* Spec metadata, tiers and summaries.
- * Tier placements mirror Wowhead's WoW: Forever PvE tier lists (DPS list changelog: 2026-12-09).
+ * Tier placements mirror Wowhead's WoW: Forever PvE tier lists (DPS list changelog: 2026-12-09; healer list: Resto Druid to S after the raid release).
  * Summaries are our own short write-ups of the reasoning, not copied text. */
 window.FT_META = {
-  updated: '2026-12-09',
+  updated: '2026-12-13',
   phase: 1,
   sources: {
     dps: 'https://www.wowhead.com/forever/guide/classes/tier-lists/dps-pve-rankings',
@@ -167,23 +167,23 @@ window.FT_SPECS = [
     } },
 
   // ---------- HEALERS ----------
+  { id: 'druid-restoration', cls: 'druid', role: 'healer', tier: 'S', icon: 'spell_nature_healingtouch',
+    name: { en: 'Restoration', pt: 'Restauração' },
+    why: {
+      en: 'Moved up to S by Wowhead after the raid release: its healing over time keeps several targets topped up while moving, which pays off on raid fights, and it brings Innervate and Rebirth.',
+      pt: 'Subiu para S no Wowhead depois do lançamento da raide: a cura periódica mantém vários alvos cheios enquanto se movimenta, o que rende muito nas lutas de raide, e ainda leva Inervar e Renascimento.'
+    } },
   { id: 'priest-holy', cls: 'priest', role: 'healer', tier: 'S', icon: 'spell_holy_guardianspirit',
     name: { en: 'Holy', pt: 'Sagrado' },
     why: {
-      en: 'Wowhead\'s top healer for Forever: the most complete toolkit, with strong group healing through Prayer of Healing and solid tank healing, plus Power Word: Fortitude for the raid.',
-      pt: 'O curador número 1 do Wowhead para o Forever: o kit mais completo, com cura em grupo forte via Prece de Cura e boa cura no tanque, além de Palavra de Poder: Fortitude para a raide.'
+      en: 'One of Wowhead\'s two S-tier healers for Forever: the most complete toolkit, with strong group healing through Prayer of Healing and solid tank healing, plus Power Word: Fortitude for the raid.',
+      pt: 'Um dos dois curadores S do Wowhead para o Forever: o kit mais completo, com cura em grupo forte via Prece de Cura e boa cura no tanque, além de Palavra de Poder: Fortitude para a raide.'
     } },
   { id: 'shaman-restoration', cls: 'shaman', role: 'healer', tier: 'A', icon: 'spell_nature_magicimmunity',
     name: { en: 'Restoration', pt: 'Restauração' },
     why: {
       en: 'Chain Heal makes it one of the best group healers, and every Shaman brings totems that raid groups want. Restoration is strong enough that it pushes Elemental out of many rosters.',
       pt: 'Cura em Cadeia o torna um dos melhores curadores em grupo, e todo Xamã leva totens que a raide quer. Está tão forte que tira o Elemental de muitas raides.'
-    } },
-  { id: 'druid-restoration', cls: 'druid', role: 'healer', tier: 'A', icon: 'spell_nature_healingtouch',
-    name: { en: 'Restoration', pt: 'Restauração' },
-    why: {
-      en: 'Healing-over-time specialist that is great at keeping several targets topped up while moving, with Innervate and Rebirth as raid-wide utility.',
-      pt: 'Especialista em cura periódica, ótimo para manter vários alvos cheios enquanto se movimenta, com Inervar e Renascimento como utilidade para a raide.'
     } },
   { id: 'priest-discipline', cls: 'priest', role: 'healer', tier: 'B', icon: 'spell_holy_powerwordshield',
     name: { en: 'Discipline', pt: 'Disciplina' },
