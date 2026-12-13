@@ -135,7 +135,10 @@
     const orbit = Object.entries(CLASSES).map(([k, c], i, a) =>
       `<div class="orb" style="--c:${c.color}"><a href="#tierlist" data-cls="${k}" aria-label="${esc(L(c.name))}"><img src="${ICON(c.icon)}" alt="" width="64" height="64" draggable="false"></a><span class="orb-name">${esc(L(c.name))}</span></div>`).join('');
     const count = (r) => SPECS.filter(s => s.role === r).length;
-    const top = (r) => (roleBoard(r)[0] || {}).spec || SPECS.filter(s => s.role === r && !s.exp).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier))[0];
+    // The role's first spec in the tier list: highest tier, then the sim number, the order the list shows.
+    const topScore = (s) => { const b = simBest(s.id); if (!b) return -Infinity; const v = b[METRIC[s.role]]; return lowerBetter(s.role) ? -v : v; };
+    const top = (r) => SPECS.filter(s => s.role === r && !s.exp)
+      .sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || topScore(b) - topScore(a))[0];
 
     app.innerHTML = `
     <header class="hero">
