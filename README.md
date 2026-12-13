@@ -81,6 +81,18 @@ Vêm dos guias "Enchants & Consumables" do Wowhead Forever
 
 Nos tanques, os encantamentos "Defensivo"/"Ofensivo" seguem a build escolhida nos talentos, igual à prioridade de atributos.
 
+## Aviso de guias atualizados
+
+Uma vez por dia, a Action [check-guides.yml](.github/workflows/check-guides.yml) roda
+[tools/guides/check.py](tools/guides/check.py). Ele compara a data de edição (`dateModified`) de cada guia do Wowhead
+que o site usa com a data em que copiamos os dados:
+
+- prioridade de atributos, encantamentos e talentos: o campo `updated` de cada spec em `data/*.json`;
+- tier lists e pré-BiS: [tools/guides/synced.json](tools/guides/synced.json) (atualize à mão ao refazer esses dados).
+
+Se algum guia mudou, ela abre a issue "Guias do Wowhead atualizados" com a lista. Quando aparece um guia novo na lista,
+ela comenta na issue. Quando tudo volta a ficar em dia, ela fecha a issue.
+
 ## Números (DPS, HPS, dano recebido)
 
 Os números vêm do [WoWSims Forever](https://github.com/wowsims/forever) (licença MIT), o simulador open source da comunidade.

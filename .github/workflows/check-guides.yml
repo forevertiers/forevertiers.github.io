@@ -1,0 +1,62 @@
+# Once a day, checks whether the Wowhead guides the site copies from (tier lists, stat priority,
+# enchants, talents, pre-BiS) were edited after we read them. It keeps one open issue listing them:
+# opened when something changes, a comment when more guides change, closed when all are back in sync.
+name: Check Wowhead guides
+
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+  push: # re-check right after the data is refreshed, so a stale issue closes
+    branches: [main]
+    paths:
+      - 'tools/guides/**'
+      - '.github/workflows/check-guides.yml'
+      - 'data/stats.json'
+      - 'data/enchants.json'
+      - 'data/talent-builds.json'
+      - 'data/bis.json'
+      - 'assets/js/specs.js'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-guides
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: 'Guias do Wowhead atualizados'
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compare guide dates
+        run: python3 tools/guides/check.py --out report.md
+
+      - name: Open, update or close the issue
+        run: |
+          num=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+                --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
+          if [ ! -s report.md ]; then
+            if [ -n "$num" ]; then gh issue close "$num" --comment "Todos os guias estão em dia de novo."; fi
+            echo "all guides in sync"; exit 0
+          fi
+          if [ -z "$num" ]; then
+            gh issue create --title "$TITLE" --body-file report.md
+            exit 0
+          fi
+          old=$(gh issue view "$num" --json body --jq .body)
+          # Comment (which notifies) only when a guide shows up that the issue did not list yet.
+          new=$(grep -o '](https://[^)]*)' report.md | sort -u | while read -r l; do
+                  case "$old" in *"$l"*) ;; *) echo "$l";; esac; done)
+          gh issue edit "$num" --body-file report.md
+          if [ -n "$new" ]; then
+            n=$(echo "$new" | wc -l)
+            gh issue comment "$num" --body "$n guia(s) novo(s) na lista acima."
+          fi

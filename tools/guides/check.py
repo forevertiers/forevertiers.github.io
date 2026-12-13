@@ -1,0 +1,121 @@
+"""Check whether any Wowhead guide the site copies from changed after we last read it.
+
+Each guide page carries its last edit as "dateModified" in its JSON-LD. We compare that day with the
+day our data was taken from it:
+  - stat priority, enchants, talent builds: the "updated" date saved per spec in data/*.json
+    (the build scripts write it, so re-running them clears the warning);
+  - tier lists and pre-BiS: tools/guides/synced.json, edited by hand when those are refreshed.
+
+Writes a Markdown report to --out (empty when nothing changed) and prints a summary.
+Usage: python tools/guides/check.py [--out report.md]
+"""
+import argparse
+import json
+import re
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+UA = 'Mozilla/5.0 (compatible; forever-tiers guide check; +https://forevertiers.github.io)'
+KINDS = {
+    'tier': 'Tier list',
+    'stats': 'Prioridade de atributos',
+    'enchants': 'Encantamentos e consumíveis',
+    'talents': 'Talentos',
+    'bis': 'Pré-BiS',
+}
+
+
+def load(name):
+    return json.loads((ROOT / name).read_text(encoding='utf-8'))
+
+
+def guides():
+    """(kind, spec, url, our_date) for every guide page the site uses."""
+    out = []
+    for kind, file in (('stats', 'data/stats.json'), ('enchants', 'data/enchants.json'),
+                       ('talents', 'data/talent-builds.json')):
+        for spec, d in load(file)['specs'].items():
+            if d.get('url'):
+                out.append((kind, spec, d['url'], d.get('updated')))
+    synced = load('tools/guides/synced.json')
+    meta = (ROOT / 'assets/js/specs.js').read_text(encoding='utf-8')
+    for role in ('dps', 'tank', 'healer'):
+        m = re.search(role + r":\s*'(https://www\.wowhead\.com/[^']+)'", meta)
+        if m:
+            out.append(('tier', role, m.group(1), synced['tier']))
+    for spec, d in load('data/bis.json').items():
+        if isinstance(d, dict) and d.get('source'):
+            out.append(('bis', spec, d['source'], synced['bis'].get(spec, synced['bis']['default'])))
+    return out
+
+
+def modified(url, tries=3):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': UA})
+            html = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+            m = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d\d-\d\d)', html)
+            return m.group(1) if m else None
+        except Exception as e:  # noqa: BLE001
+            err = e
+            time.sleep(5 * (i + 1))
+    raise RuntimeError(f'{url}: {err}')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default='guide-report.md')
+    ap.add_argument('--delay', type=float, default=1.0)
+    a = ap.parse_args()
+
+    changed, failed, nodate, seen = [], [], [], {}
+    items = guides()
+    for kind, spec, url, ours in items:
+        if url not in seen:
+            try:
+                seen[url] = modified(url)
+            except RuntimeError as e:
+                seen[url] = 'ERR'
+                failed.append(str(e))
+            time.sleep(a.delay)
+        theirs = seen[url]
+        if theirs == 'ERR':
+            continue
+        if theirs is None:
+            nodate.append(url)
+        elif not ours or theirs > ours:
+            changed.append((kind, spec, url, ours, theirs))
+
+    lines = []
+    if changed:
+        lines += ['Estes guias do Wowhead foram editados depois da data em que copiamos os dados.',
+                  'Reveja cada um e rode o script da seção correspondente no README.', '']
+        for kind in KINDS:
+            rows = [c for c in changed if c[0] == kind]
+            if not rows:
+                continue
+            lines += [f'### {KINDS[kind]}', '', '| Spec | Nossa data | Wowhead | Guia |', '|---|---|---|---|']
+            lines += [f'| {s} | {o or "—"} | **{t}** | [abrir]({u}) |' for _, s, u, o, t in sorted(rows, key=lambda r: r[1])]
+            lines.append('')
+    if failed:
+        lines += ['### Não deu para ler', ''] + [f'- {f}' for f in failed] + ['']
+    if nodate:
+        lines += ['### Sem data na página', ''] + [f'- {u}' for u in nodate] + ['']
+    Path(a.out).write_text('\n'.join(lines) if changed else '', encoding='utf-8')
+
+    print(f'{len(items)} guides checked ({len(seen)} pages): {len(changed)} changed, '
+          f'{len(failed)} failed, {len(nodate)} without a date')
+    for c in changed:
+        print('  changed:', *c)
+    for f in failed:
+        print('  failed:', f)
+    # Most pages failing means Wowhead blocked us: fail the run instead of reporting "nothing changed".
+    if len(failed) > len(seen) // 2:
+        sys.exit(2)
+
+
+if __name__ == '__main__':
+    main()
