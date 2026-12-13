@@ -1,6 +1,10 @@
 # Once a day, checks whether the Wowhead guides the site copies from (tier lists, stat priority,
-# enchants, talents, pre-BiS) were edited after we read them. It keeps one open issue listing them:
-# opened when something changes, a comment when more guides change, closed when all are back in sync.
+# enchants, talents, pre-BiS) were edited after we read them. Then:
+#  - re-reads the edited guides (tools/guides/update.py) and opens a pull request with the new data on the
+#    branch auto/guias, updated on later runs; merging it publishes the data;
+#  - keeps one open issue listing the edited guides: opened when something changes, a comment when more
+#    guides change, closed when all are back in sync (after the pull request is merged).
+# Tier lists, and any section the updater could not redo, stay in the issue for a person.
 name: Check Wowhead guides
 
 on:
@@ -19,7 +23,8 @@ on:
       - 'assets/js/specs.js'
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
   issues: write
 
 concurrency:
@@ -37,7 +42,33 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Compare guide dates
-        run: python3 tools/guides/check.py --out report.md
+        run: python3 tools/guides/check.py --out report.md --json changed.json
+
+      - name: Re-read the edited guides and open a pull request
+        continue-on-error: true # the issue below still lists everything
+        env:
+          BRANCH: auto/guias
+        run: |
+          [ -s report.md ] || exit 0
+          python3 tools/guides/update.py changed.json --out pr.md
+          git config user.name "forever-tiers-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add data tools
+          if git diff --cached --quiet; then echo "nothing the updater could redo"; exit 0; fi
+          git commit -q -m "Guides: re-read the Wowhead guides edited since the last sync"
+          git push -f origin "$BRANCH"
+          num=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then gh pr edit "$num" --body-file pr.md
+          elif ! gh pr create --head "$BRANCH" --base main --title "Dados novos dos guias do Wowhead" --body-file pr.md; then
+            # Actions may not open pull requests until "Allow GitHub Actions to create and approve pull requests"
+            # is ticked in Settings > Actions > General: link the ready branch instead, one click to open it.
+            printf '\n**Os dados já atualizados estão prontos no branch `%s`:** [abrir o pull request](https://github.com/%s/compare/main...%s?expand=1)\n' \
+              "$BRANCH" "$GITHUB_REPOSITORY" "$BRANCH" >> report.md
+            exit 0
+          fi
+          url=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$url" ]; then printf '\n**Pull request com os dados já atualizados:** %s\n' "$url" >> report.md; fi
 
       - name: Open, update or close the issue
         run: |
@@ -53,7 +84,7 @@ jobs:
           fi
           old=$(gh issue view "$num" --json body --jq .body)
           # Comment (which notifies) only when a guide shows up that the issue did not list yet.
-          new=$(grep -o '](https://[^)]*)' report.md | sort -u | while read -r l; do
+          new=$(grep -o '](https://www.wowhead.com/[^)]*)' report.md | sort -u | while read -r l; do
                   case "$old" in *"$l"*) ;; *) echo "$l";; esac; done)
           gh issue edit "$num" --body-file report.md
           if [ -n "$new" ]; then

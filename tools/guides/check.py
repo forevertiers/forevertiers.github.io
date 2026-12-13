@@ -7,7 +7,7 @@ day our data was taken from it:
   - tier lists and pre-BiS: tools/guides/synced.json, edited by hand when those are refreshed.
 
 Writes a Markdown report to --out (empty when nothing changed) and prints a summary.
-Usage: python tools/guides/check.py [--out report.md]
+Usage: python tools/guides/check.py [--out report.md] [--json changed.json]
 """
 import argparse
 import json
@@ -69,6 +69,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='guide-report.md')
     ap.add_argument('--delay', type=float, default=1.0)
+    ap.add_argument('--json', help='also write the changed guides here, for tools/guides/update.py')
     a = ap.parse_args()
 
     changed, failed, nodate, seen = [], [], [], {}
@@ -105,6 +106,9 @@ def main():
     if nodate:
         lines += ['### Sem data na página', ''] + [f'- {u}' for u in nodate] + ['']
     Path(a.out).write_text('\n'.join(lines) if changed else '', encoding='utf-8')
+    if a.json:
+        Path(a.json).write_text(json.dumps([dict(zip(('kind', 'spec', 'url', 'ours', 'theirs'), c)) for c in changed],
+                                           indent=1), encoding='utf-8')
 
     print(f'{len(items)} guides checked ({len(seen)} pages): {len(changed)} changed, '
           f'{len(failed)} failed, {len(nodate)} without a date')

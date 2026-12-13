@@ -466,7 +466,7 @@
     {
      "mode": "pve",
      "ctx": "raid+dungeon",
-     "name": "",
+     "name": "Mana Tide Totem",
      "t": "3500331023101351-04-053150001001",
      "pts": 51
     },
@@ -480,14 +480,14 @@
     {
      "mode": "pvp",
      "ctx": "pvp",
-     "name": "",
+     "name": "Traditional Elemental",
      "t": "0505301303121351-2522000130012",
      "pts": 51
     },
     {
      "mode": "pvp",
      "ctx": "pvp",
-     "name": "",
+     "name": "Ele/Resto Hybrid",
      "t": "050530120312134--05300213140101",
      "pts": 51
     }
@@ -534,21 +534,21 @@
     {
      "mode": "pve",
      "ctx": "raid+dungeon",
-     "name": "",
+     "name": "Ghost Wolf",
      "t": "-2552000100002-5330003315013151",
      "pts": 51
     },
     {
      "mode": "pve",
      "ctx": "raid",
-     "name": "",
+     "name": "Restorative Totems",
      "t": "-055-5530003315513151",
      "pts": 51
     },
     {
      "mode": "pvp",
      "ctx": "pvp",
-     "name": "",
+     "name": "Deep Restoration",
      "t": "-2552000100002-5330003315013151",
      "pts": 51
     }
@@ -615,35 +615,35 @@
     {
      "mode": "pve",
      "ctx": "raid",
-     "name": "",
+     "name": "Raid Boss Build",
      "t": "2032250100003--053500020120331251",
      "pts": 51
     },
     {
      "mode": "pve",
      "ctx": "dungeon",
-     "name": "",
+     "name": "Dungeon Build",
      "t": "2032250100003--053530001100331251",
      "pts": 51
     },
     {
      "mode": "pve",
      "ctx": "dungeon",
-     "name": "",
+     "name": "AOE Farm Build",
      "t": "2032050030003--250501333121301201",
      "pts": 51
     },
     {
      "mode": "pve",
      "ctx": "dungeon",
-     "name": "",
+     "name": "Solo Build",
      "t": "-3-253532333121331251",
      "pts": 51
     },
     {
      "mode": "pvp",
      "ctx": "pvp",
-     "name": "",
+     "name": "PvP Boss Build",
      "t": "203204220002--050530300121331241",
      "pts": 51
     }
@@ -677,7 +677,7 @@
     {
      "mode": "pvp",
      "ctx": "pvp",
-     "name": "",
+     "name": "SM/SL",
      "t": "2252002013421105-0050233201201101",
      "pts": 51
     },
@@ -718,14 +718,14 @@
     {
      "mode": "pvp",
      "ctx": "pvp",
-     "name": "",
+     "name": "Demonic Pact/Affliction",
      "t": "0052030313021-0050233201201131151",
      "pts": 51
     },
     {
      "mode": "pvp",
      "ctx": "pvp",
-     "name": "",
+     "name": "Demonic Pact/Shadowburn",
      "t": "0052-0050233201201131351-00550001",
      "pts": 51
     },
@@ -773,21 +773,21 @@
     {
      "mode": "pvp",
      "ctx": "pvp",
-     "name": "",
+     "name": "SL/Conflagrate",
      "t": "-1050203201221101-20550551031003",
      "pts": 51
     },
     {
      "mode": "pvp",
      "ctx": "pvp",
-     "name": "",
+     "name": "Fel Domination/Destruction",
      "t": "-0050203201201-2050055133101351",
      "pts": 51
     },
     {
      "mode": "pvp",
      "ctx": "pvp",
-     "name": "",
+     "name": "Curse of Exhaustion/Destruction",
      "t": "2252000013021--2051055103101351",
      "pts": 51
     }

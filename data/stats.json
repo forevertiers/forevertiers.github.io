@@ -32,7 +32,7 @@
   },
   "paladin-holy": {
    "url": "https://www.wowhead.com/forever/guide/classes/paladin/holy/stat-priority-pve-healer",
-   "updated": "2026-12-07",
+   "updated": "2026-12-06",
    "speculative": false,
    "lists": [
     {
@@ -54,7 +54,7 @@
   },
   "hunter-beast-mastery": {
    "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/stat-priority-pve-dps",
-   "updated": "2026-12-05",
+   "updated": "2026-12-04",
    "speculative": false,
    "lists": [
     {
@@ -84,7 +84,7 @@
   },
   "hunter-marksmanship": {
    "url": "https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/stat-priority-pve-dps",
-   "updated": "2026-12-05",
+   "updated": "2026-12-04",
    "speculative": false,
    "lists": [
     {
@@ -594,7 +594,7 @@
   },
   "priest-shadow": {
    "url": "https://www.wowhead.com/forever/guide/classes/priest/shadow/stat-priority-pve-dps",
-   "updated": "2026-12-09",
+   "updated": "2026-12-08",
    "speculative": false,
    "lists": [
     {
@@ -774,7 +774,7 @@
   },
   "shaman-elemental": {
    "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/stat-priority-pve-dps",
-   "updated": "2026-11-23",
+   "updated": "2026-11-22",
    "speculative": false,
    "lists": [
     {
@@ -944,7 +944,7 @@
      },
      "pt": [
       "Vigor",
-      "Defesa (<440, Couro Grosso)",
+      "Defesa (<440 Skill, Couro Grosso)",
       "Armadura",
       "Defesa (>440, Couro Grosso)",
       "Agilidade",
@@ -953,7 +953,7 @@
      ],
      "en": [
       "Stamina",
-      "Defense (<440, Thick Hide)",
+      "Defense (<440 Skill, Thick Hide)",
       "Armor",
       "Defense (>440, Thick Hide)",
       "Agility",

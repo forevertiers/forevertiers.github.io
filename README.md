@@ -56,7 +56,8 @@ O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
   `data/bis.json` (os 5 primeiros itens de cada slot, com rank e fonte), os itens novos em `data/items.json` e a data em
   `tools/guides/synced.json`. Use `--check` antes para ver o que muda. Um item que já estava mantém a fonte salva.
   Nomes de facção não vêm do Wowhead por script: se o script pedir, adicione em `tools/bis/names.json`.
-- Talentos: atualize `tools/talents/wowhead_raw.txt` e rode `tools/talents/build_guides.py`. O push dispara a Action
+- Talentos: `python tools/talents/refresh.py [classe/spec ...]` lê os guias "Talent Builds" do Wowhead para
+  `tools/talents/wowhead_raw.txt`; depois rode `tools/talents/build_guides.py AAAA-MM-DD`. O push dispara a Action
   de sims de novo, porque os sims usam esses talentos (confira os índices `wh` em `tools/sims/builds.py`).
 - Quando sair o BiS de raide da Fase 2, a aba "BiS de raide" já está pronta na página da spec.
 
@@ -65,8 +66,8 @@ O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
 Vem dos guias "Stat Priority" do Wowhead Forever
 (`/forever/guide/classes/<classe>/<spec>/stat-priority-pve-<dps|tank|healer>`).
 
-1. Atualize as listas em inglês, como o Wowhead escreve, em `tools/stats/wowhead_stats.json`
-   (`speculative: true` quando o guia diz que a lista ainda é especulativa).
+1. `python tools/stats/refresh.py [SPEC ...]` lê as listas do guia, em inglês como o Wowhead escreve, para
+   `tools/stats/wowhead_stats.json` (`speculative: true` quando o guia diz que a lista ainda é especulativa).
 2. Rode `python tools/stats/build_stats.py AAAA-MM-DD`. Ele traduz para português e gera `data/stats.json`.
    Se aparecer uma frase nova que ele não sabe traduzir, o script para e mostra qual é: adicione-a à lista `PT` do script.
 
@@ -78,7 +79,8 @@ Nos tanques com listas defensiva/equilibrada/ofensiva, `BY_BUILD` no script diz 
 Vêm dos guias "Enchants & Consumables" do Wowhead Forever
 (`/forever/guide/classes/<classe>/<spec>/enchants-consumables-pve-<dps|tank|healer>`), só as tabelas de nível 60.
 
-1. `tools/enchants/wowhead_enchants.json` guarda as tabelas: para cada spec, linhas `[grupo, rótulo, melhores, alternativas]`,
+1. `python tools/enchants/refresh.py [SPEC ...]` lê as tabelas do guia ([tools/enchants/parse.py](tools/enchants/parse.py))
+   para `tools/enchants/wowhead_enchants.json`: para cada spec, linhas `[grupo, rótulo, melhores, alternativas]`,
    com os itens/feitiços como `["i"|"s", id]`.
 2. Rode `python tools/enchants/build_enchants.py AAAA-MM-DD`. Ele traduz os rótulos, busca nomes (EN e PT) e ícones nos
    tooltips do Wowhead (salvos em `data/spells.json`) e gera `data/enchants.json`. Se aparecer um rótulo novo sem tradução,
@@ -96,8 +98,24 @@ que o site usa com a data em que copiamos os dados:
 - pré-BiS: [tools/guides/synced.json](tools/guides/synced.json), gravado por `tools/bis/build_bis.py`;
 - tier lists: `tier` no mesmo arquivo (atualize à mão depois de revisar as tier lists).
 
-Se algum guia mudou, ela abre a issue "Guias do Wowhead atualizados" com a lista. Quando aparece um guia novo na lista,
-ela comenta na issue. Quando tudo volta a ficar em dia, ela fecha a issue.
+Se algum guia mudou:
+
+1. [tools/guides/update.py](tools/guides/update.py) relê os guias editados com os scripts de cada seção (atributos,
+   encantamentos, talentos, pré-BiS) e a Action abre o pull request "Dados novos dos guias do Wowhead" no branch
+   `auto/guias` (nas execuções seguintes ela só atualiza o mesmo pull request). Confira em **Files changed** e clique em
+   **Merge**: o site publica sozinho.
+2. Ela abre a issue "Guias do Wowhead atualizados" com a lista e o link do pull request. Quando aparece um guia novo na
+   lista, ela comenta na issue. Depois do merge, tudo volta a ficar em dia e ela fecha a issue.
+
+Ficam na issue, para uma pessoa: as tier lists (mudar uma spec de tier é decisão sua) e qualquer seção que o script não
+conseguiu refazer (o guia mudou de formato, ou apareceu uma frase sem tradução: o erro aparece na issue).
+
+Para a Action abrir o pull request, marque **Allow GitHub Actions to create and approve pull requests** em
+Settings → Actions → General. Sem isso, ela deixa os dados prontos no branch e põe na issue um link para abrir o pull
+request com um clique.
+
+Todos os scripts que leem o Wowhead usam [tools/guides/wowhead.py](tools/guides/wowhead.py). Para testar sem rede, aponte
+`WOWHEAD_CACHE` para uma pasta com as páginas salvas (veja o próprio arquivo).
 
 ## Números (DPS, HPS, dano recebido)
 
