@@ -152,6 +152,13 @@ Rodar localmente (com o `wowsimcli` baixado dos releases e a pasta `ui/specs` da
 python tools/sims/run.py --cli caminho/wowsimcli --specs caminho/wowsims/ui/specs --version v1.0.36
 ```
 
+## Specs sem simulação
+
+Resto Druid, Resto Shaman e Holy Paladin aparecem como "sem sim", porque no WoWSims Forever elas são só planejador de
+equipamento, sem nenhuma cura implementada. O Shaman Tank não existe no simulador. A cada versão nova do WoWSims, a Action
+de sims roda [tools/sims/watch.py](tools/sims/watch.py) e abre uma issue ("WoWSims agora simula …" ou "WoWSims tem uma
+spec nova: …") quando uma delas passar a ser simulada. Aí é só adicionar a build em `tools/sims/builds.py`.
+
 ## Copyright
 
 © 2026 Forever Tiers. Todos os direitos reservados: veja [LICENSE](LICENSE). World of Warcraft, WoW Forever, logos, ícones

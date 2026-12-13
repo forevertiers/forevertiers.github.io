@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # tools/sims/watch.py opens one when a spec without numbers becomes simulable
 
 concurrency:
   group: update-sims
@@ -55,6 +56,21 @@ jobs:
           chmod +x "$bin"; echo "SIMCLI=$PWD/$bin" >> "$GITHUB_ENV"
           git clone --quiet --depth 1 --branch "$TAG" --filter=blob:none --sparse https://github.com/wowsims/forever wowsims
           git -C wowsims sparse-checkout set ui/specs ui/sim/talents/trees
+
+      - name: Watch for specs WoWSims starts simulating
+        if: steps.rel.outputs.skip != 'true'
+        continue-on-error: true # a failed warning must not stop the sims
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          python3 tools/sims/watch.py --specs wowsims/ui/specs --version "$TAG" --out watch.json
+          jq -c '.[]' watch.json | while read -r f; do
+            title=$(echo "$f" | jq -r .title)
+            # one issue per finding, ever: an issue already opened (or closed) with this title is enough
+            n=$(gh issue list --state all --search "in:title \"$title\"" --json title --jq "map(select(.title == \"$title\")) | length")
+            if [ "$n" = "0" ]; then echo "$f" | jq -r .body > body.md; gh issue create --title "$title" --body-file body.md; fi
+          done
 
       - name: Sim every build
         id: sim
