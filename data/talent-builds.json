@@ -1,7 +1,7 @@
 {
  "source": "Wowhead",
  "note": "Talent builds from the Wowhead WoW: Forever class guides, PvE and PvP sections.",
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "specs": {
   "warrior-arms": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/arms/talent-builds-pve-dps",
@@ -862,13 +862,13 @@
   },
   "druid-restoration": {
    "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/talent-builds-pve-healer",
-   "updated": "2026-12-08",
+   "updated": "2026-12-14",
    "builds": [
     {
      "mode": "pve",
-     "ctx": "raid+dungeon",
+     "ctx": "raid",
      "name": "",
-     "t": "552022011--0553005103113051",
+     "t": "55002001--5553005103113051",
      "pts": 51
     },
     {
@@ -876,6 +876,13 @@
      "ctx": "raid",
      "name": "",
      "t": "5530203110001--055300510311105",
+     "pts": 51
+    },
+    {
+     "mode": "pve",
+     "ctx": "dungeon",
+     "name": "",
+     "t": "552022011--0553005103113051",
      "pts": 51
     },
     {

@@ -102,9 +102,9 @@ druid/feral|Best Feral Druid High Mana Regen/Openworld Build||050022-55200002123
 druid/feral|Best Feral Druid PvE Dungeon/Raid Build||050022-53200032123012124001-055|2026/12/02
 druid/feral|Best Feral Druid Hybrid Tank PvE Build||050022-50230302123110124011-055|2026/12/02
 druid/feral|Best Feral Druid PvP Build||-55202002123112124011-05433000001|2026/12/02
-druid/restoration|Best Restoration Druid PvE Raid Builds||552022011--0553005103113051|2026/12/08
-druid/restoration|Best Restoration Druid PvE Raid Builds||5530203110001--055300510311105|2026/12/08
-druid/restoration|Best Restoration Druid PvE Dungeon Build||552022011--0553005103113051|2026/12/08
-druid/restoration|Best Restoration Druid PvE Dungeon Build||55322201150013--055300510011|2026/12/08
-druid/restoration|Best Restoration Druid PvE Dungeon Build||-55000032023012125001-05530011031|2026/12/08
-druid/restoration|Best Restoration Druid PvP Build||500222311-052021001-555330010011|2026/12/08
+druid/restoration|Best Restoration Druid PvE Raid Builds||55002001--5553005103113051|2026/12/14
+druid/restoration|Best Restoration Druid PvE Raid Builds||5530203110001--055300510311105|2026/12/14
+druid/restoration|Best Restoration Druid PvE Dungeon Build||552022011--0553005103113051|2026/12/14
+druid/restoration|Best Restoration Druid PvE Dungeon Build||55322201150013--055300510011|2026/12/14
+druid/restoration|Best Restoration Druid PvE Dungeon Build||-55000032023012125001-05530011031|2026/12/14
+druid/restoration|Best Restoration Druid PvP Build||500222311-052021001-555330010011|2026/12/14

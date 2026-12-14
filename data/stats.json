@@ -1,6 +1,6 @@
 {
  "source": "Wowhead",
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "specs": {
   "warrior-fury": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/stat-priority-pve-dps",
@@ -54,7 +54,7 @@
   },
   "hunter-beast-mastery": {
    "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/stat-priority-pve-dps",
-   "updated": "2026-12-04",
+   "updated": "2026-12-13",
    "speculative": false,
    "lists": [
     {
@@ -906,27 +906,27 @@
   },
   "druid-restoration": {
    "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/stat-priority-pve-healer",
-   "updated": "2026-11-01",
-   "speculative": true,
+   "updated": "2026-12-13",
+   "speculative": false,
    "lists": [
     {
      "h": null,
      "pt": [
+      "Espírito",
       "Cura com Feitiços",
       "Chance de Acerto Crítico",
       "Aceleração de Feitiços",
-      "Espírito",
-      "Intelecto",
       "MP5",
+      "Intelecto",
       "Vigor"
      ],
      "en": [
+      "Spirit",
       "Spell Healing",
       "Critical Strike Chance",
       "Spell Haste",
-      "Spirit",
-      "Intellect",
       "MP5",
+      "Intellect",
       "Stamina"
      ]
     }
