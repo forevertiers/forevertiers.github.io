@@ -26,6 +26,7 @@ KINDS = {
     'enchants': 'Encantamentos e consumíveis',
     'talents': 'Talentos',
     'bis': 'Pré-BiS',
+    'raids': 'Loot de raide',
 }
 
 
@@ -50,6 +51,10 @@ def guides():
     for spec, d in load('data/bis.json').items():
         if isinstance(d, dict) and d.get('source'):
             out.append(('bis', spec, d['source'], synced['bis'].get(spec, synced['bis']['default'])))
+    raids = ROOT / 'data/raids.json'
+    if raids.exists():
+        for r in load('data/raids.json')['raids']:
+            out.append(('raids', r['id'], r['url'], r['updated']))
     return out
 
 

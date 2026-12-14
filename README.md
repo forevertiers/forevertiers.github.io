@@ -59,7 +59,10 @@ O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
 - Talentos: `python tools/talents/refresh.py [classe/spec ...]` lê os guias "Talent Builds" do Wowhead para
   `tools/talents/wowhead_raw.txt`; depois rode `tools/talents/build_guides.py AAAA-MM-DD`. O push dispara a Action
   de sims de novo, porque os sims usam esses talentos (confira os índices `wh` em `tools/sims/builds.py`).
-- Quando sair o BiS de raide da Fase 2, a aba "BiS de raide" já está pronta na página da spec.
+- Loot de raide: `python tools/raids/build_raids.py [--check]` lê os guias de loot das raides do Wowhead (lista `RAIDS` no
+  script) e gera `data/raids.json`, com os itens que cada spec pode usar: tipo de armadura e arma da classe, e ao menos um
+  atributo que a spec aproveita (`PROFILES`/`SPECS` no script). Não é ranking: é o que a aba "Loot de raide" mostra
+  enquanto o Wowhead não publica BiS de raide. O robô diário relê esses guias quando eles mudam.
 
 ## Prioridade de atributos
 

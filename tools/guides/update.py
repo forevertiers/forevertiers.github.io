@@ -8,6 +8,7 @@ data file the site uses:
   enchants  tools/enchants/refresh.py + build_enchants.py
   talents   tools/talents/refresh.py + build_guides.py
   bis       tools/bis/build_bis.py
+  raids     tools/raids/build_raids.py (loot of every raid, filtered per spec)
 A section that fails (a guide changed shape, or a new phrase has no Portuguese yet) is put back as it was and
 listed in the report for a person to do. Tier lists are always left to a person: moving a spec is a judgment call.
 Before keeping a section it checks that no changed spec lost more than half of its data (a guide that changed
@@ -32,6 +33,7 @@ SECTIONS = {  # kind: (title, files it writes)
                                                  'data/spells.json']),
     'talents': ('Talentos', ['tools/talents/wowhead_raw.txt', 'data/talent-builds.json']),
     'bis': ('Pré-BiS', ['data/bis.json', 'data/items.json', 'tools/guides/synced.json', 'tools/bis/names.json']),
+    'raids': ('Loot de raide', ['data/raids.json', 'data/items.json']),
 }
 
 
@@ -68,6 +70,9 @@ def size(kind, specs):
     if kind == 'bis':
         d = load('data/bis.json')
         return {s: sum(len(x['items']) for x in d[s]['slots']) for s in specs if isinstance(d.get(s), dict)}
+    if kind == 'raids':  # specs here are raid ids: count each raid's items
+        d = load('data/raids.json')['items'].values()
+        return {s: sum(1 for x in d if x[0] == s) for s in specs}
     return {}
 
 
@@ -84,6 +89,8 @@ def apply(kind, specs, today):
         log = run('tools/talents/build_guides.py', today)
     elif kind == 'bis':
         log = run('tools/bis/build_bis.py', *specs)
+    elif kind == 'raids':
+        log = run('tools/raids/build_raids.py')
     else:
         raise ValueError(kind)
     after = size(kind, specs)

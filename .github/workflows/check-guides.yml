@@ -19,6 +19,7 @@ on:
       - 'data/enchants.json'
       - 'data/talent-builds.json'
       - 'data/bis.json'
+      - 'data/raids.json'
       - 'assets/js/specs.js'
 
 permissions:

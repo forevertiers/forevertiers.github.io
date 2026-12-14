@@ -414,6 +414,20 @@ main { padding-top: var(--nav-h); }
 .alts li a { color: var(--qc); font-weight: 600; }
 .alts li a:hover { text-decoration: underline; }
 .alts li small { display: block; color: #777; font-size: 12.5px; }
+.raid-note { color: #9a9a9a; max-width: 820px; margin: 0 0 22px; }
+.raid-block + .raid-block { margin-top: 34px; }
+.raid-h { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.raid-h h3 { font: 700 22px/1.2 var(--f-head); text-transform: uppercase; margin: 0; }
+.raid-h small { color: var(--muted); }
+.raid-h .link-ac { margin-left: auto; }
+.rl { list-style: none; margin: 0; padding: 0 20px 16px; display: grid; gap: 10px; }
+.rl li { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; font-size: 14px; }
+.rl li .iic { width: 32px; height: 32px; padding: 1.5px; --cut: 5px; }
+.rl li .iic img { --cut: 4px; }
+.rl li a { color: var(--qc); font-weight: 600; }
+.rl li a:hover { text-decoration: underline; }
+.rl li small { display: block; color: #777; font-size: 12.5px; }
+.rl .il { font-family: var(--f-head); font-size: 12.5px; letter-spacing: .06em; color: var(--muted); }
 
 /* ---------- footer ---------- */
 footer { background: var(--bg-2); margin-top: 0; padding: 48px 0 28px; font-size: 13px; color: #9a9a9a; }

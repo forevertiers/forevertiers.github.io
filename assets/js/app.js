@@ -38,12 +38,12 @@
   async function loadData() {
     if (state.bis) return;
     const opt = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const [bis, items, sims, spells, talents, pvp, tbuilds, stats, enchants] = await Promise.all([
+    const [bis, items, sims, spells, talents, pvp, tbuilds, stats, enchants, raids] = await Promise.all([
       fetch('data/bis.json').then(r => r.json()),
       fetch('data/items.json').then(r => r.json()),
-      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json'), opt('data/enchants.json')
+      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json'), opt('data/enchants.json'), opt('data/raids.json')
     ]);
-    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats; state.enchants = enchants;
+    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats; state.enchants = enchants; state.raids = raids;
   }
 
   /* ---------------- sim numbers ----------------
@@ -495,6 +495,33 @@
     </div>`;
   }
 
+  // Raid loot the spec can use, raid by raid and slot by slot (data/raids.json, from Wowhead's loot guides).
+  const RAID_SLOTS = ['head', 'neck', 'shoulders', 'back', 'chest', 'wrists', 'hands', 'waist', 'legs', 'feet', 'rings',
+    'trinkets', 'twohand', 'mainhand', 'offhand', 'shield', 'ranged', 'relic'];
+  function raidLoot(s) {
+    const R = state.raids, ids = R && R.specs[s.id];
+    if (!ids || !ids.length) return `<div class="nosim-box"><b>${t('raid_none_t')}</b><p>${t('raid_none_p')}</p></div>`;
+    const groups = R.raids.map(r => ({ r, n: 0, slots: {} }));
+    ids.forEach(id => {
+      const [raid, boss, slot, il] = R.items[id];
+      const g = groups.find(x => x.r.id === raid);
+      if (!g) return;
+      (g.slots[slot] = g.slots[slot] || []).push({ id, boss: g.r.bosses[boss], il });
+      g.n++;
+    });
+    return `<p class="raid-note">${t('raid_note')}</p>` + groups.filter(g => g.n).map(g => `
+      <div class="raid-block reveal">
+        <div class="raid-h"><h3>${esc(g.r.name)}</h3><small>${g.n} ${t('raid_items')}</small>
+          <a class="link-ac" href="${g.r.url}" target="_blank" rel="noopener">${t('raid_src')} ${svg('ext')}</a></div>
+        <div class="gear">${RAID_SLOTS.filter(sl => g.slots[sl]).map(sl => `<div class="slot">
+          <div class="slot-top"><div class="slot-name"><span>${esc(t('slots.' + sl))}</span><span>${g.slots[sl].length}</span></div></div>
+          <ul class="rl">${g.slots[sl].map(x => {
+            const it = state.items[x.id] || missing(x.id);
+            return `<li style="--qc:${qc(it.q)}"><span class="iic"><img src="${ICON(it.ic, 'medium')}" alt="" loading="lazy"></span><div><a href="${itemUrl(x.id)}" target="_blank" rel="noopener">${esc(itemName(it))}</a><small>${esc(x.boss === 'Trash Drops' ? t('raid_trash') : x.boss)}</small></div>${x.il ? `<span class="il">${t('ilvl')} ${x.il}</span>` : ''}</li>`;
+          }).join('')}</ul></div>`).join('')}</div>
+      </div>`).join('');
+  }
+
   function numbersSection(s, focusId) {
     const sims = state.sims;
     const role = s.role, m = METRIC[role];
@@ -819,8 +846,9 @@
     <section class="wrap" style="padding-bottom:96px">
       <div class="gear-head">
         <div><span class="over">${t('gear_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('gear_title')}</h2></div>
-        <div class="tabs"><button class="on">${t('tab_pre')}</button><button disabled>${t('tab_raid')} <span class="soon">${t('soon')}</span></button></div>
+        <div class="tabs" id="gear-tabs"><button class="on" data-pane="pre">${t('tab_pre')}</button><button data-pane="raid">${t('tab_raid')}</button></div>
       </div>
+      <div data-pane="pre">
       <div class="legend">
         <span><i style="background:var(--t-S)"></i>${t('rk_bis')}</span>
         <span><i style="background:var(--t-A)"></i>${t('rk_great')}</span>
@@ -829,9 +857,20 @@
       </div>
       ${b ? `<div class="gear">${b.slots.map(slotCard).join('')}</div>` : `<div class="nosim-box"><b>${t('no_bis_t')}</b><p>${t('no_bis_p')}</p></div>`}
       ${b ? `<div class="src-line"><a class="link-ac" href="${b.source}" target="_blank" rel="noopener">${t('guide_src')} ${svg('ext')}</a></div>` : ''}
+      </div>
+      <div data-pane="raid" hidden>${raidLoot(s)}</div>
     </section>
 
     ${enchantsSection(s)}`;
+
+    const gt = document.getElementById('gear-tabs');
+    if (gt) gt.onclick = (e) => {
+      const btn = e.target.closest('button[data-pane]');
+      if (!btn) return;
+      gt.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === btn));
+      gt.closest('section').querySelectorAll(':scope > div[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== btn.dataset.pane; });
+      refreshTooltips();
+    };
 
     const ei = document.getElementById('emblem-in');
     if (ei && !reduced()) {
