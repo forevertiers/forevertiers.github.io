@@ -22,6 +22,12 @@
 "pt": "Botas-foguete Gnômicas",
 "q": 2
 },
+"item:11563": {
+"en": "Crystal Force",
+"ic": "inv_misc_gem_crystal_02",
+"pt": "Força de Cristal",
+"q": 1
+},
 "item:11645": {
 "en": "Lesser Arcanum of Voracity",
 "ic": "inv_misc_gem_03",
@@ -516,6 +522,12 @@
 "en": "Rumsey Rum Black Label",
 "ic": "inv_drink_04",
 "pt": "Rum Rumsey Carta Negra",
+"q": 1
+},
+"item:21519": {
+"en": "Mistletoe",
+"ic": "inv_misc_herb_09",
+"pt": "Visco",
 "q": 1
 },
 "item:21537": {
@@ -1605,6 +1617,12 @@
 "en": "Enchant Cloak - Agility",
 "ic": "inv_enchant_formulasuperior_01",
 "pt": "Encantamento de Agilidade - Manto",
+"q": -1
+},
+"spell:1220623": {
+"en": "Enchant Shield - Critical Strike",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Acerto Crítico - Escudo",
 "q": -1
 },
 "spell:1220624": {
