@@ -1,10 +1,10 @@
 warrior/arms|Best Arms Warrior PVE Build||30303213132215201-05050005012-1|2026/12/13
 warrior/arms|Best Arms Warrior PVP Build||03303213132215231-55000105|2026/12/13
 warrior/arms|Best Arms Warrior Leveling Build||05323213032215201-05500105|2026/12/13
-warrior/fury|Best Fury Warrior PvE Raid Build||30303213002-050530045122100231|2026/12/01
-warrior/fury|Best Fury Warrior PvE Raid Build||30303213032-050500250122102231|2026/12/01
-warrior/fury|Best Fury Warrior PvE Dungeon Build||30303213002-051530055120100231|2026/12/01
-warrior/fury|Best Fury Warrior PvP Build||03303213002-550011350102122231|2026/12/01
+warrior/fury|Best Fury Warrior PvE Raid Build||30303213002-050530045122100231|2026/12/14
+warrior/fury|Best Fury Warrior PvE Raid Build||30303213032-050500250122102231|2026/12/14
+warrior/fury|Best Fury Warrior PvE Dungeon Build||30303213002-051530055120100231|2026/12/14
+warrior/fury|Best Fury Warrior PvP Build||03303213002-550011350102122231|2026/12/14
 warrior/protection|Best Protection Warrior PvE Raid Builds||04-05050005-050530120301021351|2026/11/04
 warrior/protection|Best Protection Warrior PvE Raid Builds||35301003002-02-050530120301021351|2026/11/04
 warrior/protection|Best Protection Warrior PvE Raid Builds||3-050501350122120031-050230120301|2026/11/04

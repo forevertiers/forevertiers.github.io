@@ -1,7 +1,7 @@
 {
  "source": "Wowhead",
  "note": "Talent builds from the Wowhead WoW: Forever class guides, PvE and PvP sections.",
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "specs": {
   "warrior-arms": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/arms/talent-builds-pve-dps",
@@ -25,7 +25,7 @@
   },
   "warrior-fury": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/talent-builds-pve-dps",
-   "updated": "2026-12-01",
+   "updated": "2026-12-14",
    "builds": [
     {
      "mode": "pve",
