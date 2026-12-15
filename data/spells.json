@@ -2116,6 +2116,16 @@
 "ic": "ability_trueshot",
 "pt": "Aura de Tiro Certeiro"
 },
+"spell:1308131": {
+"en": "Prism of Duality",
+"ic": "ability_druid_eclipse",
+"pt": "Prisma da Dualidade"
+},
+"spell:1308132": {
+"en": "Prism of Duality",
+"ic": "ability_druid_eclipse",
+"pt": "Prisma da Dualidade"
+},
 "spell:1308777": {
 "en": "Shield Spike",
 "ic": "temp",
