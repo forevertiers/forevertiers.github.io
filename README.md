@@ -59,6 +59,12 @@ O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
 - Talentos: `python tools/talents/refresh.py [classe/spec ...]` lê os guias "Talent Builds" do Wowhead para
   `tools/talents/wowhead_raw.txt`; depois rode `tools/talents/build_guides.py AAAA-MM-DD`. O push dispara a Action
   de sims de novo, porque os sims usam esses talentos (confira os índices `wh` em `tools/sims/builds.py`).
+- Logs de raide: `python tools/logs/refresh.py` lê a API oficial do Warcraft Logs (forever.warcraftlogs.com) e grava
+  `data/logs.json`: para cada chefe das raides do site e cada spec, a mediana dos 100 melhores logs (DPS; HPS para
+  healers). A página da spec mostra a média dos chefes com pelo menos 10 logs. O robô `update-logs.yml` roda todo dia e
+  precisa de uma chave grátis da API: crie em https://www.warcraftlogs.com/api/clients ("Create Client", redirect
+  `https://forevertiers.github.io`, sem marcar "public client") e salve o id e o segredo como secrets do repositório
+  `WCL_CLIENT_ID` e `WCL_CLIENT_SECRET`. Sem a chave, o robô não faz nada e o site não mostra o bloco de logs.
 - Loot de raide: `python tools/raids/build_raids.py [--check]` lê os guias de loot das raides do Wowhead (lista `RAIDS` no
   script) e gera `data/raids.json`, com os itens que cada spec pode usar: tipo de armadura e arma da classe, e ao menos um
   atributo que a spec aproveita (`PROFILES`/`SPECS` no script). Não é ranking: é o que a aba "Loot de raide" mostra

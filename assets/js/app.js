@@ -38,12 +38,12 @@
   async function loadData() {
     if (state.bis) return;
     const opt = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const [bis, items, sims, spells, talents, pvp, tbuilds, stats, enchants, raids] = await Promise.all([
+    const [bis, items, sims, spells, talents, pvp, tbuilds, stats, enchants, raids, logs] = await Promise.all([
       fetch('data/bis.json').then(r => r.json()),
       fetch('data/items.json').then(r => r.json()),
-      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json'), opt('data/enchants.json'), opt('data/raids.json')
+      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json'), opt('data/enchants.json'), opt('data/raids.json'), opt('data/logs.json')
     ]);
-    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats; state.enchants = enchants; state.raids = raids;
+    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats; state.enchants = enchants; state.raids = raids; state.logs = logs;
   }
 
   /* ---------------- sim numbers ----------------
@@ -522,13 +522,36 @@
       </div>`).join('');
   }
 
+  // Real raid parses from Warcraft Logs (data/logs.json, tools/logs/refresh.py): median of the top parses per boss.
+  function logsBlock(s) {
+    const L = state.logs, me = L && L.specs[s.id];
+    if (!me) return '';
+    const loc = state.lang === 'pt' ? 'pt-BR' : 'en-US';
+    const board = Object.entries(L.specs).filter(([id]) => { const x = SPECS.find(y => y.id === id); return x && x.role === s.role; })
+      .sort((a, b) => b[1].value - a[1].value);
+    const rank = board.findIndex(([id]) => id === s.id) + 1;
+    const bosses = L.zones.flatMap(z => z.encounters.map(e => ({ z, e, v: me.bosses[e.id] }))).filter(x => x.v);
+    const when = new Date(L.generated).toLocaleDateString(loc, { day: '2-digit', month: 'short', year: 'numeric' });
+    const unit = t('u_' + me.metric);
+    return `<div class="logs reveal">
+      <div class="logs-main"><small>${t('logs_kicker')}</small>
+        <div class="big">${fmtN(me.value)}<em>${unit}</em></div>
+        <div class="rankline"><b>#${rank}</b> ${t('of')} ${board.length} ${t('rank_' + s.role)}<span>${fmtN(me.parses)} ${t('logs_parses')}</span></div>
+        <p class="hint">${t('logs_hint').replace('{top}', L.top)}</p></div>
+      <ul class="logs-b">${bosses.map(x => `<li${x.v[1] < L.minParses ? ' class="few"' : ''}><span>${esc(x.e.name)}<small>${esc(x.z.name)}</small></span>
+        <b>${fmtN(x.v[0])} <small>${unit}</small></b><em>${x.v[1].toLocaleString(loc)} ${t('logs_parses')}</em></li>`).join('')}</ul>
+      <p class="sim-note">${svg('clock')} ${t('logs_note').replace('{when}', when)}
+        <a class="link-ac" href="${L.url}/zone/rankings/${L.zones[0].id}" target="_blank" rel="noopener">Warcraft Logs ${svg('ext')}</a></p>
+    </div>`;
+  }
+
   function numbersSection(s, focusId) {
     const sims = state.sims;
     const role = s.role, m = METRIC[role];
     const builds = simBuilds(s.id);
     const head = `<div class="gear-head"><div><span class="over">${t('num_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('num_title')}</h2></div></div>`;
     if (!sims || !builds.length) {
-      return `<section class="wrap numbers">${head}<div class="nosim-box"><b>${t('no_sim_t')}</b><p>${t(role === 'healer' ? 'no_sim_heal' : 'no_sim_p')}</p></div></section>`;
+      return `<section class="wrap numbers">${head}<div class="nosim-box"><b>${t('no_sim_t')}</b><p>${t(role === 'healer' ? 'no_sim_heal' : 'no_sim_p')}</p></div>${logsBlock(s)}</section>`;
     }
     const main = builds.find(b => b.id === focusId) || simBest(s.id, !!s.exp) || builds[0];
     const board = roleBoard(role);
@@ -583,6 +606,7 @@
       </div>
       <p class="sim-note">${svg('clock')} ${t('sim_note').replace('{v}', esc(sims.sim)).replace('{n}', fmtN(sims.iterations)).replace('{d}', Math.round(sc.duration / 60)).replace('{lvl}', sc.targetLevel).replace('{when}', when)}
         <a class="link-ac" href="${sims.repo}" target="_blank" rel="noopener">WoWSims Forever ${svg('ext')}</a></p>
+      ${logsBlock(s)}
     </section>`;
   }
 
