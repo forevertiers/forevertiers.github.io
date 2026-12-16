@@ -11,16 +11,20 @@
     "shaman-elemental": "2026-12-14",
     "priest-shadow": "2026-12-11",
     "shaman-enhancement": "2026-12-12",
-    "mage-arcane": "2026-12-11",
-    "mage-frost": "2026-12-13",
+    "mage-arcane": "2026-12-15",
+    "mage-frost": "2026-12-15",
     "mage-fire": "2026-12-11",
-    "warlock-affliction": "2026-12-14",
-    "druid-balance": "2026-12-14",
-    "druid-feral-tank": "2026-12-11",
+    "warlock-affliction": "2026-12-15",
+    "druid-balance": "2026-12-15",
+    "druid-feral-tank": "2026-12-15",
     "druid-feral-dps": "2026-12-14",
-    "druid-restoration": "2026-12-13",
+    "druid-restoration": "2026-12-15",
     "hunter-beast-mastery": "2026-12-13",
     "paladin-holy": "2026-12-13",
-    "warrior-protection": "2026-12-14"
+    "warrior-protection": "2026-12-15",
+    "paladin-protection": "2026-12-15",
+    "priest-discipline": "2026-12-15",
+    "warlock-destruction": "2026-12-15",
+    "warrior-fury": "2026-12-15"
   }
 }

@@ -985,6 +985,12 @@
 "pt": "Poção de Mana Recuperada",
 "q": 1
 },
+"item:289560": {
+"en": "Formula: Enchant Boots - Speed",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento de Velocidade - Botas",
+"q": 2
+},
 "item:3385": {
 "en": "Lesser Mana Potion",
 "ic": "inv_potion_71",

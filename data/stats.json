@@ -1,6 +1,6 @@
 {
  "source": "Wowhead",
- "checked": "2026-12-14",
+ "checked": "2026-12-16",
  "specs": {
   "warrior-fury": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/stat-priority-pve-dps",
@@ -568,8 +568,8 @@
   },
   "mage-frost": {
    "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/stat-priority-pve-dps",
-   "updated": "2026-10-29",
-   "speculative": true,
+   "updated": "2026-12-15",
+   "speculative": false,
    "lists": [
     {
      "h": null,
