@@ -1248,6 +1248,11 @@
 "ic": "spell_nature_starfall",
 "pt": "Mísseis Arcanos"
 },
+"spell:10329": {
+"en": "Holy Light",
+"ic": "spell_holy_holybolt",
+"pt": "Luz Sagrada"
+},
 "spell:10333": {
 "en": "Holy Strike",
 "ic": "classicon_paladin",
@@ -2291,6 +2296,11 @@
 "en": "Sacred Arbiter",
 "ic": "inv_sword_08",
 "pt": "Arbítrio Sagrado"
+},
+"spell:1311596": {
+"en": "Light's Vigil",
+"ic": "ability_paladin_judgementofthepure",
+"pt": "Luz Zelosa"
 },
 "spell:1311606": {
 "en": "Holy Shock",
@@ -3707,6 +3717,11 @@
 "ic": "inv_misc_monsterclaw_03",
 "pt": "Frenesi"
 },
+"spell:19943": {
+"en": "Flash of Light",
+"ic": "spell_holy_flashheal",
+"pt": "Clarão de Luz"
+},
 "spell:20004": {
 "en": "Life Steal",
 "ic": "temp",
@@ -4090,6 +4105,11 @@
 "pt": "Selo da Retidão"
 },
 "spell:25902": {
+"en": "Holy Shock",
+"ic": "spell_holy_searinglight",
+"pt": "Choque Sagrado"
+},
+"spell:25903": {
 "en": "Holy Shock",
 "ic": "spell_holy_searinglight",
 "pt": "Choque Sagrado"
