@@ -10,7 +10,7 @@ The site pages of Warcraft Logs sit behind a bot check, so only the API is used.
 Nothing is hard-coded about the game: the raids are the zones of the API whose names match data/raids.json (the
 raids the site lists), the classes and specs come from gameData. For every boss and spec it reads the top
 `--top` parses (characterRankings: DPS for DPS and tanks, HPS for healers) and keeps their median and how many
-parses there were. A spec's number is the mean of its per-boss medians, over the bosses with at least MIN_PARSES.
+parses there were (one run reads the bosses read longest ago, until the API's points run out). A spec's number is the mean of its per-boss medians, over the bosses with at least MIN_PARSES.
 
 It is the ceiling of skilled players in real raids, not a sim: comp, buffs and fight length vary per log.
 """
@@ -81,6 +81,21 @@ class API:
                 last = e
         raise RuntimeError('Warcraft Logs login failed on %s: %s' % (', '.join(HOSTS), last))
 
+    def raw(self, query, tries=3):
+        """The whole answer, errors included (a rankings query can come back with data and errors)."""
+        body = json.dumps({'query': query}).encode()
+        for i in range(tries):
+            try:
+                req = urllib.request.Request(self.host + '/api/v2/client', data=body, headers={
+                    'Authorization': 'Bearer ' + self.token, 'Content-Type': 'application/json', 'User-Agent': 'forever-tiers'})
+                out = json.load(urllib.request.urlopen(req, timeout=60))
+                self.calls += 1
+                return out
+            except Exception:  # noqa: BLE001
+                if i == tries - 1:
+                    raise
+                time.sleep(5 * (i + 1))
+
     def q(self, query, tries=3):
         body = json.dumps({'query': query}).encode()
         for i in range(tries):
@@ -99,12 +114,14 @@ class API:
 
 
 def zones(api, want):
-    d = api.q('{ worldData { expansions { id name zones { id name frozen encounters { id name } } } } }')
+    """The raid zones the API lists by default (worldData.zones: the current ruleset; the expansion also holds
+    copies with other encounter ids and "Complete Raid" speed-run zones) whose names match the site's raids."""
+    d = api.q('{ worldData { zones { id name frozen encounters { id name } } } }')
     found = []
-    for ex in d['worldData']['expansions'] or []:
-        for z in ex.get('zones') or []:
-            if norm(z['name']) in want or any(w in norm(z['name']) for w in want):
-                found.append(dict(z, expansion=ex['name']))
+    for z in d['worldData']['zones'] or []:
+        n = norm(z['name'])
+        if 'complete' not in n and z['encounters'] and any(w in n or n in w for w in want):
+            found.append(z)
     return found
 
 
@@ -149,33 +166,53 @@ def main():
         raise RuntimeError('no Warcraft Logs zone matches %s' % sorted(want))
     smap, missing = spec_map(api)
     role = roles()
-    per = {sid: {} for sid in smap}
-    for z in zs:
-        for e in z['encounters']:
-            fields = []
-            for sid, (c, sp) in smap.items():
-                metric = 'hps' if role.get(sid) == 'healer' else 'dps'
-                fields.append('s_%s: characterRankings(className: "%s", specName: "%s", metric: %s, page: 1)'
-                              % (sid.replace('-', '_'), c, sp, metric))
-            d = api.q('{ worldData { encounter(id: %d) { %s } } }' % (e['id'], ' '.join(fields)))
-            enc = (d.get('worldData') or {}).get('encounter') or {}
-            for sid in smap:
-                vals, count = amounts(enc.get('s_' + sid.replace('-', '_')))
-                vals = sorted(vals, reverse=True)[:a.top]
-                if vals:
-                    per[sid][str(e['id'])] = [round(statistics.median(vals), 1), count]
-            print('%-28s %-30s %d specs with parses' % (z['name'], e['name'], sum(1 for s in per if str(e['id']) in per[s])))
+    # The API also caps "database points" for rankings, far below the hourly limit: one run reads as many bosses as
+    # it can, the ones read longest ago first, and keeps the rest from the last data/logs.json.
+    prev = json.load(open(OUT, encoding='utf-8')) if OUT.exists() else {}
+    read = dict(prev.get('read') or {})
+    per = {sid: dict((prev.get('specs') or {}).get(sid, {}).get('bosses') or {}) for sid in smap}
+    todo = sorted(((z, e) for z in zs for e in z['encounters']), key=lambda ze: read.get(str(ze[1]['id']), ''))
+    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    done = 0
+    for z, e in todo:
+        fields = []
+        for sid, (c, sp) in smap.items():
+            metric = 'hps' if role.get(sid) == 'healer' else 'dps'
+            fields.append('s_%s: characterRankings(className: "%s", specName: "%s", metric: %s, page: 1)'
+                          % (sid.replace('-', '_'), c, sp, metric))
+        out = api.raw('{ worldData { encounter(id: %d) { %s } } }' % (e['id'], ' '.join(fields)))
+        errs = out.get('errors') or []
+        if any('points' in (x.get('message') or '') for x in errs):
+            print('API points used up after %d bosses: the rest keep their last numbers' % done)
+            break
+        if errs:
+            raise RuntimeError('%s: %s' % (e['name'], json.dumps(errs)[:500]))
+        enc = ((out.get('data') or {}).get('worldData') or {}).get('encounter') or {}
+        eid = str(e['id'])
+        for sid in smap:
+            vals, count = amounts(enc.get('s_' + sid.replace('-', '_')))
+            vals = sorted(vals, reverse=True)[:a.top]
+            if vals:
+                per[sid][eid] = [round(statistics.median(vals), 1), count]
+            else:
+                per[sid].pop(eid, None)
+        read[eid] = now
+        done += 1
+        print('%-28s %-30s %d specs with parses' % (z['name'], e['name'], sum(1 for s in per if eid in per[s])))
+    if not done:
+        print('no boss read (API points used up): data/logs.json left as it is')
+        return 0
     specs = {}
     for sid, bosses in per.items():
-        ok = [m for m, n in bosses.values() if n >= MIN_PARSES]
+        ok = [v[0] for v in bosses.values() if v[1] >= MIN_PARSES]
         if ok:
             specs[sid] = {'metric': 'hps' if role.get(sid) == 'healer' else 'dps', 'value': round(statistics.mean(ok), 1),
-                          'bosses': bosses, 'parses': sum(n for _, n in bosses.values()), 'n': len(ok)}
+                          'bosses': bosses, 'parses': sum(v[1] for v in bosses.values()), 'n': len(ok)}
     data = {
         'source': 'Warcraft Logs', 'url': api.host, 'top': a.top, 'minParses': MIN_PARSES,
         'generated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'zones': [{'id': z['id'], 'name': z['name'], 'encounters': [{'id': e['id'], 'name': e['name']} for e in z['encounters']]} for z in zs],
-        'specs': specs, 'unmapped': missing,
+        'specs': specs, 'unmapped': missing, 'read': read,
     }
     print('%d zones, %d specs with numbers, %d not found in gameData %s, %d API calls'
           % (len(zs), len(specs), len(missing), missing, api.calls))

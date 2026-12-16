@@ -61,7 +61,7 @@ O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
   de sims de novo, porque os sims usam esses talentos (confira os índices `wh` em `tools/sims/builds.py`).
 - Logs de raide: `python tools/logs/refresh.py` lê a API oficial do Warcraft Logs (forever.warcraftlogs.com) e grava
   `data/logs.json`: para cada chefe das raides do site e cada spec, a mediana dos 100 melhores logs (DPS; HPS para
-  healers). A página da spec mostra a média dos chefes com pelo menos 10 logs. O robô `update-logs.yml` roda todo dia e
+  healers). A página da spec mostra a média dos chefes com pelo menos 10 logs. O robô `update-logs.yml` roda a cada 2 horas (a API limita quantos rankings cada rodada lê, então ele lê os chefes mais antigos primeiro) e
   precisa de uma chave grátis da API: crie em https://www.warcraftlogs.com/api/clients ("Create Client", redirect
   `https://forevertiers.github.io`, sem marcar "public client") e salve o id e o segredo como secrets do repositório
   `WCL_CLIENT_ID` e `WCL_CLIENT_SECRET`. Sem a chave, o robô não faz nada e o site não mostra o bloco de logs.
