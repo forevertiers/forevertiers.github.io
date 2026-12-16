@@ -44,7 +44,34 @@
       opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json'), opt('data/enchants.json'), opt('data/raids.json'), opt('data/logs.json')
     ]);
     state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats; state.enchants = enchants; state.raids = raids; state.logs = logs;
+    rateSpecs();
   }
+
+  /* Tiers come from the numbers: each spec gets a 0-100 score, the mean of what it has of
+     - logs: its Warcraft Logs value (median of the top parses per boss, data/logs.json) in % of the best spec of its role;
+     - sim:  its best WoWSims build in % of the best spec of its role (tanks: damage taken, lower is better).
+     S >= 95, A >= 85, B >= 75, C >= 65, D below. A spec with neither keeps Wowhead's tier (s.tierWH holds it). */
+  const TIER_CUT = [['S', 95], ['A', 85], ['B', 75], ['C', 65], ['D', -Infinity]];
+  const logsOf = (id) => (state.logs && state.logs.specs[id]) || null;
+  function rateSpecs() {
+    const reg = SPECS.filter(s => !s.exp);
+    ['dps', 'tank', 'healer'].forEach(role => {
+      const rs = reg.filter(s => s.role === role), m = METRIC[role];
+      const topLog = Math.max(0, ...rs.map(s => (logsOf(s.id) || {}).value || 0));
+      const sims = rs.map(s => simBest(s.id)).filter(Boolean).map(b => b[m]).filter(v => v > 0);
+      const topSim = sims.length ? (lowerBetter(role) ? Math.min(...sims) : Math.max(...sims)) : 0;
+      SPECS.filter(s => s.role === role).forEach(s => {
+        if (!s.tierWH) s.tierWH = s.tier;
+        const L = logsOf(s.id), b = simBest(s.id, !!s.exp);
+        const logs = L && topLog ? Math.min(100, (L.value / topLog) * 100) : null;
+        const sim = b && b[m] && topSim ? Math.min(100, lowerBetter(role) ? (topSim / b[m]) * 100 : (b[m] / topSim) * 100) : null;
+        const parts = [logs, sim].filter(v => v != null);
+        s.rate = parts.length ? { score: parts.reduce((a, c) => a + c, 0) / parts.length, logs, sim } : null;
+        s.tier = s.rate ? TIER_CUT.find(([, c]) => s.rate.score >= c)[0] : s.tierWH;
+      });
+    });
+  }
+  const specScore = (s) => (s.rate ? s.rate.score : -Infinity);
 
   /* ---------------- sim numbers ----------------
      data/sims.json comes from tools/sims/run.py (WoWSims Forever, one shared raid scenario).
@@ -117,16 +144,21 @@
     const c = CLASSES[s.cls];
     const b = build || simBest(s.id, !!s.exp);
     const m = METRIC[s.role];
-    const num = b && b[m] ? `<span class="num" title="${esc(metricLabel(s.role))}"><b>${fmtN(b[m])}</b><small>${t('u_' + m)}</small></span>`
-      : `<span class="num none"><small>${t('no_sim_short')}</small></span>`;
+    const lg = build ? null : logsOf(s.id);
+    const simTxt = b && b[m] ? `${fmtN(b[m])} ${t('u_' + m)}` : '';
+    const num = lg
+      ? `<span class="num" title="${esc(t('card_logs_t'))}"><b>${fmtN(lg.value)}</b><small>${t('u_' + lg.metric)} · logs</small>${simTxt ? `<small class="n2">sim ${simTxt}</small>` : ''}</span>`
+      : b && b[m] ? `<span class="num" title="${esc(metricLabel(s.role))}"><b>${fmtN(b[m])}</b><small>${t('u_' + m)} · sim</small></span>`
+        : `<span class="num none"><small>${t('no_sim_short')}</small></span>`;
+    const bar = !build && s.rate ? s.rate.score : b && b[m] ? barPct(s.role, b[m]) : 0;
     const sub = build ? esc(build.name) : esc(L(c.name));
     const isExp = !!(s.exp || (b && b.exp));
-    return `<a class="spec-card reveal${b ? '' : ' nosim'}${isExp ? ' is-exp' : ''}" style="--c:${c.color};--d:${(i * 0.02).toFixed(2)}s" href="#/spec/${s.id}${build ? '?b=' + build.id : ''}">
+    return `<a class="spec-card reveal${b || lg ? '' : ' nosim'}${isExp ? ' is-exp' : ''}" style="--c:${c.color};--d:${(i * 0.02).toFixed(2)}s" href="#/spec/${s.id}${build ? '?b=' + build.id : ''}">
       <span class="ic"><img class="sp" src="${ICON(s.icon)}" alt="" loading="lazy" width="46" height="46"><img class="cl" src="${ICON(c.icon, 'small')}" alt="" loading="lazy"></span>
       <span class="t"><b>${esc(L(s.name))}${isExp ? ` <i class="exp-badge" title="${esc(t('exp_hint'))}">${svg('flask')}<span>${t('exp_short')}</span></i>` : ''}</b><span>${sub}</span></span>
       ${num}
       <span class="role" title="${esc(t('role_' + s.role))}">${roleImg(s.role, 26)}</span>
-      ${b && b[m] ? `<span class="bar"><i style="width:${barPct(s.role, b[m]).toFixed(1)}%"></i></span>` : ''}
+      ${bar ? `<span class="bar"><i style="width:${Math.max(4, bar).toFixed(1)}%"></i></span>` : ''}
     </a>`;
   }
 
@@ -136,9 +168,8 @@
       `<div class="orb" style="--c:${c.color}"><a href="#tierlist" data-cls="${k}" aria-label="${esc(L(c.name))}"><img src="${ICON(c.icon)}" alt="" width="64" height="64" draggable="false"></a><span class="orb-name">${esc(L(c.name))}</span></div>`).join('');
     const count = (r) => SPECS.filter(s => s.role === r).length;
     // The role's first spec in the tier list: highest tier, then the sim number, the order the list shows.
-    const topScore = (s) => { const b = simBest(s.id); if (!b) return -Infinity; const v = b[METRIC[s.role]]; return lowerBetter(s.role) ? -v : v; };
     const top = (r) => SPECS.filter(s => s.role === r && !s.exp)
-      .sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || topScore(b) - topScore(a))[0];
+      .sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || specScore(b) - specScore(a))[0];
 
     app.innerHTML = `
     <header class="hero">
@@ -270,15 +301,10 @@
     };
     let i = 0;
     if (state.mode === 'pvp') return renderPvp(match);
-    const score = (s) => { const b = simBest(s.id); if (!b) return -Infinity; const v = b[METRIC[s.role]]; return lowerBetter(s.role) ? -v : v; };
-    // Experimental builds sit in the tiers with the regular specs, flagged with a flask badge.
-    // A simmed one takes the tier of the best regular spec of its role it matches or beats on the numbers.
-    const expTier = (role, v) => {
-      const board = roleBoard(role), m = METRIC[role];
-      if (!board.length) return 'C';
-      const hit = board.find(r => (lowerBetter(role) ? r.b[m] >= v : r.b[m] <= v));
-      return (hit || board[board.length - 1]).spec.tier;
-    };
+    const score = specScore;
+    // Experimental builds sit in the tiers with the regular specs, flagged with a flask badge. They have no logs of their
+    // own, so a simmed one is rated on the sim alone (% of the best regular spec of its role), with the same cut-offs.
+    const expTier = (role, v) => TIER_CUT.find(([, c]) => barPct(role, v) >= c)[0];
     const exp = [
       ...(state.sims ? state.sims.builds.filter(b => b.exp) : []).map(b => ({ s: SPECS.find(x => x.id === b.spec), b })).filter(r => r.s && match(r.s))
         .map(r => ({ ...r, tier: expTier(r.s.role, r.b[METRIC[r.s.role]]), v: r.b[METRIC[r.s.role]] })),
@@ -289,7 +315,7 @@
       // regular specs and experimental builds together, ordered by role then by the number
       const list = [
         ...SPECS.filter(s => s.tier === tier && !s.exp && match(s)).map(s => ({ s, b: null, v: score(s) })),
-        ...exp.filter(r => r.tier === tier).map(r => ({ ...r, v: r.v == null ? -Infinity : (lowerBetter(r.s.role) ? -r.v : r.v) }))
+        ...exp.filter(r => r.tier === tier).map(r => ({ ...r, v: r.v == null ? -Infinity : barPct(r.s.role, r.v) }))
       ].sort((a, b) => (a.s.role === b.s.role ? b.v - a.v : ['dps', 'tank', 'healer'].indexOf(a.s.role) - ['dps', 'tank', 'healer'].indexOf(b.s.role)));
       const nExp = list.filter(r => r.b && r.b.exp || r.s.exp).length;
       return `<div class="tier-row" style="--tc:var(--t-${tier})">
@@ -853,7 +879,9 @@
         </div>
 
         <div class="info">
-          <div class="reveal"><h3>${t('why')}</h3><p>${esc(L(s.why))}</p>
+          <div class="reveal">${s.rate && !s.exp ? `<h3>${t('why')}</h3><p class="rate">${t('rate_line').replace('{s}', Math.round(s.rate.score))
+              .replace('{l}', s.rate.logs != null ? Math.round(s.rate.logs) + '%' : '—').replace('{m}', s.rate.sim != null ? Math.round(s.rate.sim) + '%' : '—')
+              .replace('{t}', s.tier).replace('{w}', s.tierWH)}</p><h3>${t('why_wh')}</h3>` : `<h3>${t('why')}</h3>`}<p>${esc(L(s.why))}</p>
             ${s.exp ? '' : `<div class="src-line"><a class="link-ac" href="${META.sources[s.role]}" target="_blank" rel="noopener">${t('tier_src')} ${svg('ext')}</a></div>`}</div>
           <div class="reveal" style="--d:.06s"><h3>${t('how')}</h3>
             <ul class="crit">${crit.map((cr, i) => `<li><span class="i">${roman[i]}</span><div><b>${esc(cr[0])}</b><span>${esc(cr[1])}</span></div></li>`).join('')}</ul></div>

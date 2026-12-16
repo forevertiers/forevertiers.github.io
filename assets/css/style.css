@@ -491,6 +491,8 @@ footer { background: var(--bg-2); margin-top: 0; padding: 48px 0 28px; font-size
 .spec-card .num b { display: block; font: 700 19px/1 var(--f-head); color: #fff; letter-spacing: .01em; }
 .spec-card .num small { font: 600 10px/1 var(--f-head); letter-spacing: .14em; color: #8a8a8a; text-transform: uppercase; }
 .spec-card .num.none small { color: #5e5e5e; }
+.spec-card .num small.n2 { display: block; margin-top: 4px; letter-spacing: .06em; color: #6a6a6a; text-transform: none; }
+.info p.rate { color: #cfcfcf; margin-bottom: 18px; }
 .spec-card .num + .role { margin-left: 10px; }
 .spec-card .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.05); }
 .spec-card .bar i { display: block; height: 100%; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 40%, transparent), var(--c)); }

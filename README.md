@@ -19,7 +19,9 @@ data/items.json       nome (EN/PT), qualidade e ícone de cada item
 
 ## Fontes dos dados
 
-- **Tier lists:** tier lists PvE do Wowhead para o Forever (DPS, Tanque e Curador).
+- **Tier lists:** calculadas dos números. Cada spec tem uma nota de 0 a 100, a média entre os logs de raide (Warcraft Logs)
+  e a simulação (WoWSims), cada um em % do primeiro da mesma função; S ≥ 95, A ≥ 85, B ≥ 75, C ≥ 65, D abaixo
+  (`rateSpecs` em `assets/js/app.js`). O tier das tier lists PvE do Wowhead aparece só como opinião na página da spec.
 - **Pré-BiS:** guias de BiS da Fase 1 do Wowhead, um por spec.
 - **Itens e tooltips:** banco de dados do Forever no Wowhead (`dataEnv=classicplus`), extraído do cliente oficial.
   Os links apontam para `wowhead.com/forever/item=ID`; o script `tooltips.js` do Wowhead mostra o tooltip.
@@ -51,7 +53,8 @@ O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
 
 ## Atualizar tiers e BiS
 
-- Tier de uma spec: troque o campo `tier` em `assets/js/specs.js`.
+- Tier de uma spec: sai sozinho dos logs e do sim. O campo `tier` em `assets/js/specs.js` guarda o tier do Wowhead,
+  mostrado como opinião e usado só para uma spec sem logs nem sim.
 - Pré-BiS: `python tools/bis/build_bis.py SPEC [SPEC ...]` lê de novo o guia de BiS do Wowhead de cada spec e atualiza
   `data/bis.json` (os 5 primeiros itens de cada slot, com rank e fonte), os itens novos em `data/items.json` e a data em
   `tools/guides/synced.json`. Use `--check` antes para ver o que muda. Um item que já estava mantém a fonte salva.
