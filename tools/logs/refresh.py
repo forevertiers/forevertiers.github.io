@@ -57,6 +57,11 @@ def norm(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())
 
 
+def note(kind, msg):
+    """Print, and on GitHub Actions also show it on the run's public page as an annotation."""
+    print(('::%s::' % kind if os.environ.get('GITHUB_ACTIONS') else '') + msg)
+
+
 def roles():
     js = (ROOT / 'assets/js/specs.js').read_text(encoding='utf-8')
     return dict(re.findall(r"\{ id: '([a-z-]+)', cls: '[a-z]+', role: '([a-z]+)'", js))
@@ -155,10 +160,14 @@ def main():
     a = ap.parse_args()
     cid, sec = os.environ.get('WCL_CLIENT_ID'), os.environ.get('WCL_CLIENT_SECRET')
     if not cid or not sec:
-        print('WCL_CLIENT_ID / WCL_CLIENT_SECRET not set: nothing to do')
+        note('warning', 'WCL_CLIENT_ID / WCL_CLIENT_SECRET not set: nothing to do')
         return 0
     api = API(cid, sec)
-    api.login()
+    try:
+        api.login()
+    except Exception as e:  # noqa: BLE001
+        note('error', 'Warcraft Logs login failed: check the secrets WCL_CLIENT_ID (the full id, with dashes) and WCL_CLIENT_SECRET. %s' % str(e)[:200])
+        return 1
     raids = json.load(open(ROOT / 'data/raids.json', encoding='utf-8'))['raids']
     want = {norm(re.sub(r'^the ', '', r['name'], flags=re.I)) for r in raids}
     zs = zones(api, want)
@@ -183,7 +192,7 @@ def main():
         out = api.raw('{ worldData { encounter(id: %d) { %s } } }' % (e['id'], ' '.join(fields)))
         errs = out.get('errors') or []
         if any('points' in (x.get('message') or '') for x in errs):
-            print('API points used up after %d bosses: the rest keep their last numbers' % done)
+            note('notice', 'Logged in. API points used up after %d bosses: the rest keep their last numbers' % done)
             break
         if errs:
             raise RuntimeError('%s: %s' % (e['name'], json.dumps(errs)[:500]))
@@ -200,7 +209,7 @@ def main():
         done += 1
         print('%-28s %-30s %d specs with parses' % (z['name'], e['name'], sum(1 for s in per if eid in per[s])))
     if not done:
-        print('no boss read (API points used up): data/logs.json left as it is')
+        note('notice', 'Logged in, but no boss read (API points used up): data/logs.json left as it is')
         return 0
     specs = {}
     for sid, bosses in per.items():
@@ -223,6 +232,7 @@ def main():
         print('no spec has enough parses yet: data/logs.json left as it is')
         return 0
     json.dump(data, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    note('notice', 'Logged in: %d bosses read, %d specs with numbers' % (done, len(specs)))
     print('wrote', OUT)
     return 0
 
