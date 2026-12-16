@@ -168,4 +168,6 @@ BUILDS = [
          talents='005005031330011531-335020030301'),  # DiscTalents in priest/healer/presets.ts: the build file carries none
     dict(id='priest-holy', wh=('priest-holy', 0), spec='priest-holy', name='Holy', role='healer', testing=True, src='buildjson', sim='healer_priest', dir='priest/healer', file='builds/holy_testing.build.json', gear='gear_sets/preraid.gear.json',
          talents='00500502103-33505003030121531'),  # HolyTalents in priest/healer/presets.ts
+    dict(id='paladin-holy', wh=('paladin-holy', 0), spec='paladin-holy', name='Holy', role='healer', testing=True, src='buildjson', sim='holy_paladin', dir='paladin/holy', file='builds/holy_testing.build.json', gear='gear_sets/default.gear.json',
+         talents='55320015022101251-503020005001'),  # HolyTalents in paladin/holy/presets.ts
 ]
