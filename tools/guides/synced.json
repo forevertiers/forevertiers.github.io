@@ -3,7 +3,7 @@
   "tier": "2026-12-13",
   "bis": {
     "default": "2026-12-09",
-    "warrior-arms": "2026-12-13",
+    "warrior-arms": "2026-12-16",
     "paladin-retribution": "2026-12-13",
     "hunter-marksmanship": "2026-12-13",
     "hunter-survival": "2026-12-13",
@@ -11,20 +11,20 @@
     "shaman-elemental": "2026-12-14",
     "priest-shadow": "2026-12-11",
     "shaman-enhancement": "2026-12-12",
-    "mage-arcane": "2026-12-15",
+    "mage-arcane": "2026-12-16",
     "mage-frost": "2026-12-15",
     "mage-fire": "2026-12-11",
-    "warlock-affliction": "2026-12-15",
+    "warlock-affliction": "2026-12-16",
     "druid-balance": "2026-12-15",
     "druid-feral-tank": "2026-12-15",
     "druid-feral-dps": "2026-12-14",
-    "druid-restoration": "2026-12-15",
+    "druid-restoration": "2026-12-16",
     "hunter-beast-mastery": "2026-12-13",
-    "paladin-holy": "2026-12-13",
-    "warrior-protection": "2026-12-15",
+    "paladin-holy": "2026-12-16",
+    "warrior-protection": "2026-12-16",
     "paladin-protection": "2026-12-15",
     "priest-discipline": "2026-12-15",
-    "warlock-destruction": "2026-12-15",
-    "warrior-fury": "2026-12-15"
+    "warlock-destruction": "2026-12-16",
+    "warrior-fury": "2026-12-16"
   }
 }
