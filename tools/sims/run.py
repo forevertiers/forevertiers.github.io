@@ -44,7 +44,22 @@ def mini(sim, cons):
         os.unlink(f.name)
 
 
+def moved(path):
+    """A preset WoWSims moved: gear_sets/x.gear.json may now be gear_sets/x/x_preraid.gear.json (v1.0.81 did it to
+    the Rogue gear). Only the pre-raid file is taken, never a BiS one; anything else stays missing."""
+    if os.path.exists(path):
+        return path
+    d, f = os.path.split(path)
+    stem, ext = f.split('.', 1)
+    for c in (os.path.join(d, stem, '%s_preraid.%s' % (stem, ext)), os.path.join(os.path.dirname(d), '%s_preraid.%s' % (stem, ext))):
+        if os.path.exists(c):
+            print('note: %s moved to %s' % (path, c), flush=True)
+            return c
+    return path
+
+
 def load(path):
+    path = moved(path)
     if path.endswith('.json'):
         return json.load(open(path, encoding='utf-8'))
     return parse_siml(path)
