@@ -1,6 +1,6 @@
 {
  "source": "Wowhead",
- "checked": "2026-12-16",
+ "checked": "2026-12-18",
  "specs": {
   "warrior-fury": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/stat-priority-pve-dps",
@@ -84,7 +84,7 @@
   },
   "hunter-marksmanship": {
    "url": "https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/stat-priority-pve-dps",
-   "updated": "2026-12-04",
+   "updated": "2026-12-17",
    "speculative": false,
    "lists": [
     {
@@ -536,7 +536,7 @@
   },
   "hunter-survival": {
    "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/stat-priority-pve-dps",
-   "updated": "2026-12-08",
+   "updated": "2026-12-17",
    "speculative": false,
    "lists": [
     {
