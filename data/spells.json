@@ -2127,6 +2127,11 @@
 "ic": "ability_trueshot",
 "pt": "Aura de Tiro Certeiro"
 },
+"spell:1307288": {
+"en": "Soulrip",
+"ic": "inv_staff_2h_raidhyjalc60_d_01",
+"pt": "Rasgo na Alma"
+},
 "spell:1308131": {
 "en": "Prism of Duality",
 "ic": "ability_druid_eclipse",
