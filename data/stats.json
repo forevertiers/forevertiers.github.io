@@ -1,10 +1,10 @@
 {
  "source": "Wowhead",
- "checked": "2026-12-18",
+ "checked": "2026-12-20",
  "specs": {
   "warrior-fury": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/stat-priority-pve-dps",
-   "updated": "2026-12-10",
+   "updated": "2026-12-19",
    "speculative": false,
    "lists": [
     {
@@ -536,7 +536,7 @@
   },
   "hunter-survival": {
    "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/stat-priority-pve-dps",
-   "updated": "2026-12-17",
+   "updated": "2026-12-19",
    "speculative": false,
    "lists": [
     {
@@ -1053,8 +1053,8 @@
   },
   "priest-discipline": {
    "url": "https://www.wowhead.com/forever/guide/classes/priest/discipline/stat-priority-pve-healer",
-   "updated": "2026-10-30",
-   "speculative": true,
+   "updated": "2026-12-20",
+   "speculative": false,
    "lists": [
     {
      "h": null,
