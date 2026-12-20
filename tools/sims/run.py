@@ -148,13 +148,20 @@ def environment(sources):
     return env
 
 
-def run_one(b, env, encounter):
+def run_one(b, env, encounter, gear=None, iterations=None, seed=None, brief=False):
+    """Sim one build. gear replaces its equipment (a list of {id, enchant}); seed fixes the random numbers, so two
+    gear sets simmed with one seed differ by the gear alone; brief returns just the role's number."""
     p, _ = player_of(b)
     p = copy.deepcopy(p)
+    if gear is not None:
+        p['equipment'] = {'items': copy.deepcopy(gear)}
     p['buffs'] = env['buffs']
     role = b.get('role', 'dps')
     enc = copy.deepcopy(encounter)
-    setup = {'settings': {'iterations': A.iterations}, 'raidBuffs': env['raidBuffs'], 'partyBuffs': env['partyBuffs'],
+    settings = {'iterations': iterations or A.iterations}
+    if seed:
+        settings['fixedRngSeed'] = str(seed)
+    setup = {'settings': settings, 'raidBuffs': env['raidBuffs'], 'partyBuffs': env['partyBuffs'],
              'debuffs': env['debuffs'], 'player': p, 'encounter': enc}
     if role == 'tank':
         setup['tanks'] = [{'type': 'Player'}]
@@ -173,6 +180,9 @@ def run_one(b, env, encounter):
     if out.get('error'):
         raise RuntimeError(str(out['error'])[:4000])
     pm = out['raidMetrics']['parties'][0]['players'][0]
+    if brief:
+        k = {'dps': 'dps', 'healer': 'hps', 'tank': 'dtps'}[role]
+        return round(pm.get(k, {}).get('avg', 0) or 0, 2), round(pm.get(k, {}).get('stdev', 0) or 0, 2)
     avg = lambda k: round(pm.get(k, {}).get('avg', 0) or 0, 1)  # noqa: E731
     total = 0
     acts = {}

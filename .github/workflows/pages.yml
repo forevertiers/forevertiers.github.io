@@ -7,7 +7,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ['Update sim numbers', 'Update raid logs']
+    workflows: ['Update sim numbers', 'Update raid logs', 'Update sim gear']
     types: [completed]
 
 permissions:

@@ -176,6 +176,29 @@ Rodar localmente (com o `wowsimcli` baixado dos releases e a pasta `ui/specs` da
 python tools/sims/run.py --cli caminho/wowsimcli --specs caminho/wowsims/ui/specs --version v1.0.36
 ```
 
+## Equipamento e consumíveis pelo simulador
+
+`tools/sims/gear.py` escolhe, com o WoWSims Forever, o melhor equipamento de cada build (inclusive as variações de spec)
+e grava `data/gear.json`. A página da spec mostra isso na seção "Melhor equipamento e consumíveis", com abas:
+
+- **Pré-BiS**: o melhor conjunto pronto do WoWSims sem item de raide, melhorado slot a slot com os itens do pré-BiS do
+  Wowhead que não caem em raide (cada item é simulado no slot; fica o que aumenta o número).
+- **Uma aba por raide**: partindo do pré-BiS, cada item daquela raide que a spec pode usar (`data/raids.json`) é simulado;
+  ficam os melhores de cada slot, e embaixo aparecem outras peças da raide que também melhoram, com o ganho.
+- **BiS**: o melhor possível, partindo do melhor conjunto de raide do WoWSims e testando os itens de todas as raides.
+- **Consumíveis**: frasco, elixires, comida, poções, óleos/venenos e explosivos que o WoWSims usa para a build.
+
+Todos os testes de uma build usam a mesma semente aleatória, então a diferença entre dois itens vem só do item. Cada
+troca mantém o encantamento do slot; tanques são medidos pelo dano recebido (menor é melhor).
+
+O robô `.github/workflows/update-gear.yml` roda depois de cada atualização dos números e uma vez por dia, mas só simula
+quando a versão do WoWSims ou uma das entradas (loot das raides, pré-BiS, builds, o script) mudou. Ele divide as builds
+em 4 partes que rodam ao mesmo tempo e junta tudo no fim. Para rodar à mão:
+
+```
+python tools/sims/gear.py --cli CAMINHO/wowsimcli --specs CAMINHO/wowsims/ui/specs --version v1.0.83 --only warrior-fury
+```
+
 ## Specs sem simulação
 
 Resto Druid, Resto Shaman e Holy Paladin aparecem como "sem sim", porque no WoWSims Forever elas são só planejador de

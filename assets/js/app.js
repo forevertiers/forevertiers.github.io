@@ -38,12 +38,12 @@
   async function loadData() {
     if (state.bis) return;
     const opt = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const [bis, items, sims, spells, talents, pvp, tbuilds, stats, enchants, raids, logs] = await Promise.all([
+    const [bis, items, sims, spells, talents, pvp, tbuilds, stats, enchants, raids, logs, gear] = await Promise.all([
       fetch('data/bis.json').then(r => r.json()),
       fetch('data/items.json').then(r => r.json()),
-      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json'), opt('data/enchants.json'), opt('data/raids.json'), opt('data/logs.json')
+      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json'), opt('data/enchants.json'), opt('data/raids.json'), opt('data/logs.json'), opt('data/gear.json')
     ]);
-    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats; state.enchants = enchants; state.raids = raids; state.logs = logs;
+    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats; state.enchants = enchants; state.raids = raids; state.logs = logs; state.gear = gear;
     rateSpecs();
   }
 
@@ -571,6 +571,79 @@
     </div>`;
   }
 
+  /* ---------------- sim gear ----------------
+     data/gear.json (tools/sims/gear.py): per build, the best pre-raid gear, the best gear with each raid's items and the
+     best possible gear, all chosen by the WoWSims sim, plus the consumables the build is simmed with. */
+  const SG_SLOT = (n, cls) => n.startsWith('ring') ? 'rings' : n.startsWith('trinket') ? 'trinkets'
+    : n === 'ranged' && ['paladin', 'druid', 'shaman'].includes(cls) ? 'relic' : n;
+  const CONS = [['flaskId', 'c_flask'], ['elixirIds', 'c_elixir'], ['foodId', 'c_food'], ['resourcePotId', 'c_pot'],
+    ['offensivePotId', 'c_opot'], ['defensivePotId', 'c_dpot'], ['conjuredId', 'c_conj'], ['mhImbueId', 'c_mh'],
+    ['ohImbueId', 'c_oh'], ['explosiveId', 'c_expl'], ['extraIds', 'c_extra']];
+  function simGearSection(s, focusId) {
+    const G = state.gear;
+    const head = `<div class="gear-head"><div><span class="over">${t('sg_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('sg_title')}</h2></div></div>`;
+    const builds = G ? Object.values(G.builds).filter(b => b.spec === s.id) : [];
+    if (!builds.length) return `<section class="wrap simgear" id="simgear">${head}<div class="nosim-box"><b>${t('sg_none_t')}</b><p>${t('sg_none_p')}</p></div></section>`;
+    const pick = state.sgPick || {};
+    const best = simBest(s.id, !!s.exp);
+    const b = builds.find(x => x.id === pick.build) || builds.find(x => x.id === focusId) || builds.find(x => best && x.id === best.id) || builds[0];
+    const raids = (state.raids && state.raids.raids) || [];
+    const tabs = [['pre', t('sg_pre')], ...raids.filter(r => b.raids[r.id]).map(r => ['raid:' + r.id, r.name]), ['bis', 'BiS'], ['cons', t('sg_cons')]];
+    const tab = tabs.some(x => x[0] === pick.tab) ? pick.tab : 'pre';
+    const u = t('u_' + METRIC[b.role]);
+    const loc = state.lang === 'pt' ? 'pt-BR' : 'en-US';
+    const n1 = (v) => v == null ? '—' : v.toLocaleString(loc, { maximumFractionDigits: 0 });
+    const sgn = (g) => (b.lowerBetter ? '−' : '+') + g.toLocaleString(loc, { maximumFractionDigits: 1 });
+    const RI = state.raids ? state.raids.items : {};
+    const itemRow = (id, extra = '') => {
+      const it = state.items[id] || missing(id);
+      const r = RI[id] && raids.find(x => x.id === RI[id][0]);
+      const where = r ? `${esc(r.bosses[RI[id][1]] === 'Trash Drops' ? t('raid_trash') : r.bosses[RI[id][1]])} · ${esc(r.name)}` : '';
+      return `<div class="item" style="--qc:${qc(it.q)}"><span class="iic"><img src="${ICON(it.ic, 'large')}" alt="" loading="lazy"></span>
+        <div><a class="nm" href="${itemUrl(id)}" target="_blank" rel="noopener">${esc(itemName(it))}</a>${where ? `<div class="where">${where}</div>` : ''}${extra}</div></div>`;
+    };
+    const grid = (part, ups) => {
+      const before = part === b.pre ? null : b.pre.gear;
+      return `<div class="gear">${part.gear.map((x, i) => {
+        if (!x[0]) return '';
+        const name = G.slots[i];
+        const changed = before && before[i][0] !== x[0];
+        const alts = (ups && ups[name] || []).filter(c => c.id !== x[0]).slice(0, 3);
+        return `<div class="slot${changed ? ' up' : ''}"><div class="slot-top">
+          <div class="slot-name"><span>${esc(t('slots.' + SG_SLOT(name, s.cls)))}</span>${changed ? `<span class="rk bis">${t('sg_new')}</span>` : ''}</div>
+          ${itemRow(x[0])}</div>${alts.length ? `<ul class="rl sg-alts">${alts.map(c => {
+            const it = state.items[c.id] || missing(c.id);
+            return `<li style="--qc:${qc(it.q)}"><span class="iic"><img src="${ICON(it.ic, 'medium')}" alt="" loading="lazy"></span><div><a href="${itemUrl(c.id)}" target="_blank" rel="noopener">${esc(itemName(it))}</a></div><span class="il">${sgn(c.gain)} ${u}</span></li>`;
+          }).join('')}</ul>` : ''}</div>`;
+      }).join('')}</div>`;
+    };
+    let body;
+    if (tab === 'cons') {
+      const c = b.consumables || {};
+      body = `<div class="gear">${CONS.filter(([k]) => c[k] && (!Array.isArray(c[k]) || c[k].length)).map(([k, lab]) => `<div class="slot"><div class="slot-top">
+        <div class="slot-name"><span>${t(lab)}</span></div>${[].concat(c[k]).map(id => itemRow(id)).join('')}</div></div>`).join('')}</div>
+        <p class="sim-note">${t('sg_cons_note')}</p>`;
+    } else {
+      const part = tab === 'pre' ? b.pre : tab === 'bis' ? b.bis : b.raids[tab.slice(5)];
+      const rname = tab.startsWith('raid:') ? (raids.find(r => r.id === tab.slice(5)) || {}).name : '';
+      const note = tab === 'pre' ? t('sg_pre_note').replace('{set}', esc(b.pre.from)).replace('{a}', n1(b.pre.base))
+        : tab === 'bis' ? t('sg_bis_note').replace('{set}', esc(b.bis.from === 'pre' ? t('sg_pre') : (raids.find(r => r.id === b.bis.from) || {}).name || b.bis.from)).replace('{a}', n1(b.bis.base))
+          : t('sg_raid_note').replace('{raid}', esc(rname)).replace('{a}', n1(part.base));
+      body = `<div class="sg-val"><b>${n1(part.value)}</b><em>${u}</em><span>${note}${b.lowerBetter ? ' ' + t('sg_tank') : ''}</span></div>
+        ${grid(part, tab === 'pre' ? null : part.upgrades)}`;
+    }
+    const sets = b.sets.filter(x => x.value != null).sort((x, y) => (b.lowerBetter ? x.value - y.value : y.value - x.value));
+    const when = new Date(G.generated).toLocaleDateString(loc, { day: '2-digit', month: 'short', year: 'numeric' });
+    return `<section class="wrap simgear" id="simgear">${head}
+      ${builds.length > 1 ? `<div class="sg-builds">${builds.map(x => `<button data-sg-build="${x.id}" class="${x.id === b.id ? 'on' : ''}">${esc(x.name)}</button>`).join('')}</div>` : ''}
+      <div class="tabs sg-tabs">${tabs.map(([k, l]) => `<button data-sg-tab="${k}" class="${k === tab ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
+      ${body}
+      ${tab === 'cons' ? '' : `<details class="sg-sets"><summary>${t('sg_sets')} (${sets.length})</summary><ul>${sets.map(x => `<li><span>${esc(x.name)}${x.raid ? ` <i class="tag">${t('sg_raidset')}</i>` : ''}</span><b>${n1(x.value)} ${u}</b></li>`).join('')}</ul></details>`}
+      <p class="sim-note">${svg('clock')} ${t('sg_note').replace('{v}', esc(G.sim)).replace('{n}', fmtN(G.iterations)).replace('{when}', when)}
+        <a class="link-ac" href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever ${svg('ext')}</a></p>
+    </section>`;
+  }
+
   function numbersSection(s, focusId) {
     const sims = state.sims;
     const role = s.role, m = METRIC[role];
@@ -895,6 +968,8 @@
 
     ${talentsSection(s, focus)}
 
+    ${simGearSection(s, focus)}
+
     <section class="wrap" style="padding-bottom:96px">
       <div class="gear-head">
         <div><span class="over">${t('gear_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('gear_title')}</h2></div>
@@ -923,6 +998,19 @@
       gt.closest('section').querySelectorAll(':scope > div[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== btn.dataset.pane; });
       refreshTooltips();
     };
+
+    state.sgPick = null;
+    state.sgSpec = [s, focus];
+    if (!state.sgBound) {  // one listener for the page's lifetime; the section re-renders itself on a build or tab click
+      state.sgBound = true;
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('#simgear [data-sg-build], #simgear [data-sg-tab]');
+        if (!btn) return;
+        state.sgPick = Object.assign({}, state.sgPick, btn.dataset.sgBuild ? { build: btn.dataset.sgBuild } : { tab: btn.dataset.sgTab });
+        document.getElementById('simgear').outerHTML = simGearSection(...state.sgSpec);
+        refreshTooltips();
+      });
+    }
 
     const ei = document.getElementById('emblem-in');
     if (ei && !reduced()) {

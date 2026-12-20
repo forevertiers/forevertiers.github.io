@@ -680,3 +680,20 @@ footer { background: var(--bg-2); margin-top: 0; padding: 48px 0 28px; font-size
 .logs-b li em { grid-column: 1 / -1; font-style: normal; color: var(--muted); font-size: 12px; }
 .logs-b li.few { opacity: .45; }
 @media (max-width: 760px) { .logs { grid-template-columns: 1fr; } }
+
+/* sim gear (data/gear.json) on the spec page */
+.simgear { padding-bottom: 40px; }
+.sg-builds { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.sg-builds button { background: transparent; border: 1px solid var(--line-2); color: #bbb; padding: 7px 12px; font: 600 13px/1 var(--f-head); letter-spacing: .04em; cursor: pointer; }
+.sg-builds button.on { border-color: var(--ac); color: #fff; }
+.sg-tabs { margin: 0 0 22px; flex-wrap: wrap; }
+.sg-val { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.sg-val b { font: 700 40px/1 var(--f-head); }
+.sg-val em { font-style: normal; color: var(--muted); }
+.sg-val span { flex-basis: 100%; color: #9a9a9a; max-width: 860px; }
+.simgear .slot.up { box-shadow: inset 3px 0 0 var(--t-S); }
+.simgear .sg-alts { padding-top: 4px; }
+.sg-sets { margin-top: 22px; color: #aaa; }
+.sg-sets summary { cursor: pointer; font: 600 13px/1.4 var(--f-head); letter-spacing: .06em; text-transform: uppercase; }
+.sg-sets ul { list-style: none; padding: 10px 0 0; margin: 0; display: grid; gap: 6px; max-width: 560px; }
+.sg-sets li { display: flex; justify-content: space-between; gap: 12px; }
