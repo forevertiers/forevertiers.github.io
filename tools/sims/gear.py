@@ -271,7 +271,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cli')
     ap.add_argument('--specs')
-    ap.add_argument('--version', required=True)
+    ap.add_argument('--version')
     ap.add_argument('--iterations', type=int, default=1000)
     ap.add_argument('--jobs', type=int, default=os.cpu_count() or 2)
     ap.add_argument('--only')
@@ -286,6 +286,8 @@ def main():
         return 0
     if A.merge:
         return merge(A.merge)
+    if not A.version or (not A.needed and not (A.cli and A.specs)):
+        ap.error('--version is needed, and --cli and --specs to sim')
     R.A = argparse.Namespace(cli=A.cli, specs=A.specs, iterations=A.iterations, jobs=A.jobs, only=None, version=A.version)
     sources, enc = [], None
     for b in R.BUILDS:
