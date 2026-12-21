@@ -208,6 +208,9 @@ equipamento da seção "Melhor equipamento e consumíveis":
   classes) e as abas Pré-BiS, uma por raide, BiS e Consumíveis. Cada slot mostra o item, de onde vem (chefe e raide,
   missão, profissão, reputação), se já está equipado ou na bolsa, e o ganho no simulador; o tooltip da linha lista outras
   peças que também melhoram. Shift+clique põe o link do item no chat.
+- Botão no minimapa com o ícone do site (`addon/ForeverTiers/icon.tga`, feito do logo por `tools/addon/make_icon.py`,
+  sem o fundo preto): clique abre a janela, botão direito troca a build, arrastar move o botão; `/ftiers minimap` esconde
+  ou mostra.
 - O tooltip de qualquer item diz para que ele serve na build escolhida (pré-BiS, melhor em tal raide, +X DPS em tal raide,
   BiS, consumível).
 

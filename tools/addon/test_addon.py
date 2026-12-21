@@ -57,6 +57,12 @@ function CreateFrame(kind, name, parent, template)
 	return f
 end
 UIParent = widget("UIParent")
+Minimap = widget("Minimap")
+function Minimap:GetCenter() return 1000, 600 end
+function Minimap:GetEffectiveScale() return 1 end
+function Minimap:GetWidth() return 140 end
+function GetCursorPosition() return 900, 700 end
+function GetMinimapShape() return "ROUND" end
 LOCALE = LOCALE or "enUS"
 function GetLocale() return LOCALE end
 EQUIPPED = {}
@@ -222,6 +228,21 @@ def run(addon, locale):
 		fire("PLAYER_EQUIPMENT_CHANGED")
 		fire("BAG_UPDATE_DELAYED")
 		SlashCmdList.FOREVERTIERS("help")
+		-- minimap button: hover, left and right click, drag, hide and show
+		local mm
+		for _, f in ipairs(FRAMES) do if f._name == "Button:ForeverTiersMinimapButton" then mm = f end end
+		assert(mm, "no minimap button")
+		mm._scripts.OnEnter(mm)
+		mm._scripts.OnClick(mm, "LeftButton")
+		mm._scripts.OnClick(mm, "RightButton")
+		mm._scripts.OnDragStart(mm)
+		mm._scripts.OnUpdate(mm)
+		mm._scripts.OnDragStop(mm)
+		assert(math.abs(ForeverTiersDB.minimap.angle - 135) < 0.01, "drag angle " .. tostring(ForeverTiersDB.minimap.angle))
+		SlashCmdList.FOREVERTIERS("minimap")
+		assert(ForeverTiersDB.minimap.hide == true and not mm:IsShown(), "minimap hide")
+		SlashCmdList.FOREVERTIERS("minimap")
+		assert(ForeverTiersDB.minimap.hide == false and mm:IsShown(), "minimap show")
 		ForeverTiers_OnCompartmentClick()
 		ForeverTiers_OnCompartmentClick()
 		return n, rowsSeen, #TT_LINES, #LINKS, #PENDING

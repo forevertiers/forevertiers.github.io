@@ -29,7 +29,8 @@ local L = {
 	tt_bis = "BiS",
 	tt_cons = "consumable",
 	hint = "Pick your build at the top of the window. /ftiers opens it.",
-	help = "/ftiers: open or close the window.",
+	help = "/ftiers: open or close the window. /ftiers minimap: hide or show the minimap button.",
+	mm_hint = "Click: open. Right-click: change build. Drag: move.",
 	cons = {
 		flaskId = "Flask", elixirIds = "Elixirs", foodId = "Food", resourcePotId = "Mana / rage potion",
 		offensivePotId = "Offensive potion", defensivePotId = "Defensive potion", conjuredId = "Rune / stone",
@@ -68,7 +69,8 @@ if GetLocale() == "ptBR" then
 	L.tt_gain = "%s %s em %s"
 	L.tt_cons = "consumível"
 	L.hint = "Escolha sua build no topo da janela. /ftiers abre a janela."
-	L.help = "/ftiers: abre ou fecha a janela."
+	L.help = "/ftiers: abre ou fecha a janela. /ftiers minimap: esconde ou mostra o botão do minimapa."
+	L.mm_hint = "Clique: abre. Botão direito: troca a build. Arraste: move."
 	L.cons = {
 		flaskId = "Frasco", elixirIds = "Elixires", foodId = "Comida", resourcePotId = "Poção de mana / fúria",
 		offensivePotId = "Poção ofensiva", defensivePotId = "Poção defensiva", conjuredId = "Runa / pedra",

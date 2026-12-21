@@ -108,6 +108,9 @@ def main():
     os.makedirs(dest)
     version = d['generated'][:10].replace('-', '.')
     for f in os.listdir(SRC):
+        if not f.endswith(('.lua', '.toc')):
+            shutil.copy(os.path.join(SRC, f), os.path.join(dest, f))  # the icon
+            continue
         text = open(os.path.join(SRC, f), encoding='utf-8').read()
         if f.endswith('.toc'):
             text = text.replace('@VERSION@', version)

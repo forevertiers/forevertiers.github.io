@@ -35,6 +35,14 @@ local function fmt(v)
 	return BreakUpLargeNumbers and BreakUpLargeNumbers(math.floor(v + 0.5)) or tostring(math.floor(v + 0.5))
 end
 
+-- a gain: one decimal below 10, so a small upgrade does not read "+0"
+local function fmtGain(v)
+	if v and v < 10 then
+		return string.format("%.1f", v)
+	end
+	return fmt(v)
+end
+
 local function raidName(id)
 	for _, r in ipairs(D.raids) do
 		if r.id == id then
@@ -190,7 +198,7 @@ local function indexBuild()
 			end
 			for _, ups in pairs(p.up or {}) do
 				for _, c in ipairs(ups) do
-					add(c[1], L.tt_gain:format((b.lower and "-" or "+") .. fmt(c[2]), unit, r.name))
+					add(c[1], L.tt_gain:format((b.lower and "-" or "+") .. fmtGain(c[2]), unit, r.name))
 				end
 			end
 		end
@@ -288,7 +296,7 @@ local function rowEnter(row)
 		GameTooltip:AddLine(L.also, 1, 0.82, 0)
 		for _, c in ipairs(row.alts) do
 			local name, _, _, color = itemInfo(c[1])
-			GameTooltip:AddDoubleLine("|c" .. color .. name .. "|r", row.sign .. fmt(c[2]) .. " " .. row.unit, 1, 1, 1, 0.2, 1, 0.2)
+			GameTooltip:AddDoubleLine("|c" .. color .. name .. "|r", row.sign .. fmtGain(c[2]) .. " " .. row.unit, 1, 1, 1, 0.2, 1, 0.2)
 		end
 	end
 	GameTooltip:Show()
@@ -529,7 +537,7 @@ function ns.Refresh()
 						if c[1] ~= itemID then
 							alts[#alts + 1] = c
 						else
-							status = status .. "  |cff33ff33" .. (b.lower and "-" or "+") .. fmt(c[2]) .. "|r"
+							status = status .. "  |cff33ff33" .. (b.lower and "-" or "+") .. fmtGain(c[2]) .. "|r"
 						end
 					end
 				end
@@ -550,6 +558,83 @@ function ns.Toggle()
 end
 
 ---------------------------------------------------------------------------------------------------------------------
+-- Minimap button: click opens the window, drag moves it around the minimap; /ftiers minimap hides or shows it.
+
+local ICON = "Interface\\AddOns\\ForeverTiers\\icon"
+local minimapButton
+
+local function placeMinimapButton()
+	local angle = math.rad(db.minimap.angle or 220)
+	local x, y = math.cos(angle), math.sin(angle)
+	local r = (Minimap:GetWidth() / 2) + 10
+	if GetMinimapShape and GetMinimapShape() == "SQUARE" then
+		-- on a square minimap, push the button out to the edge
+		x = math.max(-1, math.min(1, x * 1.42))
+		y = math.max(-1, math.min(1, y * 1.42))
+	end
+	minimapButton:ClearAllPoints()
+	minimapButton:SetPoint("CENTER", Minimap, "CENTER", x * r, y * r)
+end
+
+local function dragMinimapButton()
+	local mx, my = Minimap:GetCenter()
+	local cx, cy = GetCursorPosition()
+	local scale = Minimap:GetEffectiveScale()
+	db.minimap.angle = math.deg(math.atan2(cy / scale - my, cx / scale - mx))
+	placeMinimapButton()
+end
+
+local function createMinimapButton()
+	local b = CreateFrame("Button", "ForeverTiersMinimapButton", Minimap)
+	b:SetSize(31, 31)
+	b:SetFrameStrata("MEDIUM")
+	b:SetFrameLevel(8)
+	b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+	b:RegisterForDrag("LeftButton")
+	b:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+	local bg = b:CreateTexture(nil, "BACKGROUND")
+	bg:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
+	bg:SetSize(22, 22)
+	bg:SetPoint("CENTER")
+	local icon = b:CreateTexture(nil, "ARTWORK")
+	icon:SetTexture(ICON)
+	icon:SetSize(21, 21)
+	icon:SetPoint("CENTER", 0, 1)
+	local border = b:CreateTexture(nil, "OVERLAY")
+	border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+	border:SetSize(53, 53)
+	border:SetPoint("TOPLEFT")
+	b:SetScript("OnClick", function(self, button)
+		if button == "RightButton" then
+			if not frame then
+				createFrame()
+			end
+			openBuildMenu(self)
+		else
+			ns.Toggle()
+		end
+	end)
+	b:SetScript("OnDragStart", function(self)
+		self:SetScript("OnUpdate", dragMinimapButton)
+	end)
+	b:SetScript("OnDragStop", function(self)
+		self:SetScript("OnUpdate", nil)
+	end)
+	b:SetScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+		GameTooltip:AddLine(L.title)
+		local id = currentBuild()
+		GameTooltip:AddLine(buildLabel(id), 1, 1, 1)
+		GameTooltip:AddLine(L.mm_hint, 0.7, 0.7, 0.7, true)
+		GameTooltip:Show()
+	end)
+	b:SetScript("OnLeave", GameTooltip_Hide)
+	minimapButton = b
+	placeMinimapButton()
+	b:SetShown(not db.minimap.hide)
+end
+
+---------------------------------------------------------------------------------------------------------------------
 -- Events
 
 local events = {}
@@ -565,6 +650,9 @@ function events.ADDON_LOADED(name)
 	db.version = 1
 	if type(db.chars) ~= "table" then
 		db.chars = {}
+	end
+	if type(db.minimap) ~= "table" then
+		db.minimap = { angle = 220, hide = false }
 	end
 	ns.frame:UnregisterEvent("ADDON_LOADED")
 end
@@ -583,6 +671,7 @@ function events.PLAYER_LOGIN()
 		char.build = nil -- a build the data no longer has
 	end
 	indexBuild()
+	createMinimapButton()
 	if TooltipDataProcessor and Enum.TooltipDataType then
 		TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, onTooltip)
 	end
@@ -607,6 +696,11 @@ end
 SLASH_FOREVERTIERS1 = "/ftiers"
 SLASH_FOREVERTIERS2 = "/forevertiers"
 SlashCmdList.FOREVERTIERS = function(msg)
+	if msg and msg:lower():match("minimap") then
+		db.minimap.hide = not db.minimap.hide
+		minimapButton:SetShown(not db.minimap.hide)
+		return
+	end
 	if msg and msg:lower():match("help") then
 		Print(L.help)
 		return

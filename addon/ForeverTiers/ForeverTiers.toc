@@ -5,7 +5,7 @@
 ## Author: Forever Tiers
 ## Version: @VERSION@
 ## Category: Inventory
-## IconTexture: Interface\Icons\INV_Chest_Plate16
+## IconTexture: Interface\AddOns\ForeverTiers\icon
 ## SavedVariables: ForeverTiersDB
 ## AddonCompartmentFunc: ForeverTiers_OnCompartmentClick
 ## X-Website: https://forevertiers.github.io
