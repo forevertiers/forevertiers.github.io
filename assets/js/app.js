@@ -187,6 +187,7 @@
         <div class="hero-cta reveal" style="--d:.18s">
           <a class="btn btn-ac" href="#tierlist">${t('cta_tiers')} ${svg('arrow')}</a>
           <a class="btn btn-ghost" href="#method">${t('cta_method')}</a>
+          <a class="btn btn-ghost" href="ForeverTiers.zip" download title="${esc(t('addon_hint'))}">${t('addon_cta')}</a>
         </div>
         <p class="fan-note">${t('fan_note')}</p>
       </div>
@@ -571,14 +572,45 @@
     </div>`;
   }
 
+  // Wowhead's pre-BiS list and raid loot, shown only for a spec the sim cannot gear (no WoWSims sim for it).
+  const hasSimGear = (s) => !!(state.gear && Object.values(state.gear.builds).some(b => b.spec === s.id));
+  function wowheadGear(s) {
+    const b = state.bis[s.id];
+    return `
+    <section class="wrap" style="padding-bottom:96px">
+      <div class="gear-head">
+        <div><span class="over">${t('gear_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('gear_title')}</h2></div>
+        <div class="tabs" id="gear-tabs"><button class="on" data-pane="pre">${t('tab_pre')}</button><button data-pane="raid">${t('tab_raid')}</button></div>
+      </div>
+      <p class="sim-note">${t('wh_only')}</p>
+      <div data-pane="pre">
+      <div class="legend">
+        <span><i style="background:var(--t-S)"></i>${t('rk_bis')}</span>
+        <span><i style="background:var(--t-A)"></i>${t('rk_great')}</span>
+        <span><i style="background:var(--t-B)"></i>${t('rk_good')}</span>
+        <span><i style="background:#444"></i>${t('rk_option')}</span>
+      </div>
+      ${b ? `<div class="gear">${b.slots.map(slotCard).join('')}</div>` : `<div class="nosim-box"><b>${t('no_bis_t')}</b><p>${t('no_bis_p')}</p></div>`}
+      ${b ? `<div class="src-line"><a class="link-ac" href="${b.source}" target="_blank" rel="noopener">${t('guide_src')} ${svg('ext')}</a></div>` : ''}
+      </div>
+      <div data-pane="raid" hidden>${raidLoot(s)}</div>
+    </section>
+`;
+  }
+
   /* ---------------- sim gear ----------------
      data/gear.json (tools/sims/gear.py): per build, the best pre-raid gear, the best gear with each raid's items and the
      best possible gear, all chosen by the WoWSims sim, plus the consumables the build is simmed with. */
   const SG_SLOT = (n, cls) => n.startsWith('ring') ? 'rings' : n.startsWith('trinket') ? 'trinkets'
     : n === 'ranged' && ['paladin', 'druid', 'shaman'].includes(cls) ? 'relic' : n;
   const CONS = [['flaskId', 'c_flask'], ['elixirIds', 'c_elixir'], ['foodId', 'c_food'], ['resourcePotId', 'c_pot'],
-    ['offensivePotId', 'c_opot'], ['defensivePotId', 'c_dpot'], ['conjuredId', 'c_conj'], ['mhImbueId', 'c_mh'],
-    ['ohImbueId', 'c_oh'], ['explosiveId', 'c_expl'], ['extraIds', 'c_extra']];
+    ['offensivePotId', 'c_opot'], ['defensivePotId', 'c_dpot'], ['conjuredId', 'c_conj'], ['mhImbueId', 'c_mh'], ['mhWeaponImbueId', 'c_mh'],
+    ['ohImbueId', 'c_oh'], ['ohWeaponImbueId', 'c_oh'], ['swapMhImbueId', 'c_swap'], ['explosiveId', 'c_expl'], ['extraIds', 'c_extra']];
+  // Where a non-raid item comes from, as the Wowhead pre-BiS lists say (this spec's list first, then any other).
+  function bisSource(specId, id) {
+    const find = (sp) => { for (const sl of (state.bis[sp] || {}).slots || []) for (const x of sl.items) if (x.id === id && (x.src || x.zone)) return x; return null; };
+    return find(specId) || Object.keys(state.bis).reduce((f, sp) => f || find(sp), null);
+  }
   function simGearSection(s, focusId) {
     const G = state.gear;
     const head = `<div class="gear-head"><div><span class="over">${t('sg_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('sg_title')}</h2></div></div>`;
@@ -598,7 +630,8 @@
     const itemRow = (id, extra = '') => {
       const it = state.items[id] || missing(id);
       const r = RI[id] && raids.find(x => x.id === RI[id][0]);
-      const where = r ? `${esc(r.bosses[RI[id][1]] === 'Trash Drops' ? t('raid_trash') : r.bosses[RI[id][1]])} · ${esc(r.name)}` : '';
+      const pb = !r && bisSource(s.id, id);
+      const where = r ? `${esc(r.bosses[RI[id][1]] === 'Trash Drops' ? t('raid_trash') : r.bosses[RI[id][1]])} · ${esc(r.name)}` : pb ? srcHtml(pb) : '';
       return `<div class="item" style="--qc:${qc(it.q)}"><span class="iic"><img src="${ICON(it.ic, 'large')}" alt="" loading="lazy"></span>
         <div><a class="nm" href="${itemUrl(id)}" target="_blank" rel="noopener">${esc(itemName(it))}</a>${where ? `<div class="where">${where}</div>` : ''}${extra}</div></div>`;
     };
@@ -639,6 +672,7 @@
       <div class="tabs sg-tabs">${tabs.map(([k, l]) => `<button data-sg-tab="${k}" class="${k === tab ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
       ${body}
       ${tab === 'cons' ? '' : `<details class="sg-sets"><summary>${t('sg_sets')} (${sets.length})</summary><ul>${sets.map(x => `<li><span>${esc(x.name)}${x.raid ? ` <i class="tag">${t('sg_raidset')}</i>` : ''}</span><b>${n1(x.value)} ${u}</b></li>`).join('')}</ul></details>`}
+      <p class="sim-note addon-line"><a class="link-ac" href="ForeverTiers.zip" download>${t('addon_cta')}</a> ${esc(t('addon_hint'))}</p>
       <p class="sim-note">${svg('clock')} ${t('sg_note').replace('{v}', esc(G.sim)).replace('{n}', fmtN(G.iterations)).replace('{when}', when)}
         <a class="link-ac" href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever ${svg('ext')}</a></p>
     </section>`;
@@ -922,7 +956,6 @@
     await loadData();
     state.talPick = null;
     const c = CLASSES[s.cls];
-    const b = state.bis[s.id];
     const crit = t('crit.' + s.role);
     const roman = ['I', 'II', 'III', 'IV', 'V'];
     document.title = `${L(s.name)} ${L(c.name)} · Forever Tiers`;
@@ -970,23 +1003,7 @@
 
     ${simGearSection(s, focus)}
 
-    <section class="wrap" style="padding-bottom:96px">
-      <div class="gear-head">
-        <div><span class="over">${t('gear_kicker')}</span><h2 class="h-lg" style="margin-top:10px">${t('gear_title')}</h2></div>
-        <div class="tabs" id="gear-tabs"><button class="on" data-pane="pre">${t('tab_pre')}</button><button data-pane="raid">${t('tab_raid')}</button></div>
-      </div>
-      <div data-pane="pre">
-      <div class="legend">
-        <span><i style="background:var(--t-S)"></i>${t('rk_bis')}</span>
-        <span><i style="background:var(--t-A)"></i>${t('rk_great')}</span>
-        <span><i style="background:var(--t-B)"></i>${t('rk_good')}</span>
-        <span><i style="background:#444"></i>${t('rk_option')}</span>
-      </div>
-      ${b ? `<div class="gear">${b.slots.map(slotCard).join('')}</div>` : `<div class="nosim-box"><b>${t('no_bis_t')}</b><p>${t('no_bis_p')}</p></div>`}
-      ${b ? `<div class="src-line"><a class="link-ac" href="${b.source}" target="_blank" rel="noopener">${t('guide_src')} ${svg('ext')}</a></div>` : ''}
-      </div>
-      <div data-pane="raid" hidden>${raidLoot(s)}</div>
-    </section>
+    ${hasSimGear(s) ? '' : wowheadGear(s)}
 
     ${enchantsSection(s)}`;
 

@@ -199,6 +199,30 @@ em 4 partes que rodam ao mesmo tempo e junta tudo no fim. Para rodar à mão:
 python tools/sims/gear.py --cli CAMINHO/wowsimcli --specs CAMINHO/wowsims/ui/specs --version v1.0.83 --only warrior-fury
 ```
 
+## Addon do jogo (Forever Tiers)
+
+`addon/ForeverTiers/` é um addon para o WoW Forever (Interface 16001, API do WoW atual) que mostra dentro do jogo o mesmo
+equipamento da seção "Melhor equipamento e consumíveis":
+
+- `/ftiers` (ou o ícone na lista de addons) abre uma janela com a build escolhida (todas as builds e variações, de todas as
+  classes) e as abas Pré-BiS, uma por raide, BiS e Consumíveis. Cada slot mostra o item, de onde vem (chefe e raide,
+  missão, profissão, reputação), se já está equipado ou na bolsa, e o ganho no simulador; o tooltip da linha lista outras
+  peças que também melhoram. Shift+clique põe o link do item no chat.
+- O tooltip de qualquer item diz para que ele serve na build escolhida (pré-BiS, melhor em tal raide, +X DPS em tal raide,
+  BiS, consumível).
+
+`tools/addon/build_addon.py` gera `Data.lua` a partir de `data/gear.json`, `data/raids.json` e `data/bis.json` e monta
+`ForeverTiers.zip`. O deploy do site roda o gerador e o teste `tools/addon/test_addon.py` (o addon roda em Lua 5.1 contra
+uma imitação da API do jogo, passando por todas as builds, abas, menus e tooltips) e publica o zip em
+https://forevertiers.github.io/ForeverTiers.zip, sempre com os números do site. Se o teste falhar, o zip não é publicado,
+mas o site sai normalmente. O teste não substitui abrir o jogo: ele prova que o código roda, não que a janela fica bonita.
+
+Itens que as listas de pré-BiS do Wowhead dizem cair de um chefe de raide, mas que o guia de loot da raide não lista
+(recompensas de missão da cabeça do chefe, fichas), contam como itens daquela raide no simulador e no addon.
+
+Na página de uma spec que o WoWSims não simula, o site mostra a lista de pré-BiS e loot de raide do Wowhead; nas outras,
+só o equipamento do simulador.
+
 ## Specs sem simulação
 
 Resto Druid, Resto Shaman e Holy Paladin aparecem como "sem sim", porque no WoWSims Forever elas são só planejador de

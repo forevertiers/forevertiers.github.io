@@ -204,12 +204,31 @@ def packed(g):
     return [[x.get('id') or 0, x.get('enchant') or 0] for x in g]
 
 
+def boss_items(raids, bis):
+    """Every raid item: [raid, boss index, slot kind, ilvl] from the raid loot guides (data/raids.json), plus the items
+    the Wowhead pre-BiS lists (data/bis.json) say a raid boss drops that the loot guides leave out (quest rewards from a
+    boss's head, tokens). Those count as items of that raid: never pre-raid, and tried in that raid's tab."""
+    items = {int(k): v for k, v in raids['items'].items()}
+    boss = {}
+    for r in raids['raids']:
+        for i, n in enumerate(r['bosses']):
+            if n != 'Trash Drops':
+                boss.setdefault(n, (r['id'], i))
+    for spec in bis.values():
+        for sl in spec['slots']:
+            for x in sl['items']:
+                src = x.get('src') or {}
+                if x['id'] not in items and src.get('t') == 'npc' and src.get('n') in boss:
+                    items[x['id']] = [boss[src['n']][0], boss[src['n']][1], sl['slot'], None]
+    return items
+
+
 def one(b, env, enc, A, raids, bis, pool):
     t0 = time.time()
     B = Build(b, env, enc, A.iterations)
     p, _ = R.player_of(b)
     preset = norm(p.get('equipment', {}).get('items'))
-    raid_items = {int(k): v for k, v in raids['items'].items()}
+    raid_items = boss_items(raids, bis)
     files = sorted(set(glob.glob(os.path.join(R.spec_dir(b), 'gear_sets', '**', '*.gear.*'), recursive=True)))
     sets = []
     for f in files:
@@ -235,7 +254,9 @@ def one(b, env, enc, A, raids, bis, pool):
                    if x['id'] not in raid_items])
     pre_g, pre_v, pre_up = B.improve(pre_set['gear'], pre_c, pool)
 
-    mine = set(raids['specs'].get(spec, []))
+    # the raid items this spec can use, plus the items its own Wowhead pre-BiS list says a raid boss drops
+    mine = set(raids['specs'].get(spec, [])) | {x['id'] for sl in (bis.get(spec) or {}).get('slots', []) for x in sl['items']
+                                                if x['id'] in raid_items and str(x['id']) not in raids['items']}
     per = {}
     all_c = []
     for r in raids['raids']:

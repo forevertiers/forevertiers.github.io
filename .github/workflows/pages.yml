@@ -1,4 +1,4 @@
-# Publishes the site on GitHub Pages: on every push to main, and after the sim bot commits new numbers
+# Publishes the site (and the in-game addon zip) on GitHub Pages: on every push to main, and after the sim bot commits new numbers
 # (a push made by the bot's own token does not start other workflows, so this listens for the bot to finish).
 name: Deploy site
 
@@ -35,6 +35,16 @@ jobs:
           cp -r assets/css assets/js _site/assets/
           mkdir -p _site/assets/img
           find assets/img -maxdepth 1 -type f -exec cp {} _site/assets/img/ \;
+
+      # The in-game addon, rebuilt from the same data on every deploy and published as /ForeverTiers.zip.
+      # It is only published when its smoke test passes; a failing test keeps the last zip out but never blocks the site.
+      - name: Build and test the addon
+        continue-on-error: true
+        run: |
+          python3 tools/addon/build_addon.py --out dist
+          pip install --quiet lupa
+          python3 tools/addon/test_addon.py dist/ForeverTiers
+          cp dist/ForeverTiers.zip _site/
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
