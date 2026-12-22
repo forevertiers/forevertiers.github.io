@@ -1,6 +1,6 @@
 {
  "source": "Wowhead",
- "checked": "2026-12-20",
+ "checked": "2026-12-22",
  "specs": {
   "warrior-fury": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/stat-priority-pve-dps",
@@ -746,7 +746,7 @@
   },
   "warlock-demonology": {
    "url": "https://www.wowhead.com/forever/guide/classes/warlock/demonology/stat-priority-pve-dps",
-   "updated": "2026-12-05",
+   "updated": "2026-12-22",
    "speculative": false,
    "lists": [
     {
