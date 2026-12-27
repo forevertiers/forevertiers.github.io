@@ -138,7 +138,8 @@ class Build:
             idx.append(15)
         for i in idx:
             other = {10: 11, 11: 10, 12: 13, 13: 12, **({14: 15, 15: 14} if x.get('unique') else {})}.get(i)
-            if g[i].get('id') == item or (other is not None and g[other].get('id') == item):
+            worn = [self.db.same(g[k].get('id')) for k in (i, other) if k is not None]
+            if self.db.same(item) in worn:
                 continue  # already worn, or unique in the other ring/trinket slot
             n = [dict(x) for x in g]
             n[i] = {'id': item, **({'enchant': g[i]['enchant']} if g[i].get('enchant') else {})}
@@ -176,13 +177,15 @@ class Build:
                 found.setdefault(i, []).append({'id': item, 'gain': gn})
         for i in found:
             found[i].sort(key=lambda x: -x['gain'])
+            # one of each pair of faction twins
+            found[i] = list({self.db.same(c['id']): c for c in reversed(found[i])}.values())[::-1]
         # wear the best of each slot; rings and trinkets: the two best distinct items across the pair
         g = [dict(x) for x in start]
         used = set()
         for i in sorted(found, key=lambda i: -found[i][0]['gain']):
             pair = {10: 11, 11: 10, 12: 13, 13: 12}.get(i)
             for c in found[i]:
-                if c['id'] in used or (pair is not None and g[pair].get('id') == c['id']):
+                if c['id'] in used or (pair is not None and self.db.same(g[pair].get('id')) == self.db.same(c['id'])):
                     continue
                 g[i] = {'id': c['id'], **({'enchant': start[i]['enchant']} if start[i].get('enchant') else {})}
                 if slot_kind(c['id'], cands) == 'twohand':
@@ -229,14 +232,14 @@ class Build:
         for w in worn:
             for i in range(17):
                 item = w[i].get('id')
-                if i not in (14, 15) and item and all(x.get('id') != item for x in g):  # weapons clash (two-hand, off-hand)
+                if i not in (14, 15) and item and all(self.db.same(x.get('id')) != self.db.same(item) for x in g):  # weapons clash (two-hand, off-hand)
                     tries.append((item, i, [{'id': item, **({'enchant': g[i]['enchant']} if g[i].get('enchant') else {})}
                                             if k == i else dict(x) for k, x in enumerate(g)]))
         tries = list({(t[0], t[1]): t for t in tries}.values())
         vals = pool.map(lambda t: self.value(t[2]), tries)
         return sorted(((self.gain(v, base), i, item, s) for (item, i, s), v in zip(tries, vals) if v is not None), key=lambda t: -t[0])
 
-    def settle(self, g, cands, pool, worn=(), rounds=3):
+    def settle(self, g, cands, pool, worn=(), rounds=10):
         """Wear what still beats an item of g, one at a time, until nothing does (or `rounds` are over).
         Returns (gear, value, {slot: [{id, gain}]}): the next best items of each slot, a gain below zero being what is
         lost by wearing it instead."""
@@ -244,15 +247,16 @@ class Build:
             near = self.around(g, cands, pool, worn)
             if n == rounds - 1 or not near or near[0][0] <= 0:
                 break
-            done = set()
+            done, put = set(), set()
             for gain, i, item, s in near:
-                if gain <= 0 or i in done or any(x.get('id') == item for x in g):
+                if gain <= 0 or i in done or self.db.same(item) in put:
                     continue
                 # the same swap on the gear as it is by now
                 new = self.put(g, i, item, s)
                 if self.better(self.value(new), self.value(g)):
                     g = new
                     done.add(i)
+                    put.add(self.db.same(item))
             if not done:
                 break
         out, had = {}, {}
@@ -269,6 +273,7 @@ class Build:
         return g, self.value(g), {NAMES[i]: out[i] for i in sorted(out)}
 
     def what(self, item):
+        item = self.db.same(item)  # the other faction's version often has its own name
         s = self.db.source(item) or {}
         return (self.db.items.get(item, {}).get('name', item), s.get('t'), s.get('raid'))
 

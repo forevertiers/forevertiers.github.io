@@ -51,6 +51,10 @@ class ItemDB:
             if len(v) == 2:
                 self.twin[v[1]], self.twin[v[2]] = v[2], v[1]
 
+    def same(self, i):
+        """One id for an item and its other-faction twin."""
+        return min(i, self.twin.get(i, i)) if i else i
+
     def _rules(self, root):
         """What each class can equip, from the tables WoWSims generates off the game files."""
         enums = open(os.path.join(root, 'proto', 'common.proto'), encoding='utf-8').read()
