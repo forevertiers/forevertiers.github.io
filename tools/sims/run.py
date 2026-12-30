@@ -2,7 +2,8 @@
 
 All builds share one raid: the same raid, party and individual buffs, the same debuffs and the same boss
 (a level 63 raid target, 3 min +-5 s, single target). Tanks fight a boss that hits them and get the sim's healing
-model. So the numbers compare across specs, which the spec presets alone do not: each preset brings its own buffs.
+model, with Thunder Clap on the boss. So the numbers compare across specs, which the spec presets alone do not: each
+preset brings its own buffs.
 
 usage: python run.py --cli PATH/wowsimcli --specs PATH/ui/specs --version v1.0.36 [--iterations 25000] [--jobs 4]
 """
@@ -178,6 +179,8 @@ def setup_of(b, env, encounter, gear=None, iterations=None, seed=None):
              'debuffs': env['debuffs'], 'player': p, 'encounter': enc}
     if role == 'tank':
         setup['tanks'] = [{'type': 'Player'}]
+        # a raid's Warrior keeps Thunder Clap on the boss: a weapon that slows attacks adds nothing to it
+        setup['debuffs'] = dict(env['debuffs'], thunderClap=True)
         enc['targets'][0]['minBaseDamage'] = TANK_BOSS_DAMAGE
         p['healingModel'] = HEALING_MODEL
         p['inFrontOfTarget'] = True
